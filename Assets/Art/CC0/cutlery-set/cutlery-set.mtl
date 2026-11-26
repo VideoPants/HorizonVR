@@ -1,0 +1,50 @@
+# Blender 5.2.0 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl cutlery-set_fork_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd cutlery-set_fork_basecolor.jpg
+map_Pm cutlery-set_fork_metallic-cutlery-set_fork_roughness_metallic.jpg
+map_Pr cutlery-set_fork_metallic-cutlery-set_fork_roughness_roughness.jpg
+map_Bump -bm 1.000000 cutlery-set_fork_normal.jpg
+
+newmtl cutlery-set_knife_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd cutlery-set_knife_basecolor.jpg
+map_Pm cutlery-set_knife_metallic-cutlery-set_knife_roughness_metallic.jpg
+map_Pr cutlery-set_knife_metallic-cutlery-set_knife_roughness_roughness.jpg
+map_Bump -bm 1.000000 cutlery-set_knife_normal.jpg
+
+newmtl cutlery-set_spoon_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd cutlery-set_spoon_basecolor.jpg
+map_Pm cutlery-set_spoon_metallic-cutlery-set_spoon_roughness_metallic.jpg
+map_Pr cutlery-set_spoon_metallic-cutlery-set_spoon_roughness_roughness.jpg
+map_Bump -bm 1.000000 cutlery-set_spoon_normal.jpg

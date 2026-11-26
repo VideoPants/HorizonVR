@@ -1,0 +1,50 @@
+# Blender 5.2.0 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl kitchen-counter_body_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd kitchen-counter_body_basecolor.jpg
+map_Pm kitchen-counter_body_metallic-kitchen-counter_body_roughness_metallic.jpg
+map_Pr kitchen-counter_body_metallic-kitchen-counter_body_roughness_roughness.jpg
+map_Bump -bm 1.000000 kitchen-counter_body_normal.jpg
+
+newmtl kitchen-counter_door_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd kitchen-counter_door_basecolor.jpg
+map_Pm kitchen-counter_door_metallic-kitchen-counter_door_roughness_metallic.jpg
+map_Pr kitchen-counter_door_metallic-kitchen-counter_door_roughness_roughness.jpg
+map_Bump -bm 1.000000 kitchen-counter_door_normal.jpg
+
+newmtl kitchen-counter_drawer_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd kitchen-counter_drawer_basecolor.jpg
+map_Pm kitchen-counter_drawer_metallic-kitchen-counter_drawer_roughness_metallic.jpg
+map_Pr kitchen-counter_drawer_metallic-kitchen-counter_drawer_roughness_roughness.jpg
+map_Bump -bm 1.000000 kitchen-counter_drawer_normal.jpg

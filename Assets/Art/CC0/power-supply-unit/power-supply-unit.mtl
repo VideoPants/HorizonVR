@@ -1,0 +1,48 @@
+# Blender 5.2.0 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl power-supply-unit_body_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd power-supply-unit_body_basecolor.jpg
+map_Pm power-supply-unit_body_metallic-power-supply-unit_body_roughness_metallic.jpg
+map_Pr power-supply-unit_body_metallic-power-supply-unit_body_roughness_roughness.jpg
+map_Bump -bm 1.000000 power-supply-unit_body_normal.jpg
+
+newmtl power-supply-unit_fan_blades_sky_x
+Kd 0.205079 0.485150 0.806952
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.450000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl power-supply-unit_fan_hub_white_x
+Kd 0.964686 0.938686 0.896269
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.450000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000

@@ -1,0 +1,63 @@
+# Blender 5.2.0 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl ram-stick_body_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd ram-stick_body_basecolor.jpg
+map_Pm ram-stick_body_metallic-ram-stick_body_roughness_metallic.jpg
+map_Pr ram-stick_body_metallic-ram-stick_body_roughness_roughness.jpg
+map_Bump -bm 1.000000 ram-stick_body_normal.jpg
+
+newmtl ram-stick_rgb_cyan_x
+Kd 0.212231 0.745404 0.806952
+Ks 0.500000 0.500000 0.500000
+Ke 0.212231 0.745404 0.806952
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.350000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl ram-stick_rgb_lila_x
+Kd 0.485150 0.391572 0.806952
+Ks 0.500000 0.500000 0.500000
+Ke 0.485150 0.391572 0.806952
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.350000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl ram-stick_rgb_pink_x
+Kd 0.887923 0.254152 0.479320
+Ks 0.500000 0.500000 0.500000
+Ke 0.887923 0.254152 0.479320
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.350000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000

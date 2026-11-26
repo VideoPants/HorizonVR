@@ -1,0 +1,169 @@
+# Blender 5.2.0 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl graphics-card_body_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd graphics-card_body_basecolor.jpg
+map_Pm graphics-card_body_metallic-graphics-card_body_roughness_metallic.jpg
+map_Pr graphics-card_body_metallic-graphics-card_body_roughness_roughness.jpg
+map_Bump -bm 1.000000 graphics-card_body_normal.jpg
+
+newmtl graphics-card_fan_blades_pink_x
+Kd 0.904661 0.381326 0.533276
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.450000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl graphics-card_fan_blades_pink_x.001
+Kd 0.904661 0.381326 0.533276
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.450000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl graphics-card_fan_blades_pink_x.002
+Kd 0.904661 0.381326 0.533276
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.450000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl graphics-card_fan_hub_white_x
+Kd 0.964686 0.938686 0.896269
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.450000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl graphics-card_fan_hub_white_x.001
+Kd 0.964686 0.938686 0.896269
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.450000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl graphics-card_fan_hub_white_x.002
+Kd 0.964686 0.938686 0.896269
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.450000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl graphics-card_fins_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd graphics-card_fins_basecolor.jpg
+map_Pm graphics-card_fins_metallic-graphics-card_fins_roughness_metallic.jpg
+map_Pr graphics-card_fins_metallic-graphics-card_fins_roughness_roughness.jpg
+map_Bump -bm 1.000000 graphics-card_fins_normal.jpg
+
+newmtl graphics-card_rgb_cyan_x
+Kd 0.028426 0.034340 0.045186
+Ks 0.500000 0.500000 0.500000
+Ke 0.212231 0.745404 0.806952
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.400000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl graphics-card_rgb_lila_x
+Kd 0.028426 0.034340 0.045186
+Ks 0.500000 0.500000 0.500000
+Ke 0.485150 0.391572 0.806952
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.400000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+
+newmtl graphics-card_rgb_pink_x
+Kd 0.028426 0.034340 0.045186
+Ks 0.500000 0.500000 0.500000
+Ke 0.887923 0.254152 0.479320
+Ni 1.500000
+d 1.000000
+illum 2
+Pr 0.400000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000

@@ -112,3 +112,6 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Downloaded source zips. The models used in the scene live in Assets/Art/CC0.
+/_imports/
