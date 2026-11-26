@@ -1,0 +1,65 @@
+# Blender 5.2.0 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl oven_body_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd oven_body_basecolor.jpg
+map_Pm oven_body_metallic-oven_body_roughness_metallic.jpg
+map_Pr oven_body_metallic-oven_body_roughness_roughness.jpg
+map_Bump -bm 1.000000 oven_body_normal.jpg
+
+newmtl oven_door_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd oven_door_basecolor.jpg
+map_Pm oven_door_metallic-oven_door_roughness_metallic.jpg
+map_Pr oven_door_metallic-oven_door_roughness_roughness.jpg
+map_Bump -bm 1.000000 oven_door_normal.jpg
+
+newmtl oven_drawer_pbr
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
+map_Kd oven_drawer_basecolor.jpg
+map_Pm oven_drawer_metallic-oven_drawer_roughness_metallic.jpg
+map_Pr oven_drawer_metallic-oven_drawer_roughness_roughness.jpg
+map_Bump -bm 1.000000 oven_drawer_normal.jpg
+
+newmtl oven_window_glass_smoke
+Kd 0.045186 0.049707 0.068478
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 0.420000
+illum 9
+Pr 0.060000
+Pm 0.000000
+Ps 0.000000
+Pc 0.000000
+Pcr 0.030000
+aniso 0.000000
+anisor 0.000000
