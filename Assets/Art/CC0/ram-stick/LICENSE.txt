@@ -7,7 +7,7 @@ https://creativecommons.org/publicdomain/zero/1.0/legalcode
 
 Origin / AI disclosure
 ----------------------
-Method: procedural (no AI-generated geometry or textures, AI-assisted code)
+Method: procedural
 Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No
 generative AI model produced the geometry or textures directly.
 If your platform asks whether AI was used in the creation process, note that the generator scripts were

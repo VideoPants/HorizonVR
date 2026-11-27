@@ -1,0 +1,15 @@
+{
+  "name": "horizonvr-tooling",
+  "description": "Dev tooling (quicktype codegen for Unity contracts)",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "type": "commonjs",
+  "private": "true",
+  "devDependencies": {
+    "quicktype": "^26.0.0"
+  }
+}

@@ -1,0 +1,39 @@
+[project]
+name = "horizonvr"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "shared/contracts",
+    "backend",
+]
+
+[dependency-groups]
+dev = [
+    "horizonvr-backend",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2",
+    "ruff>=0.17",
+]
+
+[tool.uv.sources]
+horizonvr-backend = { workspace = true }
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["backend/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "shared/contracts/tests"]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::UserWarning:pydantic.*"]

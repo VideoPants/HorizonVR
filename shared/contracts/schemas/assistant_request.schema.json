@@ -1,0 +1,208 @@
+{
+  "$defs": {
+    "InputCondition": {
+      "description": "Evaluation conditions. B (video baseline) never calls the assistant.",
+      "enum": [
+        "M",
+        "S"
+      ],
+      "title": "InputCondition",
+      "type": "string"
+    },
+    "MultimodalInput": {
+      "properties": {
+        "transcript": {
+          "description": "Whisper transcript of the user's request",
+          "title": "Transcript",
+          "type": "string"
+        },
+        "pointed_object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "M only: controller ray hit",
+          "title": "Pointed Object Id"
+        },
+        "gazed_object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "M only: headset-direction cue (not eye tracking)",
+          "title": "Gazed Object Id"
+        }
+      },
+      "required": [
+        "transcript"
+      ],
+      "title": "MultimodalInput",
+      "type": "object"
+    },
+    "Scenario": {
+      "description": "Scenarios in the current scope (Report 2 Table 5; Rubik's Cube was replaced).",
+      "enum": [
+        "cooking",
+        "pc_assembly",
+        "basic_move"
+      ],
+      "title": "Scenario",
+      "type": "string"
+    },
+    "SceneObject": {
+      "description": "One scene-graph node. `id` must be the stable Unity ID (e.g. KB01_Bowl).",
+      "properties": {
+        "id": {
+          "examples": [
+            "KB01_Bowl"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "examples": [
+            "bowl"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Containing zone/surface ID",
+          "title": "Location"
+        },
+        "state": {
+          "additionalProperties": true,
+          "title": "State",
+          "type": "object"
+        },
+        "relations": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Relations",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "title": "SceneObject",
+      "type": "object"
+    },
+    "SceneState": {
+      "description": "Filtered scene branch + task progress, owned and versioned by Unity.",
+      "properties": {
+        "scene_version": {
+          "description": "Monotonic; lets Unity reject stale proposals",
+          "minimum": 0,
+          "title": "Scene Version",
+          "type": "integer"
+        },
+        "scenario": {
+          "$ref": "#/$defs/Scenario"
+        },
+        "task_step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Step"
+        },
+        "objects": {
+          "items": {
+            "$ref": "#/$defs/SceneObject"
+          },
+          "title": "Objects",
+          "type": "array"
+        },
+        "destinations": {
+          "description": "Currently available targets",
+          "items": {
+            "type": "string"
+          },
+          "title": "Destinations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scene_version",
+        "scenario"
+      ],
+      "title": "SceneState",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "condition": {
+      "$ref": "#/$defs/InputCondition",
+      "default": "M"
+    },
+    "input": {
+      "$ref": "#/$defs/MultimodalInput"
+    },
+    "scene": {
+      "$ref": "#/$defs/SceneState"
+    },
+    "history": {
+      "description": "Last six turns (D2 store)",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 6,
+      "title": "History",
+      "type": "array"
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional LLM profile override (see config/models.yaml); default = server env",
+      "title": "Profile"
+    }
+  },
+  "required": [
+    "input",
+    "scene"
+  ],
+  "title": "AssistantRequest",
+  "type": "object"
+}

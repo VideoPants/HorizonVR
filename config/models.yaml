@@ -1,0 +1,136 @@
+# LLM layer configuration. Code depends only on roles ("planner", "fast"), never on a provider.
+#   providers : how to reach a service (LangChain `init_chat_model` provider id + base_url + env var NAME of the key)
+#   models    : aliases -> (provider, model id, params, price)
+#   profiles  : deployment choices; each role is an ordered chain [primary, fallback...]; `enabled` switches it on
+#   eval      : which profiles the benchmark runs (default: every enabled profile)
+# Active profile = HVR_LLM_PROFILE (env/.env) or default_profile. Hosts can come from env: ${VAR:-default}.
+# Provider ids: https://docs.langchain.com/oss/python/langchain/models  (OpenAI-compatible = model_provider: openai)
+#
+# TO ENABLE ANOTHER MODEL LATER: set `enabled: true` on its profile (+ put its key in .env, or start the local
+# server). It then joins the benchmark automatically (`make eval`). No code changes.
+default_profile: openrouter
+
+providers:
+  openrouter:  # the user's key (OPENROUTER_API_KEY); calls it their "opencode" key
+    model_provider: openai
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+  opencode-zen:  # OpenAI-compatible gateway; unverified (no OpenCode key available)
+    model_provider: openai
+    base_url: ${OPENCODE_BASE_URL:-https://opencode.ai/zen/v1}
+    api_key_env: OPENCODE_API_KEY
+  ollama:  # local, first-class: point at any host with OLLAMA_BASE_URL (e.g. the team RTX PC)
+    model_provider: ollama
+    base_url: ${OLLAMA_BASE_URL:-http://localhost:11434}
+  lmstudio:  # local OpenAI-compatible server; the key value is ignored but required by the client
+    model_provider: openai
+    base_url: ${LMSTUDIO_BASE_URL:-http://localhost:1234/v1}
+    params: { api_key: lm-studio }
+  gemini:
+    model_provider: google_genai
+    api_key_env: GEMINI_API_KEY
+  anthropic:
+    model_provider: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+
+models:
+  # --- ACTIVE: one cheap OpenRouter model (works with function calling; ~$0.0001 per request) ---
+  or-gpt4o-mini:
+    provider: openrouter
+    model: openai/gpt-4o-mini
+    params: { temperature: 0, max_tokens: 512 }  # token cap keeps cost tiny and avoids 402 on small balances
+    structured: { method: function_calling }  # most widely supported across OpenRouter models
+    price_per_mtok: { input: 0.15, output: 0.60 }  # OpenRouter listing, 27 Nov 2026
+  # --- declared, inactive ---
+  or-free:
+    provider: openrouter
+    model: nvidia/nemotron-3.5-lightning:free
+    params: { temperature: 0, max_tokens: 512 }
+    structured: { method: function_calling }
+  qwen-ollama:  # Report Table 12: Qwen3.5-9B, local (tag unverified)
+    provider: ollama
+    model: qwen3.5:9b
+    params: { temperature: 0 }
+  gemma-ollama:  # Report Table 12: Gemma 4 12B, local (tag unverified)
+    provider: ollama
+    model: gemma4:12b
+    params: { temperature: 0 }
+  smoke-ollama:  # tiny model for laptop smoke tests only
+    provider: ollama
+    model: qwen3:0.6b
+    params: { temperature: 0 }
+  qwen-lmstudio:
+    provider: lmstudio
+    model: qwen3.5-9b
+    params: { temperature: 0 }
+  gemma-lmstudio:
+    provider: lmstudio
+    model: gemma-4-12b
+    params: { temperature: 0 }
+  gemini-flash:  # Report Table 12: Gemini 3.8 Flash (ID unverified)
+    provider: gemini
+    model: gemini-3.8-flash
+    params: { temperature: 0 }
+  claude-haiku:  # Report Table 12: Claude Haiku 5.5 (ID unverified)
+    provider: anthropic
+    model: claude-haiku-5-5
+    params: { temperature: 0 }
+  zen-default:
+    provider: opencode-zen
+    model: SET-ME  # placeholder: a model id from your OpenCode Zen account
+    params: { temperature: 0 }
+
+profiles:
+  openrouter:  # ACTIVE: single model, no fallback, so benchmark results are attributable to one model
+    enabled: true
+    timeout_s: 8  # per attempt; with deadline_s this keeps error feedback inside D3's 10 s target
+    retries: 0
+    deadline_s: 10
+    roles: { planner: [or-gpt4o-mini] }
+  openrouter-free:
+    enabled: false
+    roles: { planner: [or-free] }
+  # --- the four report candidates (Table 12) ---
+  qwen-local:
+    enabled: false
+    timeout_s: 30
+    deadline_s: 40
+    roles: { planner: [qwen-ollama] }
+  gemma-local:
+    enabled: false
+    timeout_s: 30
+    deadline_s: 40
+    roles: { planner: [gemma-ollama] }
+  gemini:
+    enabled: false
+    roles: { planner: [gemini-flash] }
+  claude:
+    enabled: false
+    roles: { planner: [claude-haiku] }
+  # --- other options ---
+  qwen-lmstudio:
+    enabled: false
+    timeout_s: 30
+    deadline_s: 40
+    roles: { planner: [qwen-lmstudio] }
+  gemma-lmstudio:
+    enabled: false
+    timeout_s: 30
+    deadline_s: 40
+    roles: { planner: [gemma-lmstudio] }
+  opencode-zen:
+    enabled: false
+    roles: { planner: [zen-default] }
+  local-smoke:
+    enabled: false
+    timeout_s: 30
+    deadline_s: 40
+    roles: { planner: [smoke-ollama] }
+  production-chain:  # example of a fallback chain: paid primary, local last resort
+    enabled: false
+    roles: { planner: [claude-haiku, gemini-flash, qwen-ollama] }
+
+eval:
+  cases_file: config/eval/cases.yaml
+  latency_target_s: 10
+  # profiles: [openrouter, qwen-local, gemma-local, gemini, claude]   # uncomment to pin the matrix

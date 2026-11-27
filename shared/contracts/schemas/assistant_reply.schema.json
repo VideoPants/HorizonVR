@@ -1,0 +1,185 @@
+{
+  "$defs": {
+    "ActionProposal": {
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ActionType"
+        },
+        "target_id": {
+          "examples": [
+            "KB01_Bowl"
+          ],
+          "title": "Target Id",
+          "type": "string"
+        },
+        "destination_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "KZ01_PreparationArea"
+          ],
+          "title": "Destination Id"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "action",
+        "target_id"
+      ],
+      "title": "ActionProposal",
+      "type": "object"
+    },
+    "ActionType": {
+      "description": "Shared action catalogue (FR5). Not all are implemented in the first build.",
+      "enum": [
+        "select",
+        "highlight",
+        "move",
+        "rotate",
+        "inspect",
+        "hold",
+        "demonstrate",
+        "confirm"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "Clarification": {
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "candidate_ids": {
+          "description": "Targets to highlight",
+          "items": {
+            "type": "string"
+          },
+          "title": "Candidate Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "title": "Clarification",
+      "type": "object"
+    },
+    "ReplyKind": {
+      "enum": [
+        "action",
+        "clarification",
+        "guidance",
+        "error"
+      ],
+      "title": "ReplyKind",
+      "type": "string"
+    }
+  },
+  "description": "Envelope returned to Unity. `scene_version` echoes the request for staleness checks.",
+  "properties": {
+    "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "scene_version": {
+      "title": "Scene Version",
+      "type": "integer"
+    },
+    "kind": {
+      "$ref": "#/$defs/ReplyKind"
+    },
+    "speech": {
+      "default": "",
+      "description": "Short instruction (V3 suggests <= 30 words)",
+      "title": "Speech",
+      "type": "string"
+    },
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/ActionProposal"
+      },
+      "title": "Actions",
+      "type": "array"
+    },
+    "clarification": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Clarification"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Profile"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Model alias that produced the reply",
+      "title": "Model"
+    },
+    "latency_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latency Ms"
+    }
+  },
+  "required": [
+    "request_id",
+    "scene_version",
+    "kind"
+  ],
+  "title": "AssistantReply",
+  "type": "object"
+}

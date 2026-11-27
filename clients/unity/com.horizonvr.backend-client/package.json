@@ -1,0 +1,10 @@
+{
+  "name": "com.horizonvr.backend-client",
+  "version": "0.1.0",
+  "displayName": "HorizonVR Backend Client",
+  "description": "Typed HTTP client and generated contracts for the HorizonVR AI backend. Proposals returned here must still pass the Unity-side validator before execution.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}

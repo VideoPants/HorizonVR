@@ -1,0 +1,77 @@
+[project]
+name = "horizonvr-backend"
+version = "0.1.0"
+description = "HorizonVR AI backend: LLM gateway, speech (Whisper/Kokoro) and evaluation logging for the Unity VR client"
+readme = "README.md"
+authors = [
+    { name = "abebeana", email = "aae3888@g.rit.edu" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi[standard]>=0.165.0",
+    "horizonvr-contracts",
+    "langchain>=1.5.2",
+    "langchain-anthropic>=1.7.13",
+    "langchain-google-genai>=4.5.3",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.5",
+    "langgraph>=1.2.24",
+    "pandas>=3.1.1",
+    "psycopg[binary]>=3.3.9",
+    "pydantic-settings>=2.16.3",
+    "pyyaml>=6.0.4",
+    "sqlmodel>=0.0.50",
+    "structlog>=26.1.0",
+    "tabulate>=0.10.0",
+]
+
+[project.optional-dependencies]
+# Speech stack named in Report 2 (D3): Whisper STT + Kokoro-82M TTS.
+# av<18: PyAV 18+ dropped `metadata_errors`, which faster-whisper 1.2.1 still passes.
+speech = ["faster-whisper>=1.1", "av<18", "kokoro>=0.9", "soundfile>=0.12", "numpy>=1.26"]
+# Pick exactly one torch flavour: `cpu` (laptops) or `gpu` (team RTX PC, CUDA 12.8).
+cpu = ["torch>=2.5"]
+gpu = ["torch>=2.5"]
+
+[project.scripts]
+horizonvr-backend = "horizonvr_backend:main"
+horizonvr-eval = "horizonvr_backend.modules.evaluation.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+horizonvr-contracts = { workspace = true }
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu128", extra = "gpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "gpu" }]]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::UserWarning:pydantic.*"]
