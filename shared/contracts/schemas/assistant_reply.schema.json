@@ -50,7 +50,8 @@
         "inspect",
         "hold",
         "demonstrate",
-        "confirm"
+        "confirm",
+        "use"
       ],
       "title": "ActionType",
       "type": "string"
@@ -75,6 +76,17 @@
       ],
       "title": "Clarification",
       "type": "object"
+    },
+    "Gesture": {
+      "description": "Optional avatar body cue that accompanies the speech (embodied guidance).",
+      "enum": [
+        "none",
+        "point",
+        "demonstrate",
+        "nod"
+      ],
+      "title": "Gesture",
+      "type": "string"
     },
     "ReplyKind": {
       "enum": [
@@ -124,6 +136,18 @@
         }
       ],
       "default": null
+    },
+    "highlight_ids": {
+      "description": "Objects Unity should highlight",
+      "items": {
+        "type": "string"
+      },
+      "title": "Highlight Ids",
+      "type": "array"
+    },
+    "gesture": {
+      "$ref": "#/$defs/Gesture",
+      "default": "none"
     },
     "error": {
       "anyOf": [

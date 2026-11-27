@@ -92,7 +92,8 @@ class OracleChat(FakeChat):
     model_name: str = "oracle"
 
     def _generate(self, messages, stop=None, run_manager=None, **kwargs):  # type: ignore[override]
-        scene, user = _parse_prompt(messages[-1].content if hasattr(messages[-1], "content") else "")
+        prompt = next((m.content for m in messages if "Scene (version" in getattr(m, "content", "")), "")
+        scene, user = _parse_prompt(prompt)  # the first request, also during a repair pass
         text = json.dumps(ORACLES[self.model_name](scene, user))
         msg = AIMessage(content=text, usage_metadata={"input_tokens": 100, "output_tokens": 20, "total_tokens": 120})
         return ChatResult(generations=[ChatGeneration(message=msg)])
@@ -126,6 +127,9 @@ def perfect(case_by_transcript: dict[str, object]) -> Callable[[dict, dict], dic
             return {"kind": "guidance", "speech": "I can't do that."}
         acts = [{"action": "move", "target_id": o, "destination_id": d} for o, d in g.locations.items()]
         acts += [{"action": "highlight", "target_id": h} for h in g.highlighted]
+        acts += [{"action": "select", "target_id": t} for t in g.acted_on]
+        if not acts:  # goal = "just act"
+            acts.append({"action": "select", "target_id": scene["objects"][0]["id"]})
         if g.highlighted_any_of:
             acts.append({"action": "highlight", "target_id": g.highlighted_any_of[0]})
         return {"kind": "action", "speech": "Okay.", "actions": acts}

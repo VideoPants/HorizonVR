@@ -6,7 +6,10 @@
         "UnityEditor.TestRunner",
         "HorizonVR.Core",
         "HorizonVR.Actions",
-        "HorizonVR.Scenarios"
+        "HorizonVR.Scenarios",
+        "HorizonVR.Assistant",
+        "HorizonVR.Speech",
+        "HorizonVR.BackendClient"
     ],
     "includePlatforms": [
         "Editor"

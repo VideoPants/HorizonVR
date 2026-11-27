@@ -23,7 +23,7 @@ namespace HorizonVR
     /// procedural upper-body + 2-bone IK arm animations per state, head look-at, overhead/pedestal status glow,
     /// and a toggleable world-space guidance card.
     /// </summary>
-    public class HorizonAvatarController : MonoBehaviour
+    public class HorizonAvatarController : MonoBehaviour, IAvatarView
     {
         [Header("Preview State (also press keys 1-7 in Play Mode)")]
         public AvatarState PreviewState = AvatarState.Idle;

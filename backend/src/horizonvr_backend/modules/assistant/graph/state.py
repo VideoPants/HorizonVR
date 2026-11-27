@@ -1,6 +1,13 @@
 from typing import Any, TypedDict
 
-from horizonvr_contracts import ActionProposal, AssistantReply, AssistantRequest, Clarification, ReplyKind
+from horizonvr_contracts import (
+    ActionProposal,
+    AssistantReply,
+    AssistantRequest,
+    Clarification,
+    Gesture,
+    ReplyKind,
+)
 from langchain_core.messages import BaseMessage
 from pydantic import BaseModel, Field
 
@@ -12,6 +19,8 @@ class LLMOutput(BaseModel):
     speech: str = ""
     actions: list[ActionProposal] = Field(default_factory=list)
     clarification: Clarification | None = None
+    highlight_ids: list[str] = Field(default_factory=list)
+    gesture: Gesture = Gesture.NONE
 
 
 class AssistantState(TypedDict, total=False):

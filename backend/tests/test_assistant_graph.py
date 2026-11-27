@@ -89,7 +89,8 @@ async def test_all_providers_down_gives_safe_error(hub, sample_request):
     fakes.script("a-main", TimeoutError())
     fakes.script("a-backup", ConnectionError())
     reply = await run(sample_request, hub)
-    assert reply.kind is ReplyKind.ERROR and reply.actions == [] and reply.error.startswith("llm_failure:")
+    assert reply.kind is ReplyKind.ERROR and reply.actions == [] and reply.speech  # spoken, never an action
+    assert reply.error.startswith(("llm_failure:", "llm_unavailable:"))
 
 
 @pytest.mark.asyncio

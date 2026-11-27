@@ -37,6 +37,7 @@ def client(tmp_path: Path, config_path: Path, monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setenv("HVR_DATABASE_URL", f"sqlite:///{tmp_path / 'test.db'}")
     monkeypatch.setenv("HVR_MODELS_FILE", str(config_path))
     monkeypatch.setenv("HVR_LLM_PROFILE", "alpha")
+    monkeypatch.setenv("HVR_SPEECH_WARMUP", "false")  # never load real speech models in tests
     from horizonvr_backend.core.config import get_settings
     from horizonvr_backend.core.db import get_engine
     from horizonvr_backend.modules.llm import get_hub

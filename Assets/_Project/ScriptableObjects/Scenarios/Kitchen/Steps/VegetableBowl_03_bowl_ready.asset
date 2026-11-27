@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91424dac1f6b60b87bd45a6fc1fa7498, type: 3}
+  m_Name: VegetableBowl_03_bowl_ready
+  m_EditorClassIdentifier: HorizonVR.Scenarios::HorizonVR.Scenarios.StepDefinition
+  id: bowl_ready
+  title: bowl_ready
+  instruction: Put the bowl on the preparation area.
+  hint: 
+  requiresStepIds: []
+  completeWhen:
+  - kind: 0
+    objectIds:
+    - KB01_Bowl
+    zoneId: KZ01_PreparationArea
+    flag: 
+  gates: []
+  focusObjectIds:
+  - KB01_Bowl
+  - KZ01_PreparationArea
+  demonstration:
+    verb: 2
+    targetIds:
+    - KB01_Bowl
+    destinationId: KZ01_PreparationArea

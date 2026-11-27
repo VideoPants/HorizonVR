@@ -1,5 +1,102 @@
 {
   "$defs": {
+    "ActionOutcome": {
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ActionProposal"
+        },
+        "accepted": {
+          "title": "Accepted",
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValidationReason"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Short human-readable explanation",
+          "title": "Message"
+        }
+      },
+      "required": [
+        "action",
+        "accepted"
+      ],
+      "title": "ActionOutcome",
+      "type": "object"
+    },
+    "ActionProposal": {
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ActionType"
+        },
+        "target_id": {
+          "examples": [
+            "KB01_Bowl"
+          ],
+          "title": "Target Id",
+          "type": "string"
+        },
+        "destination_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "KZ01_PreparationArea"
+          ],
+          "title": "Destination Id"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "action",
+        "target_id"
+      ],
+      "title": "ActionProposal",
+      "type": "object"
+    },
+    "ActionType": {
+      "description": "Shared action catalogue (FR5). Not all are implemented in the first build.",
+      "enum": [
+        "select",
+        "highlight",
+        "move",
+        "rotate",
+        "inspect",
+        "hold",
+        "demonstrate",
+        "confirm",
+        "use"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
     "InputCondition": {
       "description": "Evaluation conditions. B (video baseline) never calls the assistant.",
       "enum": [
@@ -47,6 +144,66 @@
         "transcript"
       ],
       "title": "MultimodalInput",
+      "type": "object"
+    },
+    "RecipeSummary": {
+      "description": "A recipe the assistant may suggest (D3 UC-01: dietary needs, time limit, available items).",
+      "properties": {
+        "id": {
+          "examples": [
+            "vegetable_bowl"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "ingredients": {
+          "description": "Object IDs needed",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ingredients",
+          "type": "array"
+        },
+        "dietary_tags": {
+          "examples": [
+            [
+              "vegetarian",
+              "vegan"
+            ]
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Dietary Tags",
+          "type": "array"
+        },
+        "minutes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minutes"
+        },
+        "playable": {
+          "default": true,
+          "title": "Playable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "RecipeSummary",
       "type": "object"
     },
     "Scenario": {
@@ -150,6 +307,58 @@
           },
           "title": "Destinations",
           "type": "array"
+        },
+        "recipe_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Active recipe/procedure, if any",
+          "title": "Recipe Id"
+        },
+        "current_step_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Derived by Unity from world state",
+          "title": "Current Step Id"
+        },
+        "step_instruction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step Instruction"
+        },
+        "completed_step_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Completed Step Ids",
+          "type": "array"
+        },
+        "available_recipes": {
+          "items": {
+            "$ref": "#/$defs/RecipeSummary"
+          },
+          "title": "Available Recipes",
+          "type": "array"
         }
       },
       "required": [
@@ -158,6 +367,22 @@
       ],
       "title": "SceneState",
       "type": "object"
+    },
+    "ValidationReason": {
+      "description": "Why Unity refused a proposal. Mirrors HorizonVR.Actions.ValidationReason in C#.",
+      "enum": [
+        "unknown_action",
+        "unknown_target",
+        "not_allowed_for_target",
+        "missing_destination",
+        "unknown_destination",
+        "destination_unavailable",
+        "precondition_failed",
+        "wrong_step",
+        "stale_scene_version"
+      ],
+      "title": "ValidationReason",
+      "type": "string"
     }
   },
   "properties": {
@@ -183,6 +408,15 @@
       },
       "maxItems": 6,
       "title": "History",
+      "type": "array"
+    },
+    "last_outcomes": {
+      "description": "Unity verdicts on the previous reply's actions",
+      "items": {
+        "$ref": "#/$defs/ActionOutcome"
+      },
+      "maxItems": 8,
+      "title": "Last Outcomes",
       "type": "array"
     },
     "profile": {

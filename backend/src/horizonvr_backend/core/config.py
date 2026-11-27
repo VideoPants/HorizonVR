@@ -25,8 +25,11 @@ class Settings(BaseSettings):
     models_file: Path = REPO_ROOT / "config" / "models.yaml"
     llm_profile: str | None = None
 
-    whisper_model: str = "small.en"
+    whisper_model: str = "base.en"  # ~3x faster than small.en on CPU for short commands; small.en on GPU
     whisper_device: str = "auto"
+    whisper_compute_type: str = "int8"  # fastest on CPU; "float16" on the RTX PC
+    whisper_beam_size: int = 1  # greedy: short commands don't need beam search, ~2x faster
+    speech_warmup: bool = True  # load Whisper + Kokoro at startup so the first turn isn't 20 s
     kokoro_voice: str = "af_heart"
 
 

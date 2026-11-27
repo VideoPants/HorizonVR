@@ -222,6 +222,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ae50812bd8f80641a6a8b6a53f210c2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 318851909}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ae50812bd8f80641a6a8b6a53f210c2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 318851910}
   m_SourcePrefab: {fileID: 100100000, guid: 3ae50812bd8f80641a6a8b6a53f210c2, type: 3}
 --- !u!4 &318851907 stripped
 Transform:
@@ -254,6 +257,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.129612, y: 0.1607, z: 0.081006}
   m_Center: {x: 0, y: 0.08035004, z: 0}
+--- !u!114 &318851910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 318851908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e252c837464f9b985752aefd90a77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Core::HorizonVR.Core.TaskObject
+  id: PF01_CaseFan
+  objectType: fan
+  startZoneId: 
+  startFlags: []
 --- !u!1001 &622919935
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -325,6 +344,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8287ca6839921dd41a54876d0e5f605a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 622919938}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8287ca6839921dd41a54876d0e5f605a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 622919939}
   m_SourcePrefab: {fileID: 100100000, guid: 8287ca6839921dd41a54876d0e5f605a, type: 3}
 --- !u!4 &622919936 stripped
 Transform:
@@ -357,6 +379,66 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.039450012, y: 0.0064, z: 0.13334998}
   m_Center: {x: 0, y: 0.0031999776, z: 0}
+--- !u!114 &622919939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622919937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e252c837464f9b985752aefd90a77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Core::HorizonVR.Core.TaskObject
+  id: PR02_RAM_Stick
+  objectType: ram
+  startZoneId: 
+  startFlags: []
+--- !u!1 &847141429
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 847141431}
+  - component: {fileID: 847141430}
+  m_Layer: 0
+  m_Name: PlayerSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &847141430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 847141429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d8de8c2c91578ece9aa264ac998aa5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Scenarios::HorizonVR.Scenarios.PlayerSpawn
+--- !u!4 &847141431
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 847141429}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.15, y: 0, z: 0.93416655}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &921630717
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -428,6 +510,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5251059615d268d4e9a9b69999aeb4f5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 921630720}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5251059615d268d4e9a9b69999aeb4f5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 921630721}
   m_SourcePrefab: {fileID: 100100000, guid: 5251059615d268d4e9a9b69999aeb4f5, type: 3}
 --- !u!4 &921630718 stripped
 Transform:
@@ -460,6 +545,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.33394638, y: 0.0512, z: 0.21069767}
   m_Center: {x: 0, y: 0.02559993, z: 0}
+--- !u!114 &921630721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921630719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e252c837464f9b985752aefd90a77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Core::HorizonVR.Core.TaskObject
+  id: PG01_GPU
+  objectType: gpu
+  startZoneId: 
+  startFlags: []
 --- !u!1 &1174698888
 GameObject:
   m_ObjectHideFlags: 0
@@ -667,6 +768,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f0dd259ee86716a45a7d5c95c9c6ac14, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1225521476}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f0dd259ee86716a45a7d5c95c9c6ac14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1225521477}
   m_SourcePrefab: {fileID: 100100000, guid: f0dd259ee86716a45a7d5c95c9c6ac14, type: 3}
 --- !u!4 &1225521474 stripped
 Transform:
@@ -699,6 +803,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.14340338, y: 0.00725, z: 0.13422073}
   m_Center: {x: 0, y: 0.003624998, z: 0}
+--- !u!114 &1225521477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1225521475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e252c837464f9b985752aefd90a77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Core::HorizonVR.Core.TaskObject
+  id: PD01_SSD
+  objectType: ssd
+  startZoneId: 
+  startFlags: []
 --- !u!1 &1263939622
 GameObject:
   m_ObjectHideFlags: 0
@@ -957,6 +1077,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 46268a813b290344d84117dd83581c62, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1494251526}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 46268a813b290344d84117dd83581c62, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1494251527}
   m_SourcePrefab: {fileID: 100100000, guid: 46268a813b290344d84117dd83581c62, type: 3}
 --- !u!4 &1494251524 stripped
 Transform:
@@ -989,6 +1112,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.37152284, y: 0.48039997, z: 0.51926744}
   m_Center: {x: 0, y: 0.24019998, z: 0}
+--- !u!114 &1494251527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1494251525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e252c837464f9b985752aefd90a77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Core::HorizonVR.Core.TaskObject
+  id: PK01_PCCase
+  objectType: case
+  startZoneId: 
+  startFlags: []
 --- !u!1 &1520370987
 GameObject:
   m_ObjectHideFlags: 0
@@ -1172,6 +1311,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8287ca6839921dd41a54876d0e5f605a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1680951996}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8287ca6839921dd41a54876d0e5f605a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1680951997}
   m_SourcePrefab: {fileID: 100100000, guid: 8287ca6839921dd41a54876d0e5f605a, type: 3}
 --- !u!4 &1680951994 stripped
 Transform:
@@ -1204,6 +1346,100 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.039450012, y: 0.0064, z: 0.13334998}
   m_Center: {x: 0, y: 0.0031999776, z: 0}
+--- !u!114 &1680951997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1680951995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e252c837464f9b985752aefd90a77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Core::HorizonVR.Core.TaskObject
+  id: PR01_RAM_Stick
+  objectType: ram
+  startZoneId: 
+  startFlags: []
+--- !u!1 &1779235351
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1779235355}
+  - component: {fileID: 1779235354}
+  - component: {fileID: 1779235353}
+  - component: {fileID: 1779235352}
+  m_Layer: 0
+  m_Name: PCRuntime
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1779235352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779235351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53462e76d07ff7c9d8557a768a7bfe96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Interaction::HorizonVR.Interaction.HighlightService
+  registry: {fileID: 1779235354}
+  highlightColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  selectedColor: {r: 0.2, g: 0.85, b: 1, a: 1}
+  tintStrength: 0.45
+--- !u!114 &1779235353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779235351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db5eed184098d0abaa296ae55ab31cb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Scenarios::HorizonVR.Scenarios.ScenarioRuntime
+  scenario: {fileID: 11400000, guid: bac72ba8458bb616db19cd4ce59fbc48, type: 2}
+  recipeId: 
+  logOutcomes: 1
+--- !u!114 &1779235354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779235351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ab1bb2566f8f99c08480a7516b79c60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Core::HorizonVR.Core.SceneRegistry
+  ownSceneOnly: 1
+--- !u!4 &1779235355
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779235351}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1797552440
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1275,6 +1511,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: abbb8957491c9f047a684a78e16a0af9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1797552443}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: abbb8957491c9f047a684a78e16a0af9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1797552444}
   m_SourcePrefab: {fileID: 100100000, guid: abbb8957491c9f047a684a78e16a0af9, type: 3}
 --- !u!4 &1797552441 stripped
 Transform:
@@ -1307,6 +1546,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.3432054, y: 0.043, z: 0.2959148}
   m_Center: {x: 0, y: 0.021500021, z: 0}
+--- !u!114 &1797552444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797552442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e252c837464f9b985752aefd90a77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Core::HorizonVR.Core.TaskObject
+  id: PM01_Motherboard
+  objectType: motherboard
+  startZoneId: 
+  startFlags: []
 --- !u!1001 &1941171897
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1378,6 +1633,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 818b4780629d92b4a8844186642e98ef, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1941171900}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 818b4780629d92b4a8844186642e98ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1941171901}
   m_SourcePrefab: {fileID: 100100000, guid: 818b4780629d92b4a8844186642e98ef, type: 3}
 --- !u!4 &1941171898 stripped
 Transform:
@@ -1410,6 +1668,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.18499747, y: 0.08958, z: 0.18248723}
   m_Center: {x: 0, y: 0.04479, z: 0}
+--- !u!114 &1941171901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1941171899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e252c837464f9b985752aefd90a77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Core::HorizonVR.Core.TaskObject
+  id: PS01_PowerSupply
+  objectType: psu
+  startZoneId: 
+  startFlags: []
 --- !u!1001 &2104706598
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1481,6 +1755,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 860e9986f6686e64098fafe0aeeaa86b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2104706601}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 860e9986f6686e64098fafe0aeeaa86b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2104706602}
   m_SourcePrefab: {fileID: 100100000, guid: 860e9986f6686e64098fafe0aeeaa86b, type: 3}
 --- !u!4 &2104706599 stripped
 Transform:
@@ -1513,9 +1790,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.09716783, y: 0.00444, z: 0.07044343}
   m_Center: {x: 0, y: 0.0022199408, z: 0}
+--- !u!114 &2104706602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2104706600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e252c837464f9b985752aefd90a77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Core::HorizonVR.Core.TaskObject
+  id: PU01_CPU
+  objectType: cpu
+  startZoneId: 
+  startFlags: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1174698889}
   - {fileID: 1263939623}
+  - {fileID: 1779235355}
+  - {fileID: 847141431}

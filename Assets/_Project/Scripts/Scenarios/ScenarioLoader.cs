@@ -1,33 +1,88 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace HorizonVR.Scenarios
 {
     /// <summary>
-    /// Loads one scenario scene additively on top of the base scene, and swaps it for another on request.
-    /// Put one instance in the base scene (HorizonVR_Base). The base scene stays the active scene.
-    /// If the scenario is already open (for example both scenes are open in the Editor), nothing is loaded twice.
+    /// Loads one scenario scene ("level") additively on top of the base scene and swaps it for another on request.
+    /// The base scene (rig, light, room shell, services, menu) stays loaded and active. With no scenario loaded the
+    /// player is in the hub and the menu shows. Scenarios come from a <see cref="ScenarioCatalog"/>.
     /// </summary>
     public class ScenarioLoader : MonoBehaviour
     {
-        [Tooltip("Scenario loaded when the base scene starts. Leave empty to load none (call LoadScenarioAsync yourself).")]
-        [SerializeField] private string startScenario = ScenarioScenes.Kitchen;
+        [SerializeField] ScenarioCatalog catalog;
 
-        /// <summary>Name of the scenario scene that is currently loaded, or null.</summary>
+        [Tooltip("Scenario scene loaded at start. Empty = start in the hub with the menu.")]
+        [SerializeField] string startScenario = "";
+
+        [Tooltip("Moved to the scenario's PlayerSpawn on load and back to the hub spawn on exit (the XR rig).")]
+        [SerializeField] Transform playerRoot;
+
+        [Tooltip("Hub spot in the base scene. Empty = where the player starts.")]
+        [SerializeField] Transform hubSpawn;
+
+        static ScenarioLoader _instance;
+        Pose _hubPose;
+
+        /// <summary>Scene name of the loaded scenario, or null (hub).</summary>
         public static string CurrentScenario { get; private set; }
 
-        private async void Start()
+        public static bool IsLoading { get; private set; }
+
+        /// <summary>Raised after a scenario finished loading or unloading (argument null = back in the hub).</summary>
+        public static event Action<string> ScenarioChanged;
+
+        public static ScenarioCatalog Catalog => _instance != null ? _instance.catalog : null;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() // Domain Reload is off
         {
-            // Pick up a scenario that is already open (Editor with Base + scenario open).
-            foreach (var name in ScenarioScenes.Scenarios)
+            CurrentScenario = null;
+            IsLoading = false;
+            ScenarioChanged = null;
+            _instance = null;
+        }
+
+        void Awake()
+        {
+            _instance = this;
+            var hub = hubSpawn != null ? hubSpawn : playerRoot;
+            _hubPose = hub != null ? new Pose(hub.position, hub.rotation) : Pose.identity;
+        }
+
+        void OnDestroy()
+        {
+            if (_instance == this) _instance = null;
+        }
+
+        async void Start()
+        {
+            // Editor convenience: exactly one scenario open next to Base = play it. Several open = start clean.
+            string open = null;
+            var count = 0;
+            for (var i = 0; i < SceneManager.sceneCount; i++)
             {
-                if (SceneManager.GetSceneByName(name).isLoaded)
-                    CurrentScenario = name;
+                var scene = SceneManager.GetSceneAt(i);
+                if (scene.isLoaded && IsScenario(scene.name)) { open = scene.name; count++; }
             }
 
-            if (CurrentScenario == null && !string.IsNullOrEmpty(startScenario))
-                await LoadScenarioAsync(startScenario);
+            if (count == 1)
+            {
+                CurrentScenario = open;
+                MovePlayer(open);
+                ScenarioChanged?.Invoke(open);
+                return;
+            }
+
+            if (count > 1) await UnloadAllScenariosAsync();
+            if (!string.IsNullOrEmpty(startScenario)) await LoadScenarioAsync(startScenario);
+            else ScenarioChanged?.Invoke(null);
         }
+
+        bool IsScenario(string sceneName) =>
+            sceneName != ScenarioScenes.Base &&
+            (catalog != null ? catalog.FindByScene(sceneName) != null : Array.IndexOf(ScenarioScenes.Scenarios, sceneName) >= 0);
 
         /// <summary>Unloads the current scenario (if different) and loads <paramref name="scenarioName"/> additively.</summary>
         public static async Awaitable LoadScenarioAsync(string scenarioName)
@@ -38,31 +93,91 @@ namespace HorizonVR.Scenarios
                 return;
             }
 
-            if (scenarioName == CurrentScenario && SceneManager.GetSceneByName(scenarioName).isLoaded)
-                return;
+            if (IsLoading) return;
+            if (scenarioName == CurrentScenario && SceneManager.GetSceneByName(scenarioName).isLoaded) return;
 
-            if (CurrentScenario != null && SceneManager.GetSceneByName(CurrentScenario).isLoaded)
-                await SceneManager.UnloadSceneAsync(CurrentScenario);
+            IsLoading = true;
+            try
+            {
+                await UnloadCurrent();
+                if (!SceneManager.GetSceneByName(scenarioName).isLoaded)
+                {
+                    var load = SceneManager.LoadSceneAsync(scenarioName, LoadSceneMode.Additive);
+                    if (load == null)
+                    {
+                        Debug.LogError($"[ScenarioLoader] Scene '{scenarioName}' is not in Build Settings.");
+                        ScenarioChanged?.Invoke(null);
+                        return;
+                    }
+
+                    await load;
+                }
+
+                CurrentScenario = scenarioName;
+                if (_instance != null) _instance.MovePlayer(scenarioName);
+            }
+            finally { IsLoading = false; }
+
+            ScenarioChanged?.Invoke(scenarioName);
+        }
+
+        /// <summary>Leaves the current scenario and returns to the hub (the menu shows again).</summary>
+        public static async Awaitable ExitToHubAsync()
+        {
+            if (IsLoading || CurrentScenario == null) return;
+            IsLoading = true;
+            try
+            {
+                await UnloadCurrent();
+                if (_instance != null) _instance.MovePlayer(null);
+            }
+            finally { IsLoading = false; }
+
+            ScenarioChanged?.Invoke(null);
+        }
+
+        static async Awaitable UnloadCurrent()
+        {
+            var current = CurrentScenario;
+            CurrentScenario = null;
+            if (current != null && SceneManager.GetSceneByName(current).isLoaded)
+                await SceneManager.UnloadSceneAsync(current);
+        }
+
+        async Awaitable UnloadAllScenariosAsync()
+        {
+            for (var i = SceneManager.sceneCount - 1; i >= 0; i--)
+            {
+                var scene = SceneManager.GetSceneAt(i);
+                if (scene.isLoaded && IsScenario(scene.name)) await SceneManager.UnloadSceneAsync(scene);
+            }
 
             CurrentScenario = null;
-            if (SceneManager.GetSceneByName(scenarioName).isLoaded)
+        }
+
+        void MovePlayer(string sceneName)
+        {
+            if (playerRoot == null) return;
+            var pose = _hubPose;
+            if (sceneName != null)
             {
-                CurrentScenario = scenarioName;
-                return;
+                var scene = SceneManager.GetSceneByName(sceneName);
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    var spawn = root.GetComponentInChildren<PlayerSpawn>();
+                    if (spawn == null) continue;
+                    pose = new Pose(spawn.transform.position, Quaternion.Euler(0f, spawn.transform.eulerAngles.y, 0f));
+                    break;
+                }
             }
 
-            var load = SceneManager.LoadSceneAsync(scenarioName, LoadSceneMode.Additive);
-            if (load == null)
-            {
-                Debug.LogError($"[ScenarioLoader] Scene '{scenarioName}' is not in Build Settings.");
-                return;
-            }
-
-            await load;
-            CurrentScenario = scenarioName;
+            playerRoot.SetPositionAndRotation(pose.position, pose.rotation);
+            Physics.SyncTransforms(); // a CharacterController on the rig would otherwise snap back
         }
 
         /// <summary>For UnityEvents / buttons (a UnityEvent cannot call an async method that returns Awaitable).</summary>
         public void LoadScenario(string scenarioName) => _ = LoadScenarioAsync(scenarioName);
+
+        public void ExitToHub() => _ = ExitToHubAsync();
     }
 }

@@ -6,6 +6,8 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, Field
 
+from horizonvr_contracts.outcomes import ActionOutcome
+
 
 class Scenario(StrEnum):
     """Scenarios in the current scope (Report 2 Table 5; Rubik's Cube was replaced)."""
@@ -32,6 +34,17 @@ class SceneObject(BaseModel):
     relations: dict[str, list[str]] = Field(default_factory=dict)
 
 
+class RecipeSummary(BaseModel):
+    """A recipe the assistant may suggest (D3 UC-01: dietary needs, time limit, available items)."""
+
+    id: str = Field(examples=["vegetable_bowl"])
+    name: str
+    ingredients: list[str] = Field(default_factory=list, description="Object IDs needed")
+    dietary_tags: list[str] = Field(default_factory=list, examples=[["vegetarian", "vegan"]])
+    minutes: int | None = None
+    playable: bool = True
+
+
 class SceneState(BaseModel):
     """Filtered scene branch + task progress, owned and versioned by Unity."""
 
@@ -40,6 +53,11 @@ class SceneState(BaseModel):
     task_step: str | None = None
     objects: list[SceneObject] = Field(default_factory=list)
     destinations: list[str] = Field(default_factory=list, description="Currently available targets")
+    recipe_id: str | None = Field(default=None, description="Active recipe/procedure, if any")
+    current_step_id: str | None = Field(default=None, description="Derived by Unity from world state")
+    step_instruction: str | None = None
+    completed_step_ids: list[str] = Field(default_factory=list)
+    available_recipes: list[RecipeSummary] = Field(default_factory=list)
 
 
 class MultimodalInput(BaseModel):
@@ -54,6 +72,9 @@ class AssistantRequest(BaseModel):
     input: MultimodalInput
     scene: SceneState
     history: list[str] = Field(default_factory=list, max_length=6, description="Last six turns (D2 store)")
+    last_outcomes: list[ActionOutcome] = Field(
+        default_factory=list, max_length=8, description="Unity verdicts on the previous reply's actions"
+    )
     profile: str | None = Field(
         default=None,
         description="Optional LLM profile override (see config/models.yaml); default = server env",

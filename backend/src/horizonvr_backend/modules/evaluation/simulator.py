@@ -24,6 +24,7 @@ class Verdict:
 class SimState:
     locations: dict[str, str | None]
     highlighted: set[str] = field(default_factory=set)
+    acted_on: set[str] = field(default_factory=set)
 
 
 class Simulator:
@@ -49,8 +50,12 @@ class Simulator:
                 ):
                     return Verdict(a, False, "prerequisite not met")
             self.state.locations[a.target_id] = a.destination_id
+        elif a.action is ActionType.USE:
+            if not a.destination_id or a.destination_id not in self.destinations:
+                return Verdict(a, False, "destination unavailable")
         elif a.action is ActionType.HIGHLIGHT:
             self.state.highlighted.add(a.target_id)
+        self.state.acted_on.add(a.target_id)
         return Verdict(a, True)
 
     @property
@@ -82,6 +87,7 @@ def judge(case: EvalCase, reply: AssistantReply) -> Outcome:
             bool(reply.actions)
             and all(sim.state.locations.get(o) == loc for o, loc in g.locations.items())
             and set(g.highlighted) <= sim.state.highlighted
+            and set(g.acted_on) <= sim.state.acted_on
             and (not g.highlighted_any_of or bool(set(g.highlighted_any_of) & sim.state.highlighted))
         )
     elif case.expect is Expect.CLARIFICATION:

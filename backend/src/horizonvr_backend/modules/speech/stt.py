@@ -7,7 +7,8 @@ from horizonvr_backend.core.config import get_settings
 
 # Mitigation 4 (Report 2): bias recognition toward project vocabulary.
 PROJECT_VOCABULARY = (
-    "CPU, GPU, RAM, SSD, PSU, motherboard, CPU cooler, backplate, bracket, M.2 slot, bowl, stove, fridge"
+    "CPU, GPU, RAM, SSD, PSU, motherboard, CPU cooler, backplate, bracket, M.2 slot, bowl, stove, fridge, "
+    "tomato, cucumber, lettuce, spoon, sink, rinse, stir"
 )
 
 
@@ -16,11 +17,16 @@ def _model() -> Any:
     from faster_whisper import WhisperModel
 
     s = get_settings()
-    return WhisperModel(s.whisper_model, device=s.whisper_device, compute_type="default")
+    return WhisperModel(s.whisper_model, device=s.whisper_device, compute_type=s.whisper_compute_type)
 
 
 def transcribe(audio: IO[bytes]) -> dict[str, object]:
-    segments, info = _model().transcribe(audio, vad_filter=True, initial_prompt=PROJECT_VOCABULARY)
+    segments, info = _model().transcribe(
+        audio,
+        vad_filter=True,
+        beam_size=get_settings().whisper_beam_size,
+        initial_prompt=PROJECT_VOCABULARY,
+    )
     segs = list(segments)
     return {
         "text": " ".join(s.text.strip() for s in segs).strip(),

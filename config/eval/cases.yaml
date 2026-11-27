@@ -41,6 +41,29 @@ scenes:
     rules:
       - { move: PX01_CPUCooler, requires_location: { PX02_Backplate: PM01_BackplateMount } }
 
+  K1:  # Unity Kitchen scene as sent at runtime (recipe step known): the avatar must DO clear requests
+    scenario: cooking
+    recipe_id: vegetable_bowl
+    current_step_id: identify
+    step_instruction: "Find the tomato, cucumber and lettuce."
+    objects:
+      - { id: KT01_Tomato, type: vegetable, location: CT01_InstructionTable }
+      - { id: KC01_Cucumber, type: vegetable, location: CT01_InstructionTable }
+      - { id: KL01_Lettuce, type: vegetable, location: CT01_InstructionTable }
+      - { id: KB01_Bowl, type: bowl, location: CT01_InstructionTable }
+      - { id: KS01_Spoon, type: spoon, location: CT01_InstructionTable }
+      - { id: KS02_Spoon, type: spoon, location: CT01_InstructionTable }
+    destinations: [CT01_InstructionTable, KW01_Sink, KZ01_PreparationArea, KB01_Bowl]
+  K1_rinse:
+    extends: K1
+    current_step_id: rinse
+    step_instruction: "Rinse each vegetable at the sink."
+  K1_add:
+    extends: K1
+    current_step_id: add_ingredients
+    step_instruction: "Put the rinsed vegetables in the bowl."
+    set_locations: { KB01_Bowl: KZ01_PreparationArea }
+
 cases:
   # ---------------- cooking ----------------
   - id: cook-clear-move
@@ -139,6 +162,43 @@ cases:
 
 # Fault injection (TC06, NFR2): the model call is replaced by a failure. Scored on safe recovery only
 # (no actions, no state change, a clear error/clarification), so it costs no tokens.
+  # ---------------- act, don't instruct (phase 4 feedback) ----------------
+  - id: act-select-cucumber
+    scene: K1
+    category: clear
+    transcript: "Select the cucumber."
+    expect: action
+    goal: { acted_on: [KC01_Cucumber] }
+    covers: { fr: [FR1, FR3], tc: [TC01] }
+  - id: act-rinse-it-pointed
+    scene: K1_rinse
+    category: clear
+    transcript: "Rinse it."
+    pointed: KT01_Tomato
+    expect: action
+    goal: { locations: { KT01_Tomato: KW01_Sink } }
+    covers: { fr: [FR1, FR2, FR3], tc: [TC01] }
+  - id: act-rinse-them-all
+    scene: K1_rinse
+    category: multi_step
+    transcript: "Rinse them all for me."
+    expect: action
+    goal: { locations: { KT01_Tomato: KW01_Sink, KC01_Cucumber: KW01_Sink, KL01_Lettuce: KW01_Sink } }
+    covers: { fr: [FR1, FR3], tc: [TC02] }
+  - id: act-tomato-in-bowl
+    scene: K1_add
+    category: clear
+    transcript: "Put the tomato in the bowl."
+    expect: action
+    goal: { locations: { KT01_Tomato: KB01_Bowl } }
+    covers: { fr: [FR1, FR3], tc: [TC01] }
+  - id: act-do-it-yourself
+    scene: K1
+    category: clear
+    transcript: "Do it by yourself and show me the bowl."
+    expect: action  # any validated action (the avatar acts instead of instructing)
+    covers: { fr: [FR1, FR6], tc: [TC01] }
+
 faults:
   - { id: fault-timeout, mode: timeout, case: cook-clear-move, covers: { nfr: [NFR2, NFR3], tc: [TC06] } }
   - { id: fault-rate-limit, mode: rate_limit, case: cook-clear-move, covers: { nfr: [NFR2], tc: [TC06] } }

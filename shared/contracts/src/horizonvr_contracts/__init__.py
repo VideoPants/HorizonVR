@@ -11,29 +11,36 @@ from horizonvr_contracts.actions import (
     ActionType,
     AssistantReply,
     Clarification,
+    Gesture,
     ReplyKind,
 )
 from horizonvr_contracts.context import (
     AssistantRequest,
     InputCondition,
     MultimodalInput,
+    RecipeSummary,
     Scenario,
     SceneObject,
     SceneState,
 )
+from horizonvr_contracts.outcomes import ActionOutcome, ValidationReason
 
 __all__ = [
+    "ActionOutcome",
     "ActionProposal",
     "ActionType",
     "AssistantReply",
     "AssistantRequest",
     "Clarification",
+    "Gesture",
     "InputCondition",
     "MultimodalInput",
+    "RecipeSummary",
     "ReplyKind",
     "Scenario",
     "SceneObject",
     "SceneState",
+    "ValidationReason",
 ]
 
-SCHEMA_VERSION = "0.1.0-draft"
+SCHEMA_VERSION = "0.2.0-draft"

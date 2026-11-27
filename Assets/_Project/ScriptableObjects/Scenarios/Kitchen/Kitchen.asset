@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 217e0ee1aa846d3f294aef88e119513d, type: 3}
+  m_Name: Kitchen
+  m_EditorClassIdentifier: HorizonVR.Scenarios::HorizonVR.Scenarios.ScenarioDefinition
+  id: kitchen
+  displayName: Kitchen
+  description: 'Make a vegetable bowl with the chef: identify, rinse, combine.'
+  scenarioKey: cooking
+  sceneName: Kitchen
+  catalog: {fileID: 11400000, guid: c8194592fb09b8d8bb1d7b345ab80464, type: 2}
+  recipes:
+  - {fileID: 11400000, guid: 8bb4dda627b83e8bb8d185a6cf92f16b, type: 2}
+  - {fileID: 11400000, guid: dd9fba45acab738559a550af66f013ef, type: 2}
+  - {fileID: 11400000, guid: 93c040e59a7a3f87ab25e60f38e3aab6, type: 2}
+  defaultRecipe: {fileID: 11400000, guid: 8bb4dda627b83e8bb8d185a6cf92f16b, type: 2}

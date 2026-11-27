@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from horizonvr_contracts import AssistantReply, AssistantRequest, ReplyKind
 
 from horizonvr_backend.modules.assistant.graph import build_graph
+from horizonvr_backend.modules.assistant.nodes.errors import spoken_error
 from horizonvr_backend.modules.llm import LLMPort, UnknownProfileError, get_hub
 
 
@@ -55,6 +56,7 @@ async def run_turn(req: AssistantRequest, llm: LLMPort | None = None) -> TurnRes
             scene_version=req.scene.scene_version,
             kind=ReplyKind.ERROR,
             error="deadline_exceeded",
+            speech=spoken_error("deadline_exceeded"),
             profile=req.profile,
         )
         result = TurnResult(reply=reply)

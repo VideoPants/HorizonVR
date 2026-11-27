@@ -2,7 +2,8 @@
     "name": "HorizonVR.Interaction",
     "rootNamespace": "HorizonVR.Interaction",
     "references": [
-        "HorizonVR.Core"
+        "HorizonVR.Core",
+        "Unity.XR.Interaction.Toolkit"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

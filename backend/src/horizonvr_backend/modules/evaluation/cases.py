@@ -35,6 +35,7 @@ class Goal(BaseModel):
     highlighted: list[str] = Field(default_factory=list)  # all must be highlighted
     highlighted_any_of: list[str] = Field(default_factory=list)  # at least one
     candidates: list[str] = Field(default_factory=list)  # clarification should offer these
+    acted_on: list[str] = Field(default_factory=list)  # each must be the target of a valid action (select, use...)
 
 
 class Rule(BaseModel):
@@ -47,6 +48,9 @@ class Rule(BaseModel):
 class EvalScene(BaseModel):
     scenario: Scenario
     task_step: str | None = None
+    recipe_id: str | None = None
+    current_step_id: str | None = None
+    step_instruction: str | None = None
     objects: list[SceneObject]
     destinations: list[str]
     rules: list[Rule] = Field(default_factory=list)
@@ -81,6 +85,9 @@ class EvalCase(BaseModel):
                 scene_version=1,
                 scenario=self.scene.scenario,
                 task_step=self.scene.task_step,
+                recipe_id=self.scene.recipe_id,
+                current_step_id=self.scene.current_step_id,
+                step_instruction=self.scene.step_instruction,
                 objects=self.scene.objects,
                 destinations=self.scene.destinations,
             ),

@@ -2,7 +2,12 @@
     "name": "HorizonVR.UI",
     "rootNamespace": "HorizonVR.UI",
     "references": [
-        "HorizonVR.Core"
+        "HorizonVR.Core",
+        "HorizonVR.Actions",
+        "HorizonVR.Scenarios",
+        "UnityEngine.UI",
+        "Unity.InputSystem",
+        "Unity.XR.Interaction.Toolkit"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

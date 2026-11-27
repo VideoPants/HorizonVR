@@ -39,6 +39,12 @@ namespace HorizonVR.Backend.Contracts
         public MultimodalInput Input { get; set; }
 
         /// <summary>
+        /// Unity verdicts on the previous reply's actions
+        /// </summary>
+        [JsonProperty("last_outcomes", NullValueHandling = NullValueHandling.Ignore)]
+        public List<ActionOutcome>? LastOutcomes { get; set; }
+
+        /// <summary>
         /// Optional LLM profile override (see config/models.yaml); default = server env
         /// </summary>
         [JsonProperty("profile")]
@@ -72,11 +78,56 @@ namespace HorizonVR.Backend.Contracts
         public string Transcript { get; set; }
     }
 
+    public partial class ActionOutcome
+    {
+        [JsonProperty("accepted")]
+        public bool Accepted { get; set; }
+
+        [JsonProperty("action")]
+        public LastOutcomeAction Action { get; set; }
+
+        /// <summary>
+        /// Short human-readable explanation
+        /// </summary>
+        [JsonProperty("message")]
+        public string? Message { get; set; }
+
+        [JsonProperty("reason")]
+        public ValidationReason? Reason { get; set; }
+    }
+
+    public partial class LastOutcomeAction
+    {
+        [JsonProperty("action")]
+        public ActionType Action { get; set; }
+
+        [JsonProperty("destination_id")]
+        public string? DestinationId { get; set; }
+
+        [JsonProperty("parameters", NullValueHandling = NullValueHandling.Ignore)]
+        public Dictionary<string, object>? Parameters { get; set; }
+
+        [JsonProperty("target_id")]
+        public string TargetId { get; set; }
+    }
+
     /// <summary>
     /// Filtered scene branch + task progress, owned and versioned by Unity.
     /// </summary>
     public partial class SceneState
     {
+        [JsonProperty("available_recipes", NullValueHandling = NullValueHandling.Ignore)]
+        public List<RecipeSummary>? AvailableRecipes { get; set; }
+
+        [JsonProperty("completed_step_ids", NullValueHandling = NullValueHandling.Ignore)]
+        public List<string>? CompletedStepIds { get; set; }
+
+        /// <summary>
+        /// Derived by Unity from world state
+        /// </summary>
+        [JsonProperty("current_step_id")]
+        public string? CurrentStepId { get; set; }
+
         /// <summary>
         /// Currently available targets
         /// </summary>
@@ -85,6 +136,12 @@ namespace HorizonVR.Backend.Contracts
 
         [JsonProperty("objects", NullValueHandling = NullValueHandling.Ignore)]
         public List<SceneObject>? Objects { get; set; }
+
+        /// <summary>
+        /// Active recipe/procedure, if any
+        /// </summary>
+        [JsonProperty("recipe_id")]
+        public string? RecipeId { get; set; }
 
         [JsonProperty("scenario")]
         public Scenario Scenario { get; set; }
@@ -95,8 +152,38 @@ namespace HorizonVR.Backend.Contracts
         [JsonProperty("scene_version")]
         public long SceneVersion { get; set; }
 
+        [JsonProperty("step_instruction")]
+        public string? StepInstruction { get; set; }
+
         [JsonProperty("task_step")]
         public string? TaskStep { get; set; }
+    }
+
+    /// <summary>
+    /// A recipe the assistant may suggest (D3 UC-01: dietary needs, time limit, available items).
+    /// </summary>
+    public partial class RecipeSummary
+    {
+        [JsonProperty("dietary_tags", NullValueHandling = NullValueHandling.Ignore)]
+        public List<string>? DietaryTags { get; set; }
+
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        /// <summary>
+        /// Object IDs needed
+        /// </summary>
+        [JsonProperty("ingredients", NullValueHandling = NullValueHandling.Ignore)]
+        public List<string>? Ingredients { get; set; }
+
+        [JsonProperty("minutes")]
+        public long? Minutes { get; set; }
+
+        [JsonProperty("name")]
+        public string Name { get; set; }
+
+        [JsonProperty("playable", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? Playable { get; set; }
     }
 
     /// <summary>
@@ -129,13 +216,22 @@ namespace HorizonVR.Backend.Contracts
     public partial class AssistantReply
     {
         [JsonProperty("actions", NullValueHandling = NullValueHandling.Ignore)]
-        public List<ActionProposal>? Actions { get; set; }
+        public List<ActionElement>? Actions { get; set; }
 
         [JsonProperty("clarification")]
         public Clarification? Clarification { get; set; }
 
         [JsonProperty("error")]
         public string? Error { get; set; }
+
+        [JsonProperty("gesture", NullValueHandling = NullValueHandling.Ignore)]
+        public Gesture? Gesture { get; set; }
+
+        /// <summary>
+        /// Objects Unity should highlight
+        /// </summary>
+        [JsonProperty("highlight_ids", NullValueHandling = NullValueHandling.Ignore)]
+        public List<string>? HighlightIds { get; set; }
 
         [JsonProperty("kind")]
         public ReplyKind Kind { get; set; }
@@ -165,7 +261,7 @@ namespace HorizonVR.Backend.Contracts
         public string? Speech { get; set; }
     }
 
-    public partial class ActionProposal
+    public partial class ActionElement
     {
         [JsonProperty("action")]
         public ActionType Action { get; set; }
@@ -198,14 +294,24 @@ namespace HorizonVR.Backend.Contracts
     public enum InputCondition { M, S };
 
     /// <summary>
+    /// Shared action catalogue (FR5). Not all are implemented in the first build.
+    /// </summary>
+    public enum ActionType { Confirm, Demonstrate, Highlight, Hold, Inspect, Move, Rotate, Select, Use };
+
+    /// <summary>
+    /// Why Unity refused a proposal. Mirrors HorizonVR.Actions.ValidationReason in C#.
+    /// </summary>
+    public enum ValidationReason { DestinationUnavailable, MissingDestination, NotAllowedForTarget, PreconditionFailed, StaleSceneVersion, UnknownAction, UnknownDestination, UnknownTarget, WrongStep };
+
+    /// <summary>
     /// Scenarios in the current scope (Report 2 Table 5; Rubik's Cube was replaced).
     /// </summary>
     public enum Scenario { BasicMove, Cooking, PcAssembly };
 
     /// <summary>
-    /// Shared action catalogue (FR5). Not all are implemented in the first build.
+    /// Optional avatar body cue that accompanies the speech (embodied guidance).
     /// </summary>
-    public enum ActionType { Confirm, Demonstrate, Highlight, Hold, Inspect, Move, Rotate, Select };
+    public enum Gesture { Demonstrate, Nod, None, Point };
 
     public enum ReplyKind { Action, Clarification, Error, Guidance };
 
@@ -234,8 +340,10 @@ namespace HorizonVR.Backend.Contracts
             Converters =
             {
                 InputConditionConverter.Singleton,
-                ScenarioConverter.Singleton,
                 ActionTypeConverter.Singleton,
+                ValidationReasonConverter.Singleton,
+                ScenarioConverter.Singleton,
+                GestureConverter.Singleton,
                 ReplyKindConverter.Singleton,
                 new IsoDateTimeConverter { DateTimeStyles = DateTimeStyles.AssumeUniversal }
             },
@@ -281,6 +389,158 @@ namespace HorizonVR.Backend.Contracts
         }
 
         public static readonly InputConditionConverter Singleton = new InputConditionConverter();
+    }
+
+    internal class ActionTypeConverter : JsonConverter
+    {
+        public override bool CanConvert(Type t) => t == typeof(ActionType) || t == typeof(ActionType?);
+
+        public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            var value = serializer.Deserialize<string>(reader);
+            switch (value)
+            {
+                case "confirm":
+                    return ActionType.Confirm;
+                case "demonstrate":
+                    return ActionType.Demonstrate;
+                case "highlight":
+                    return ActionType.Highlight;
+                case "hold":
+                    return ActionType.Hold;
+                case "inspect":
+                    return ActionType.Inspect;
+                case "move":
+                    return ActionType.Move;
+                case "rotate":
+                    return ActionType.Rotate;
+                case "select":
+                    return ActionType.Select;
+                case "use":
+                    return ActionType.Use;
+            }
+            throw new Exception("Cannot unmarshal type ActionType");
+        }
+
+        public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
+        {
+            if (untypedValue == null)
+            {
+                serializer.Serialize(writer, null);
+                return;
+            }
+            var value = (ActionType)untypedValue;
+            switch (value)
+            {
+                case ActionType.Confirm:
+                    serializer.Serialize(writer, "confirm");
+                    return;
+                case ActionType.Demonstrate:
+                    serializer.Serialize(writer, "demonstrate");
+                    return;
+                case ActionType.Highlight:
+                    serializer.Serialize(writer, "highlight");
+                    return;
+                case ActionType.Hold:
+                    serializer.Serialize(writer, "hold");
+                    return;
+                case ActionType.Inspect:
+                    serializer.Serialize(writer, "inspect");
+                    return;
+                case ActionType.Move:
+                    serializer.Serialize(writer, "move");
+                    return;
+                case ActionType.Rotate:
+                    serializer.Serialize(writer, "rotate");
+                    return;
+                case ActionType.Select:
+                    serializer.Serialize(writer, "select");
+                    return;
+                case ActionType.Use:
+                    serializer.Serialize(writer, "use");
+                    return;
+            }
+            throw new Exception("Cannot marshal type ActionType");
+        }
+
+        public static readonly ActionTypeConverter Singleton = new ActionTypeConverter();
+    }
+
+    internal class ValidationReasonConverter : JsonConverter
+    {
+        public override bool CanConvert(Type t) => t == typeof(ValidationReason) || t == typeof(ValidationReason?);
+
+        public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            var value = serializer.Deserialize<string>(reader);
+            switch (value)
+            {
+                case "destination_unavailable":
+                    return ValidationReason.DestinationUnavailable;
+                case "missing_destination":
+                    return ValidationReason.MissingDestination;
+                case "not_allowed_for_target":
+                    return ValidationReason.NotAllowedForTarget;
+                case "precondition_failed":
+                    return ValidationReason.PreconditionFailed;
+                case "stale_scene_version":
+                    return ValidationReason.StaleSceneVersion;
+                case "unknown_action":
+                    return ValidationReason.UnknownAction;
+                case "unknown_destination":
+                    return ValidationReason.UnknownDestination;
+                case "unknown_target":
+                    return ValidationReason.UnknownTarget;
+                case "wrong_step":
+                    return ValidationReason.WrongStep;
+            }
+            throw new Exception("Cannot unmarshal type ValidationReason");
+        }
+
+        public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
+        {
+            if (untypedValue == null)
+            {
+                serializer.Serialize(writer, null);
+                return;
+            }
+            var value = (ValidationReason)untypedValue;
+            switch (value)
+            {
+                case ValidationReason.DestinationUnavailable:
+                    serializer.Serialize(writer, "destination_unavailable");
+                    return;
+                case ValidationReason.MissingDestination:
+                    serializer.Serialize(writer, "missing_destination");
+                    return;
+                case ValidationReason.NotAllowedForTarget:
+                    serializer.Serialize(writer, "not_allowed_for_target");
+                    return;
+                case ValidationReason.PreconditionFailed:
+                    serializer.Serialize(writer, "precondition_failed");
+                    return;
+                case ValidationReason.StaleSceneVersion:
+                    serializer.Serialize(writer, "stale_scene_version");
+                    return;
+                case ValidationReason.UnknownAction:
+                    serializer.Serialize(writer, "unknown_action");
+                    return;
+                case ValidationReason.UnknownDestination:
+                    serializer.Serialize(writer, "unknown_destination");
+                    return;
+                case ValidationReason.UnknownTarget:
+                    serializer.Serialize(writer, "unknown_target");
+                    return;
+                case ValidationReason.WrongStep:
+                    serializer.Serialize(writer, "wrong_step");
+                    return;
+            }
+            throw new Exception("Cannot marshal type ValidationReason");
+        }
+
+        public static readonly ValidationReasonConverter Singleton = new ValidationReasonConverter();
     }
 
     internal class ScenarioConverter : JsonConverter
@@ -329,9 +589,9 @@ namespace HorizonVR.Backend.Contracts
         public static readonly ScenarioConverter Singleton = new ScenarioConverter();
     }
 
-    internal class ActionTypeConverter : JsonConverter
+    internal class GestureConverter : JsonConverter
     {
-        public override bool CanConvert(Type t) => t == typeof(ActionType) || t == typeof(ActionType?);
+        public override bool CanConvert(Type t) => t == typeof(Gesture) || t == typeof(Gesture?);
 
         public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
         {
@@ -339,24 +599,16 @@ namespace HorizonVR.Backend.Contracts
             var value = serializer.Deserialize<string>(reader);
             switch (value)
             {
-                case "confirm":
-                    return ActionType.Confirm;
                 case "demonstrate":
-                    return ActionType.Demonstrate;
-                case "highlight":
-                    return ActionType.Highlight;
-                case "hold":
-                    return ActionType.Hold;
-                case "inspect":
-                    return ActionType.Inspect;
-                case "move":
-                    return ActionType.Move;
-                case "rotate":
-                    return ActionType.Rotate;
-                case "select":
-                    return ActionType.Select;
+                    return Gesture.Demonstrate;
+                case "nod":
+                    return Gesture.Nod;
+                case "none":
+                    return Gesture.None;
+                case "point":
+                    return Gesture.Point;
             }
-            throw new Exception("Cannot unmarshal type ActionType");
+            throw new Exception("Cannot unmarshal type Gesture");
         }
 
         public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
@@ -366,38 +618,26 @@ namespace HorizonVR.Backend.Contracts
                 serializer.Serialize(writer, null);
                 return;
             }
-            var value = (ActionType)untypedValue;
+            var value = (Gesture)untypedValue;
             switch (value)
             {
-                case ActionType.Confirm:
-                    serializer.Serialize(writer, "confirm");
-                    return;
-                case ActionType.Demonstrate:
+                case Gesture.Demonstrate:
                     serializer.Serialize(writer, "demonstrate");
                     return;
-                case ActionType.Highlight:
-                    serializer.Serialize(writer, "highlight");
+                case Gesture.Nod:
+                    serializer.Serialize(writer, "nod");
                     return;
-                case ActionType.Hold:
-                    serializer.Serialize(writer, "hold");
+                case Gesture.None:
+                    serializer.Serialize(writer, "none");
                     return;
-                case ActionType.Inspect:
-                    serializer.Serialize(writer, "inspect");
-                    return;
-                case ActionType.Move:
-                    serializer.Serialize(writer, "move");
-                    return;
-                case ActionType.Rotate:
-                    serializer.Serialize(writer, "rotate");
-                    return;
-                case ActionType.Select:
-                    serializer.Serialize(writer, "select");
+                case Gesture.Point:
+                    serializer.Serialize(writer, "point");
                     return;
             }
-            throw new Exception("Cannot marshal type ActionType");
+            throw new Exception("Cannot marshal type Gesture");
         }
 
-        public static readonly ActionTypeConverter Singleton = new ActionTypeConverter();
+        public static readonly GestureConverter Singleton = new GestureConverter();
     }
 
     internal class ReplyKindConverter : JsonConverter

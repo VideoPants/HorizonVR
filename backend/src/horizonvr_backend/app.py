@@ -11,6 +11,7 @@ from horizonvr_backend.core.logging import configure_logging
 from horizonvr_backend.modules.assistant.router import router as assistant_router
 from horizonvr_backend.modules.health.router import router as health_router
 from horizonvr_backend.modules.speech.router import router as speech_router
+from horizonvr_backend.modules.speech.warmup import start_warmup
 from horizonvr_backend.modules.telemetry.router import router as telemetry_router
 
 
@@ -18,6 +19,8 @@ from horizonvr_backend.modules.telemetry.router import router as telemetry_route
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     configure_logging()
     init_db()
+    if get_settings().speech_warmup:
+        start_warmup()
     yield
 
 

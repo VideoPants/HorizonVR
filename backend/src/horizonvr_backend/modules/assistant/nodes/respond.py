@@ -3,6 +3,7 @@
 from horizonvr_contracts import AssistantReply, ReplyKind
 
 from horizonvr_backend.modules.assistant.graph.state import AssistantState
+from horizonvr_backend.modules.assistant.nodes.errors import spoken_error
 
 REPHRASE = "I wasn't sure what you meant. Could you say that again, or point at the object?"
 
@@ -16,7 +17,7 @@ def respond(state: AssistantState) -> AssistantState:
         "model": state.get("model"),
     }
     if state.get("error"):
-        reply = AssistantReply(**base, kind=ReplyKind.ERROR, error=state["error"])
+        reply = AssistantReply(**base, kind=ReplyKind.ERROR, error=state["error"], speech=spoken_error(state["error"]))
     elif state.get("issues") or state.get("output") is None:
         # Output still unusable after the repair budget: ask the user instead of guessing (NFR1/NFR2).
         from horizonvr_contracts import Clarification

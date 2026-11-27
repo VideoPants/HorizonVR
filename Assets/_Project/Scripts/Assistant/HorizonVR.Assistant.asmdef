@@ -4,6 +4,11 @@
     "references": [
         "HorizonVR.Core",
         "HorizonVR.Actions",
+        "HorizonVR.Scenarios",
+        "HorizonVR.Interaction",
+        "HorizonVR.Speech",
+        "HorizonVR.Telemetry",
+        "HorizonVR.BackendClient",
         "Unity.TextMeshPro",
         "UnityEngine.UI",
         "Unity.InputSystem"

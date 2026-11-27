@@ -4,7 +4,14 @@
     "references": [
         "HorizonVR.Core",
         "HorizonVR.Actions",
-        "HorizonVR.Scenarios"
+        "HorizonVR.Scenarios",
+        "HorizonVR.Interaction",
+        "HorizonVR.UI",
+        "HorizonVR.Assistant",
+        "HorizonVR.Speech",
+        "uLipSync.Runtime",
+        "Unity.XR.Interaction.Toolkit",
+        "Unity.XR.CoreUtils"
     ],
     "includePlatforms": [
         "Editor"
