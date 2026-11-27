@@ -1,0 +1,17 @@
+{
+    "name": "HorizonVR.Assistant",
+    "rootNamespace": "HorizonVR.Assistant",
+    "references": [
+        "HorizonVR.Core",
+        "HorizonVR.Actions"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

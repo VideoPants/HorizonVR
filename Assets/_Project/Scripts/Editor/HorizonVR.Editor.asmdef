@@ -1,0 +1,20 @@
+{
+    "name": "HorizonVR.Editor",
+    "rootNamespace": "HorizonVR.Editor",
+    "references": [
+        "HorizonVR.Core",
+        "HorizonVR.Actions",
+        "HorizonVR.Scenarios"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

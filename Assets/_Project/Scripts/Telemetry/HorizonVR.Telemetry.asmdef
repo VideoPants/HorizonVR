@@ -1,0 +1,16 @@
+{
+    "name": "HorizonVR.Telemetry",
+    "rootNamespace": "HorizonVR.Telemetry",
+    "references": [
+        "HorizonVR.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

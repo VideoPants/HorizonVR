@@ -1,0 +1,24 @@
+{
+    "name": "HorizonVR.Tests.PlayMode",
+    "rootNamespace": "HorizonVR.Tests.PlayMode",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "HorizonVR.Core",
+        "HorizonVR.Actions",
+        "HorizonVR.Scenarios"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
