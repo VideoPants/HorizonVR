@@ -3,7 +3,10 @@
     "rootNamespace": "HorizonVR.Assistant",
     "references": [
         "HorizonVR.Core",
-        "HorizonVR.Actions"
+        "HorizonVR.Actions",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
