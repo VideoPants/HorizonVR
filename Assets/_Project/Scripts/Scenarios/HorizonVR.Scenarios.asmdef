@@ -4,7 +4,8 @@
     "references": [
         "HorizonVR.Core",
         "HorizonVR.Actions",
-        "HorizonVR.Interaction"
+        "HorizonVR.Interaction",
+        "HorizonVR.Platform"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

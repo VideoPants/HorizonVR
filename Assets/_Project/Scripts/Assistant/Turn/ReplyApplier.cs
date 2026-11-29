@@ -67,13 +67,28 @@ namespace HorizonVR.Assistant
             _cued.Clear();
         }
 
-        static string ChooseSpeech(AssistantReply reply, AppliedReply applied)
+        /// <summary>
+        /// The reply's own words when the avatar did something; the validator's message only explains the part that
+        /// failed (appended), or replaces the speech when nothing could be done at all.
+        /// </summary>
+        internal static string ChooseSpeech(AssistantReply reply, AppliedReply applied)
         {
+            ActionOutcomeRecord refused = null;
+            var anyAccepted = false;
             foreach (var o in applied.Outcomes)
-                if (!o.Accepted)
-                    return string.IsNullOrEmpty(o.Result.Message) ? "I can't do that right now." : o.Result.Message;
-            if (!string.IsNullOrEmpty(reply.Speech)) return reply.Speech;
-            if (reply.Clarification != null) return reply.Clarification.Question;
+            {
+                if (o.Accepted) anyAccepted = true;
+                else refused ??= o;
+            }
+
+            var own = !string.IsNullOrEmpty(reply.Speech) ? reply.Speech : reply.Clarification?.Question;
+            if (refused != null)
+            {
+                var why = string.IsNullOrEmpty(refused.Result.Message) ? "I couldn't finish that." : refused.Result.Message;
+                return anyAccepted && !string.IsNullOrEmpty(own) ? $"{own} {why}" : why;
+            }
+
+            if (!string.IsNullOrEmpty(own)) return own;
             return reply.Kind == ReplyKind.Error ? "Something went wrong. You can keep going by hand." : "Done.";
         }
     }

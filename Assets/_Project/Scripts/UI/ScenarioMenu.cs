@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HorizonVR.Scenarios;
+using HorizonVR.Platform;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -9,13 +10,18 @@ namespace HorizonVR.UI
     /// <summary>
     /// Scenario selector ("level select"). In the hub: a world-space menu built from the <see cref="ScenarioCatalog"/>
     /// (click / controller ray, or keys 1–9). In a scenario: a small "Menu" button that follows the view
-    /// (or Esc) returns to the hub. Lives in the base scene next to the <see cref="ScenarioLoader"/>.
+    /// (or the Back action: Esc, Y, left Menu) returns to the hub. Lives in the base scene next to the <see cref="ScenarioLoader"/>.
     /// </summary>
     public sealed class ScenarioMenu : MonoBehaviour
     {
         [SerializeField] ScenarioCatalog catalog;
         [SerializeField, Tooltip("Hub menu position relative to this transform")] Vector3 menuOffset = new Vector3(0f, 1.45f, 1.4f);
-        [SerializeField] Key exitKey = Key.Escape;
+        [SerializeField, Tooltip("Optional: another action; empty = HorizonVR/Back (Esc, Y, left Menu button)")]
+        InputActionReference backAction;
+
+        InputAction _back;
+
+        static string HubHint => HorizonControls.InHeadset ? "Point with a controller and pull the trigger." : "Point and click, or press 1–9.";
 
         readonly List<ScenarioDefinition> _entries = new List<ScenarioDefinition>();
         RectTransform _menu, _exit;
@@ -52,13 +58,13 @@ namespace HorizonVR.UI
             }
 
             if (_entries.Count == 0) WorldPanel.Label(_menu, "No scenarios in the catalog.", 28);
-            _status = WorldPanel.Label(_menu, "Point and click, or press 1–9.", 24);
+            _status = WorldPanel.Label(_menu, HubHint, 24);
         }
 
         void BuildExitButton()
         {
             _exit = WorldPanel.Create("ExitToMenu_Canvas", transform, new Vector2(300, 120));
-            WorldPanel.Button(_exit, "☰  Menu (Esc)", 72, Exit);
+            WorldPanel.Button(_exit, $"☰  Menu ({HorizonControls.Hint(HorizonControls.Back)})", 72, Exit);
             _exit.gameObject.SetActive(false);
         }
 
@@ -77,7 +83,7 @@ namespace HorizonVR.UI
             var inHub = string.IsNullOrEmpty(scenario);
             _menu.gameObject.SetActive(inHub);
             _exit.gameObject.SetActive(!inHub);
-            if (inHub && _status != null) _status.text = "Point and click, or press 1–9.";
+            if (inHub && _status != null) _status.text = HubHint;
             if (inHub) FaceMenuToPlayer();
         }
 
@@ -94,10 +100,11 @@ namespace HorizonVR.UI
 
         void Update()
         {
+            _back ??= HorizonControls.Resolve(backAction, HorizonControls.Back);
+            var typing = GUIUtility.keyboardControl != 0; // typing in the assistant box
+            if (_back != null && _back.WasPressedThisFrame() && ExitVisible && !(typing && HorizonControls.FromKeyboard(_back))) Exit();
             var keyboard = Keyboard.current;
-            if (keyboard == null || GUIUtility.keyboardControl != 0) return; // typing in the assistant box
-            if (keyboard[exitKey].wasPressedThisFrame && ExitVisible) Exit();
-            if (!MenuVisible) return;
+            if (keyboard == null || typing || !MenuVisible) return;
             for (var i = 0; i < _entries.Count && i < 9; i++)
                 if (keyboard[Key.Digit1 + i].wasPressedThisFrame || keyboard[Key.Numpad1 + i].wasPressedThisFrame)
                     Enter(_entries[i]);

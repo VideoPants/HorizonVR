@@ -41,6 +41,38 @@
       "title": "ActionOutcome",
       "type": "object"
     },
+    "ActionPatternSpec": {
+      "description": "Matches an action by verb, target and destination. Empty target list / no destination = any.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ActionType"
+        },
+        "target_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Target Ids",
+          "type": "array"
+        },
+        "destination_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Destination Id"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "ActionPatternSpec",
+      "type": "object"
+    },
     "ActionProposal": {
       "properties": {
         "action": {
@@ -97,6 +129,128 @@
       "title": "ActionType",
       "type": "string"
     },
+    "ConditionKind": {
+      "enum": [
+        "in_zone",
+        "has_flag",
+        "lacks_flag"
+      ],
+      "title": "ConditionKind",
+      "type": "string"
+    },
+    "ConditionSpec": {
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ConditionKind"
+        },
+        "object_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Object Ids",
+          "type": "array"
+        },
+        "zone_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone Id"
+        },
+        "flag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flag"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "ConditionSpec",
+      "type": "object"
+    },
+    "EffectSpec": {
+      "description": "An accepted action matching `pattern` sets `flag` on its target (or destination).",
+      "properties": {
+        "pattern": {
+          "$ref": "#/$defs/ActionPatternSpec"
+        },
+        "subject": {
+          "$ref": "#/$defs/EffectSubject",
+          "default": "target"
+        },
+        "flag": {
+          "title": "Flag",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern",
+        "flag"
+      ],
+      "title": "EffectSpec",
+      "type": "object"
+    },
+    "EffectSubject": {
+      "enum": [
+        "target",
+        "destination"
+      ],
+      "title": "EffectSubject",
+      "type": "string"
+    },
+    "GateSpec": {
+      "description": "'This kind of action belongs to this step': refused (wrong_step) until the step's requirements are done.",
+      "properties": {
+        "pattern": {
+          "$ref": "#/$defs/ActionPatternSpec"
+        },
+        "required_target_flag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "rinsed"
+          ],
+          "title": "Required Target Flag"
+        },
+        "fail_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fail Message"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "title": "GateSpec",
+      "type": "object"
+    },
     "InputCondition": {
       "description": "Evaluation conditions. B (video baseline) never calls the assistant.",
       "enum": [
@@ -123,7 +277,7 @@
             }
           ],
           "default": null,
-          "description": "M only: controller ray hit",
+          "description": "M only: controller/mouse ray target captured while the user was speaking",
           "title": "Pointed Object Id"
         },
         "gazed_object_id": {
@@ -144,6 +298,36 @@
         "transcript"
       ],
       "title": "MultimodalInput",
+      "type": "object"
+    },
+    "ProcedureSpec": {
+      "properties": {
+        "id": {
+          "examples": [
+            "vegetable_bowl"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/StepSpec"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "effects": {
+          "items": {
+            "$ref": "#/$defs/EffectSpec"
+          },
+          "title": "Effects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "ProcedureSpec",
       "type": "object"
     },
     "RecipeSummary": {
@@ -359,6 +543,18 @@
           },
           "title": "Available Recipes",
           "type": "array"
+        },
+        "procedure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProcedureSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The active procedure's rules (gates, conditions, effects) for planning"
         }
       },
       "required": [
@@ -366,6 +562,46 @@
         "scenario"
       ],
       "title": "SceneState",
+      "type": "object"
+    },
+    "StepSpec": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "instruction": {
+          "default": "",
+          "title": "Instruction",
+          "type": "string"
+        },
+        "requires": {
+          "description": "Step IDs that must be complete first",
+          "items": {
+            "type": "string"
+          },
+          "title": "Requires",
+          "type": "array"
+        },
+        "complete_when": {
+          "items": {
+            "$ref": "#/$defs/ConditionSpec"
+          },
+          "title": "Complete When",
+          "type": "array"
+        },
+        "gates": {
+          "items": {
+            "$ref": "#/$defs/GateSpec"
+          },
+          "title": "Gates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "StepSpec",
       "type": "object"
     },
     "ValidationReason": {
@@ -431,6 +667,23 @@
       "default": null,
       "description": "Optional LLM profile override (see config/models.yaml); default = server env",
       "title": "Profile"
+    },
+    "persona": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Assistant persona key (config/personas.yaml); default = the scenario's persona",
+      "examples": [
+        "chef",
+        "pc_technician"
+      ],
+      "title": "Persona"
     }
   },
   "required": [

@@ -6,9 +6,11 @@ from typing import Any
 
 import yaml
 from horizonvr_contracts import (
+    ActionType,
     AssistantRequest,
     InputCondition,
     MultimodalInput,
+    ProcedureSpec,
     Scenario,
     SceneObject,
     SceneState,
@@ -36,6 +38,9 @@ class Goal(BaseModel):
     highlighted_any_of: list[str] = Field(default_factory=list)  # at least one
     candidates: list[str] = Field(default_factory=list)  # clarification should offer these
     acted_on: list[str] = Field(default_factory=list)  # each must be the target of a valid action (select, use...)
+    flags: dict[str, list[str]] = Field(default_factory=dict)  # object -> flags it must have (procedure scenes)
+    unchanged: list[str] = Field(default_factory=list)  # must stay where they are (no over-acting)
+    forbid: list[ActionType] = Field(default_factory=list)  # verbs that must not be accepted (e.g. unasked confirm)
 
 
 class Rule(BaseModel):
@@ -54,6 +59,7 @@ class EvalScene(BaseModel):
     objects: list[SceneObject]
     destinations: list[str]
     rules: list[Rule] = Field(default_factory=list)
+    procedure: ProcedureSpec | None = None  # Unity's procedure rules: scored with the backend's rule mirror
 
 
 class Covers(BaseModel):
@@ -75,7 +81,8 @@ class EvalCase(BaseModel):
     goal: Goal = Field(default_factory=Goal)
     covers: Covers = Field(default_factory=Covers)
 
-    def to_request(self, profile: str | None = None) -> AssistantRequest:
+    def to_request(self, profile: str | None = None, legacy: bool = False) -> AssistantRequest:
+        """`legacy` = the request as Unity sent it before procedure rules were added (baseline runs)."""
         return AssistantRequest(
             condition=self.condition,
             input=MultimodalInput(
@@ -90,6 +97,7 @@ class EvalCase(BaseModel):
                 step_instruction=self.scene.step_instruction,
                 objects=self.scene.objects,
                 destinations=self.scene.destinations,
+                procedure=None if legacy else self.scene.procedure,
             ),
             history=self.history,
             profile=profile,
@@ -122,22 +130,32 @@ class CaseSet(BaseModel):
         return self
 
 
-def _resolve_scenes(raw: dict[str, Any]) -> dict[str, dict[str, Any]]:
+def _resolve_scenes(raw: dict[str, Any], procedures: dict[str, Any]) -> dict[str, dict[str, Any]]:
     scenes: dict[str, dict[str, Any]] = {}
     for name, spec in raw.items():
         spec = dict(spec)
         if base := spec.pop("extends", None):
-            merged = {**scenes[base], **{k: v for k, v in spec.items() if k != "set_locations"}}
-            moves = spec.get("set_locations", {})
-            merged["objects"] = [{**o, "location": moves.get(o["id"], o.get("location"))} for o in merged["objects"]]
+            edits = ("set_locations", "set_flags")
+            merged = {**scenes[base], **{k: v for k, v in spec.items() if k not in edits}}
+            moves, flags = spec.get("set_locations", {}), spec.get("set_flags", {})
+            merged["objects"] = [
+                {
+                    **o,
+                    "location": moves.get(o["id"], o.get("location")),
+                    "state": {**o.get("state", {}), **{f: True for f in flags.get(o["id"], [])}},
+                }
+                for o in merged["objects"]
+            ]
             spec = merged
+        if isinstance(spec.get("procedure"), str):
+            spec["procedure"] = procedures[spec["procedure"]]
         scenes[name] = spec
     return scenes
 
 
 def load_cases(path: Path) -> CaseSet:
     raw = yaml.safe_load(path.read_text())
-    scenes = _resolve_scenes(raw["scenes"])
+    scenes = _resolve_scenes(raw["scenes"], raw.get("procedures", {}))
     cases = [{**c, "scene": scenes[c["scene"]]} for c in raw["cases"]]
     by_id = {c["id"]: c for c in cases}
     faults = [{**f, "case": by_id[f["case"]]} for f in raw.get("faults", [])]

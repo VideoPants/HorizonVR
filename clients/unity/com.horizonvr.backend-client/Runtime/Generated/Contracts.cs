@@ -45,6 +45,12 @@ namespace HorizonVR.Backend.Contracts
         public List<ActionOutcome>? LastOutcomes { get; set; }
 
         /// <summary>
+        /// Assistant persona key (config/personas.yaml); default = the scenario's persona
+        /// </summary>
+        [JsonProperty("persona")]
+        public string? Persona { get; set; }
+
+        /// <summary>
         /// Optional LLM profile override (see config/models.yaml); default = server env
         /// </summary>
         [JsonProperty("profile")]
@@ -66,7 +72,7 @@ namespace HorizonVR.Backend.Contracts
         public string? GazedObjectId { get; set; }
 
         /// <summary>
-        /// M only: controller ray hit
+        /// M only: controller/mouse ray target captured while the user was speaking
         /// </summary>
         [JsonProperty("pointed_object_id")]
         public string? PointedObjectId { get; set; }
@@ -136,6 +142,12 @@ namespace HorizonVR.Backend.Contracts
 
         [JsonProperty("objects", NullValueHandling = NullValueHandling.Ignore)]
         public List<SceneObject>? Objects { get; set; }
+
+        /// <summary>
+        /// The active procedure's rules (gates, conditions, effects) for planning
+        /// </summary>
+        [JsonProperty("procedure")]
+        public ProcedureSpec? Procedure { get; set; }
 
         /// <summary>
         /// Active recipe/procedure, if any
@@ -208,6 +220,101 @@ namespace HorizonVR.Backend.Contracts
 
         [JsonProperty("type")]
         public string Type { get; set; }
+    }
+
+    public partial class ProcedureSpec
+    {
+        [JsonProperty("effects", NullValueHandling = NullValueHandling.Ignore)]
+        public List<EffectSpec>? Effects { get; set; }
+
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("steps", NullValueHandling = NullValueHandling.Ignore)]
+        public List<StepSpec>? Steps { get; set; }
+    }
+
+    /// <summary>
+    /// An accepted action matching `pattern` sets `flag` on its target (or destination).
+    /// </summary>
+    public partial class EffectSpec
+    {
+        [JsonProperty("flag")]
+        public string Flag { get; set; }
+
+        [JsonProperty("pattern")]
+        public ActionPatternSpec Pattern { get; set; }
+
+        [JsonProperty("subject", NullValueHandling = NullValueHandling.Ignore)]
+        public EffectSubject? Subject { get; set; }
+    }
+
+    /// <summary>
+    /// Matches an action by verb, target and destination. Empty target list / no destination =
+    /// any.
+    /// </summary>
+    public partial class ActionPatternSpec
+    {
+        [JsonProperty("action")]
+        public ActionType Action { get; set; }
+
+        [JsonProperty("destination_id")]
+        public string? DestinationId { get; set; }
+
+        [JsonProperty("target_ids", NullValueHandling = NullValueHandling.Ignore)]
+        public List<string>? TargetIds { get; set; }
+    }
+
+    public partial class StepSpec
+    {
+        [JsonProperty("complete_when", NullValueHandling = NullValueHandling.Ignore)]
+        public List<ConditionSpec>? CompleteWhen { get; set; }
+
+        [JsonProperty("gates", NullValueHandling = NullValueHandling.Ignore)]
+        public List<GateSpec>? Gates { get; set; }
+
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("instruction", NullValueHandling = NullValueHandling.Ignore)]
+        public string? Instruction { get; set; }
+
+        /// <summary>
+        /// Step IDs that must be complete first
+        /// </summary>
+        [JsonProperty("requires", NullValueHandling = NullValueHandling.Ignore)]
+        public List<string>? Requires { get; set; }
+    }
+
+    public partial class ConditionSpec
+    {
+        [JsonProperty("flag")]
+        public string? Flag { get; set; }
+
+        [JsonProperty("kind")]
+        public ConditionKind Kind { get; set; }
+
+        [JsonProperty("object_ids", NullValueHandling = NullValueHandling.Ignore)]
+        public List<string>? ObjectIds { get; set; }
+
+        [JsonProperty("zone_id")]
+        public string? ZoneId { get; set; }
+    }
+
+    /// <summary>
+    /// 'This kind of action belongs to this step': refused (wrong_step) until the step's
+    /// requirements are done.
+    /// </summary>
+    public partial class GateSpec
+    {
+        [JsonProperty("fail_message")]
+        public string? FailMessage { get; set; }
+
+        [JsonProperty("pattern")]
+        public ActionPatternSpec Pattern { get; set; }
+
+        [JsonProperty("required_target_flag")]
+        public string? RequiredTargetFlag { get; set; }
     }
 
     /// <summary>
@@ -303,6 +410,10 @@ namespace HorizonVR.Backend.Contracts
     /// </summary>
     public enum ValidationReason { DestinationUnavailable, MissingDestination, NotAllowedForTarget, PreconditionFailed, StaleSceneVersion, UnknownAction, UnknownDestination, UnknownTarget, WrongStep };
 
+    public enum EffectSubject { Destination, Target };
+
+    public enum ConditionKind { HasFlag, InZone, LacksFlag };
+
     /// <summary>
     /// Scenarios in the current scope (Report 2 Table 5; Rubik's Cube was replaced).
     /// </summary>
@@ -342,6 +453,8 @@ namespace HorizonVR.Backend.Contracts
                 InputConditionConverter.Singleton,
                 ActionTypeConverter.Singleton,
                 ValidationReasonConverter.Singleton,
+                EffectSubjectConverter.Singleton,
+                ConditionKindConverter.Singleton,
                 ScenarioConverter.Singleton,
                 GestureConverter.Singleton,
                 ReplyKindConverter.Singleton,
@@ -541,6 +654,93 @@ namespace HorizonVR.Backend.Contracts
         }
 
         public static readonly ValidationReasonConverter Singleton = new ValidationReasonConverter();
+    }
+
+    internal class EffectSubjectConverter : JsonConverter
+    {
+        public override bool CanConvert(Type t) => t == typeof(EffectSubject) || t == typeof(EffectSubject?);
+
+        public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            var value = serializer.Deserialize<string>(reader);
+            switch (value)
+            {
+                case "destination":
+                    return EffectSubject.Destination;
+                case "target":
+                    return EffectSubject.Target;
+            }
+            throw new Exception("Cannot unmarshal type EffectSubject");
+        }
+
+        public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
+        {
+            if (untypedValue == null)
+            {
+                serializer.Serialize(writer, null);
+                return;
+            }
+            var value = (EffectSubject)untypedValue;
+            switch (value)
+            {
+                case EffectSubject.Destination:
+                    serializer.Serialize(writer, "destination");
+                    return;
+                case EffectSubject.Target:
+                    serializer.Serialize(writer, "target");
+                    return;
+            }
+            throw new Exception("Cannot marshal type EffectSubject");
+        }
+
+        public static readonly EffectSubjectConverter Singleton = new EffectSubjectConverter();
+    }
+
+    internal class ConditionKindConverter : JsonConverter
+    {
+        public override bool CanConvert(Type t) => t == typeof(ConditionKind) || t == typeof(ConditionKind?);
+
+        public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            var value = serializer.Deserialize<string>(reader);
+            switch (value)
+            {
+                case "has_flag":
+                    return ConditionKind.HasFlag;
+                case "in_zone":
+                    return ConditionKind.InZone;
+                case "lacks_flag":
+                    return ConditionKind.LacksFlag;
+            }
+            throw new Exception("Cannot unmarshal type ConditionKind");
+        }
+
+        public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
+        {
+            if (untypedValue == null)
+            {
+                serializer.Serialize(writer, null);
+                return;
+            }
+            var value = (ConditionKind)untypedValue;
+            switch (value)
+            {
+                case ConditionKind.HasFlag:
+                    serializer.Serialize(writer, "has_flag");
+                    return;
+                case ConditionKind.InZone:
+                    serializer.Serialize(writer, "in_zone");
+                    return;
+                case ConditionKind.LacksFlag:
+                    serializer.Serialize(writer, "lacks_flag");
+                    return;
+            }
+            throw new Exception("Cannot marshal type ConditionKind");
+        }
+
+        public static readonly ConditionKindConverter Singleton = new ConditionKindConverter();
     }
 
     internal class ScenarioConverter : JsonConverter

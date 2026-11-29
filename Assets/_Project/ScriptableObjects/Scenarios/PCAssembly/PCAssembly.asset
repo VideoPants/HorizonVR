@@ -18,5 +18,6 @@ MonoBehaviour:
   scenarioKey: pc_assembly
   sceneName: PCAssembly
   catalog: {fileID: 11400000, guid: c8194592fb09b8d8bb1d7b345ab80464, type: 2}
-  recipes: []
-  defaultRecipe: {fileID: 0}
+  recipes:
+  - {fileID: 11400000, guid: bf9ec3c117bea70ae82755b945796125, type: 2}
+  defaultRecipe: {fileID: 11400000, guid: bf9ec3c117bea70ae82755b945796125, type: 2}

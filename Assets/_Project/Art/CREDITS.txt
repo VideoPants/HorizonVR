@@ -23,3 +23,16 @@ Frontiers in Virtual Reality, 2020.
 
 uLipSync (https://github.com/hecomi/uLipSync), MIT License, Copyright (c) hecomi:
 lip-sync package and its sample profile uLipSync-Profile-UnityChan (Characters/Rocketbox/LipSync).
+
+Microsoft Rocketbox locomotion clips (same library, MIT License, Copyright (c) 2020 Microsoft):
+f_walk_neutral_01 (Animations/motextr_xy), f_crouch_in, f_crouch_idle, f_crouch_out (Animations/motextr_static)
+-> Characters/Rocketbox/Animations; used by the chef's Walk / CrouchIn / CrouchIdle / CrouchOut states.
+
+Unity AI Navigation (com.unity.ai.navigation 2.0.17, Unity Companion License, official Unity package):
+NavMeshSurface for the per-scenario NavMesh the chef walks on (the NavMeshAgent itself is built into the engine).
+
+Microsoft Rocketbox Avatar Library (same library, MIT License, Copyright (c) 2020 Microsoft) - PC Assembly helper:
+Male_Adult_08 (facial blendshape version, Characters/Rocketbox/Male_Adult_08; textures m014_*) as "Sam - PC technician",
+and the male clip set m_idle_neutral_01, m_gestic_listen_neutral_01, m_gestic_thoughtful_01, m_gestic_talk_neutral_01,
+m_gestic_presentation_right_01, m_work_table, m_gestic_listen_accept_01, m_gestic_shrug_01, m_walk_neutral_01,
+m_crouch_in, m_crouch_idle, m_crouch_out (Characters/Rocketbox/Animations).

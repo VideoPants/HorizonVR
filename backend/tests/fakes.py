@@ -27,6 +27,15 @@ class FakeChat(GenericFakeChatModel):
 
         return RunnableLambda(run)
 
+    def bind_tools(self, tools: Any, tool_choice: Any = None, **_: Any):
+        """Tool-calling agent support: the scripted reply (LLMOutput JSON) becomes the equivalent tool call."""
+
+        async def run(messages: Any, config: Any = None) -> AIMessage:
+            raw = await self.ainvoke(messages)  # may raise -> provider failure
+            return as_tool_call(raw)
+
+        return RunnableLambda(run)
+
     def _generate(self, messages, stop=None, run_manager=None, **kwargs):  # type: ignore[override]
         nxt = next(self.messages)
         if isinstance(nxt, Exception):
@@ -35,6 +44,38 @@ class FakeChat(GenericFakeChatModel):
 
     async def _agenerate(self, messages, stop=None, run_manager=None, **kwargs):  # type: ignore[override]
         return self._generate(messages, stop, run_manager, **kwargs)
+
+
+def as_tool_call(raw: AIMessage) -> AIMessage:
+    """{"kind": "action", ...} -> act(...); clarification -> ask(...); guidance -> answer(...); junk -> plain text."""
+    import json as _json
+
+    try:
+        out = _json.loads(raw.content)
+        kind = out["kind"]
+    except Exception:  # noqa: BLE001
+        return AIMessage(content=raw.content, usage_metadata=raw.usage_metadata)
+    if kind == "action":
+        name, args = (
+            "act",
+            {
+                "actions": out.get("actions", []),
+                "say": out.get("speech", ""),
+                "gesture": out.get("gesture", "none"),
+                "highlight_ids": out.get("highlight_ids", []),
+            },
+        )
+    elif kind == "clarification":
+        clar = out.get("clarification") or {}
+        name, args = (
+            "ask",
+            {"question": clar.get("question") or out.get("speech", ""), "candidate_ids": clar.get("candidate_ids", [])},
+        )
+    else:
+        name, args = "answer", {"say": out.get("speech", ""), "highlight_ids": out.get("highlight_ids", [])}
+    return AIMessage(
+        content="", tool_calls=[{"name": name, "args": args, "id": "call_1"}], usage_metadata=raw.usage_metadata
+    )
 
 
 _SCRIPTS: dict[str, list[Any]] = {}
@@ -94,7 +135,11 @@ class OracleChat(FakeChat):
     def _generate(self, messages, stop=None, run_manager=None, **kwargs):  # type: ignore[override]
         prompt = next((m.content for m in messages if "Scene (version" in getattr(m, "content", "")), "")
         scene, user = _parse_prompt(prompt)  # the first request, also during a repair pass
-        text = json.dumps(ORACLES[self.model_name](scene, user))
+        oracle = ORACLES[self.model_name]
+        if getattr(oracle, "__code__", None) and oracle.__code__.co_argcount == 3:  # oracle(scene, user, pushed)
+            text = json.dumps(oracle(scene, user, len(messages) > 2))  # >2 = a repair/replan turn
+        else:
+            text = json.dumps(oracle(scene, user))
         msg = AIMessage(content=text, usage_metadata={"input_tokens": 100, "output_tokens": 20, "total_tokens": 120})
         return ChatResult(generations=[ChatGeneration(message=msg)])
 
@@ -128,6 +173,7 @@ def perfect(case_by_transcript: dict[str, object]) -> Callable[[dict, dict], dic
         acts = [{"action": "move", "target_id": o, "destination_id": d} for o, d in g.locations.items()]
         acts += [{"action": "highlight", "target_id": h} for h in g.highlighted]
         acts += [{"action": "select", "target_id": t} for t in g.acted_on]
+        acts += [{"action": "select", "target_id": t} for t, fl in g.flags.items() if "identified" in fl]
         if not acts:  # goal = "just act"
             acts.append({"action": "select", "target_id": scene["objects"][0]["id"]})
         if g.highlighted_any_of:

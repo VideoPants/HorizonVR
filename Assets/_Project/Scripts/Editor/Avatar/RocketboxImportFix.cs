@@ -11,7 +11,7 @@ namespace HorizonVR.Editor
     public sealed class RocketboxImportFix : AssetPostprocessor
     {
         public const string Root = "Assets/_Project/Art/Characters/Rocketbox/";
-        static readonly string[] LoopingClips = { "idle", "listen_neutral", "talk", "thoughtful" };
+        static readonly string[] LoopingClips = { "idle", "listen_neutral", "talk", "thoughtful", "walk_neutral", "crouch_idle" };
 
         bool Mine => assetPath.StartsWith(Root);
         bool IsAnimation => assetPath.Contains("/Animations/");

@@ -40,9 +40,18 @@ namespace HorizonVR.Assistant
                 Backend.Contracts.Gesture.Point => AvatarGesture.Point,
                 Backend.Contracts.Gesture.Demonstrate => AvatarGesture.Demonstrate,
                 Backend.Contracts.Gesture.Nod => AvatarGesture.Nod,
-                _ => applied.Outcomes.Count > 0 ? AvatarGesture.Point : AvatarGesture.None, // show what was done
+                _ => applied.Outcomes.Count > 0 ? GestureForDone(applied) : AvatarGesture.None, // show what was done
             };
             Gesture(body, body == AvatarGesture.Point || body == AvatarGesture.Demonstrate ? target : null);
+        }
+
+        /// <summary>The persona decides how to show a done action (point, demonstrate, nod).</summary>
+        AvatarGesture GestureForDone(AppliedReply applied)
+        {
+            if (!(_avatar is AssistantAvatar persona) || persona == null) return AvatarGesture.Point;
+            foreach (var o in applied.Outcomes)
+                if (o.Accepted) return persona.GestureFor(o.Request.Verb);
+            return AvatarGesture.Point;
         }
 
         Transform FirstTarget(AppliedReply applied)

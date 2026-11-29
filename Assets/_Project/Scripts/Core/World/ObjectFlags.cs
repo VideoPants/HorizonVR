@@ -11,5 +11,6 @@ namespace HorizonVR.Core
         public const string Rinsed = "rinsed";
         public const string Mixed = "mixed";
         public const string Completed = "completed";
+        public const string Installed = "installed";
     }
 }

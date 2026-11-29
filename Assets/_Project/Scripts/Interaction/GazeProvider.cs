@@ -11,6 +11,19 @@ namespace HorizonVR.Interaction
 
         [SerializeField] float maxDistance = 4f;
 
+        readonly TargetHistory _history = new TargetHistory();
+        float _nextSample;
+
+        /// <summary>The object looked at during an utterance (see <see cref="TargetHistory.Resolve"/>).</summary>
+        public string TargetDuring(float start, float end) => _history.Resolve(start, end, sticky: 0f) ?? GazedObjectId;
+
+        void Update()
+        {
+            if (Time.unscaledTime < _nextSample) return;
+            _nextSample = Time.unscaledTime + 0.1f;
+            _history.Record(Time.unscaledTime, GazedObjectId);
+        }
+
         public string GazedObjectId
         {
             get

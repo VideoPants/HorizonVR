@@ -6,6 +6,7 @@ from horizonvr_backend.modules.llm.port import (
     NoUsableModelError,
     OutputParsingError,
     StructuredResult,
+    ToolTurn,
     UnknownProfileError,
 )
 
@@ -15,6 +16,7 @@ __all__ = [
     "NoUsableModelError",
     "OutputParsingError",
     "StructuredResult",
+    "ToolTurn",
     "UnknownProfileError",
     "get_hub",
     "register_provider",

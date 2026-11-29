@@ -24,6 +24,11 @@ class Settings(BaseSettings):
     # (HVR_LLM_PROFILE=openrouter|local|lmstudio|gemini|claude|...). Unset = default_profile in the YAML.
     models_file: Path = REPO_ROOT / "config" / "models.yaml"
     llm_profile: str | None = None
+    # Assistant flow: "tools" = LangGraph tool-calling agent (action-first, plans prerequisites); "structured" = the
+    # earlier single structured-output graph (kept for A/B evaluation).
+    assistant_agent: str = "tools"
+    # Assistant personas (who the avatar is, how a scenario's steps map to actions): data, provider-agnostic.
+    personas_file: Path = REPO_ROOT / "config" / "personas.yaml"
 
     whisper_model: str = "base.en"  # ~3x faster than small.en on CPU for short commands; small.en on GPU
     whisper_device: str = "auto"

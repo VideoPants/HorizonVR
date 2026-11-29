@@ -6,6 +6,7 @@ using HorizonVR.Backend;
 using HorizonVR.Backend.Contracts;
 using HorizonVR.Core;
 using HorizonVR.Interaction;
+using HorizonVR.Platform;
 using HorizonVR.Scenarios;
 using HorizonVR.Speech;
 using HorizonVR.Telemetry;
@@ -25,9 +26,10 @@ namespace HorizonVR.Assistant
         [SerializeField] SpeechPlayer player;
         [SerializeField] PointingProvider pointing;
         [SerializeField] GazeProvider gaze;
-        [SerializeField, Tooltip("Optional: any IAvatarView (chef, FabRobot)")] MonoBehaviour avatar;
+        [SerializeField, Tooltip("Optional: any IAvatarView (an AssistantAvatar persona, FabRobot)")] MonoBehaviour avatar;
         [SerializeField] InputCondition condition = InputCondition.M;
-        [SerializeField] string backendUrl = "http://127.0.0.1:8000";
+        [SerializeField, Tooltip("Optional; empty = BackendSettings (Resources/HorizonVR), launch argument or saved override")]
+        string backendUrlOverride = "";
         [SerializeField, Range(3, 30)] int timeoutSeconds = 10;
         [SerializeField] bool speakReplies = true;
 
@@ -42,12 +44,34 @@ namespace HorizonVR.Assistant
         /// <summary>Swap in a stub (tests, offline demo). Defaults to HTTP on first use.</summary>
         public IAssistantBackend Backend { get; set; }
         public bool Busy { get; private set; }
-        public string Status { get; private set; } = "Hold V to talk, or type below.";
+
+        /// <summary>The status line (caption in the headset, box on the desktop): the idle hint until something happens.</summary>
+        public string Status
+        {
+            get => _showIdle ? IdleStatus : _status;
+            private set { _status = value; _showIdle = false; }
+        }
+
+        string _status = "";
+        bool _showIdle = true;
+        HandsFreeVoice _voice;
+
+        /// <summary>The avatar (or fallback player) is playing a reply right now.</summary>
+        public bool IsSpeaking => player != null && player.IsPlaying;
+
+        /// <summary>Listening without a button (see <see cref="HandsFreeVoice"/>).</summary>
+        public bool HandsFree => _voice != null && _voice.isActiveAndEnabled && _voice.Active;
+
+        /// <summary>The backend this assistant talks to (see <see cref="BackendSettings"/>).</summary>
+        public string BackendUrl { get; private set; }
         public TurnRecord LastTurn { get; private set; }
         public event Action<TurnRecord> TurnCompleted;
 
         /// <summary>The scenario this assistant currently serves (null in the hub).</summary>
         public ScenarioRuntime Runtime => runtime;
+
+        /// <summary>The scenario's persona avatar (voice, backend persona), or null (no avatar / FabRobot).</summary>
+        public AssistantAvatar PersonaAvatar => avatar as AssistantAvatar;
 
         void Awake()
         {
@@ -55,6 +79,39 @@ namespace HorizonVR.Assistant
             if (pointing == null) pointing = FindAnyObjectByType<PointingProvider>();
             if (gaze == null) gaze = FindAnyObjectByType<GazeProvider>();
             _ownPlayer = player != null ? player : GetComponentInChildren<SpeechPlayer>();
+            if (GetComponent<HeadsetStatusCaption>() == null) gameObject.AddComponent<HeadsetStatusCaption>(); // status in the headset
+            _voice = GetComponent<HandsFreeVoice>();
+            if (_voice == null) _voice = gameObject.AddComponent<HandsFreeVoice>(); // always listening (VAD), PTT stays a fallback
+            if (GetComponent<RemoteCommandInbox>() == null) gameObject.AddComponent<RemoteCommandInbox>(); // adb debug turns
+        }
+
+        static string TalkKey => HorizonControls.Hint(HorizonControls.PushToTalk);
+        static string TypeHint => HorizonControls.InHeadset ? "." : ", or type below.";
+
+        /// <summary>"Just talk to Sam — I'm listening." (hands-free) or "Hold V to talk…" (push-to-talk only).</summary>
+        string IdleStatus
+        {
+            get
+            {
+                if (runtime == null) return "Pick a scenario from the menu.";
+                var who = PersonaAvatar != null ? PersonaAvatar.DisplayName : null;
+                if (HandsFree)
+                    return HorizonControls.InHeadset
+                        ? $"Just talk to {who ?? "me"} — I'm listening."
+                        : $"Just talk to {who ?? "me"} — I'm listening. (Or hold {TalkKey}, or type below.)";
+                if (_voice != null && _voice.Enabled && runtime.IsInitialised) return "Starting the microphone…";
+                return who != null ? $"Hold {TalkKey} to talk to {who}{TypeHint}" : $"Hold {TalkKey} to talk{TypeHint}";
+            }
+        }
+
+        string RetryHint => HandsFree ? "Just say it again." : $"Hold {TalkKey} and try again.";
+
+        void Start()
+        {
+            if (Backend != null) return; // a stub was injected (tests, offline demo)
+            BackendUrl = BackendSettings.ResolveUrl(backendUrlOverride, out var source);
+            Debug.Log($"[HorizonVR] Assistant backend: {BackendUrl} (from {source}); platform {Application.platform}, XR {HorizonControls.InHeadset}");
+            _ = BackendSettings.ProbeAsync(BackendUrl);
         }
 
         void OnEnable()
@@ -88,16 +145,22 @@ namespace HorizonVR.Assistant
             _sessionId = Guid.NewGuid().ToString("N");
             if (player != null && player != _ownPlayer) player.Stop();
             avatar = FindAvatar();
-            player = avatar is ChefAvatarController chef && chef.Voice != null ? chef.Voice : _ownPlayer; // the chef speaks
+            player = PersonaAvatar != null && PersonaAvatar.Voice != null ? PersonaAvatar.Voice : _ownPlayer; // the avatar speaks
             Busy = false;
-            Status = runtime == null ? "Pick a scenario from the menu." : "Hold V to talk, or type below.";
+            ShowIdle();
         }
 
-        static MonoBehaviour FindAvatar()
+        /// <summary>The persona avatar in the served scenario's scene (else any), else the old FabRobot.</summary>
+        MonoBehaviour FindAvatar()
         {
-            MonoBehaviour found = FindAnyObjectByType<ChefAvatarController>();
-            if (found == null) found = FindAnyObjectByType<HorizonAvatarController>();
-            return found;
+            AssistantAvatar any = null;
+            foreach (var a in FindObjectsByType<AssistantAvatar>(FindObjectsSortMode.None))
+            {
+                if (runtime != null && a.gameObject.scene == runtime.gameObject.scene) return a;
+                any ??= a;
+            }
+
+            return any != null ? any : FindAnyObjectByType<HorizonAvatarController>();
         }
 
         void Remember(ActionOutcomeRecord outcome)
@@ -107,22 +170,43 @@ namespace HorizonVR.Assistant
         }
 
         public void SetStatus(string status) => Status = status;
-        public void ShowListening() { Status = "Listening… (release V to send)"; Feedback.Listening(); }
+        /// <summary>Back to the idle hint ("Just talk to Sam…").</summary>
+        public void ShowIdle() => _showIdle = true;
 
-        public Awaitable<TurnRecord> SubmitTextAsync(string text) => RunTurn("text", text, null);
+        /// <summary>The user is talking: "Listening…" and the avatar's listen state.</summary>
+        public void ShowListening(bool handsFree = true)
+        {
+            Status = handsFree ? "Listening…" : $"Listening… (release {TalkKey} to send)";
+            Feedback.Listening();
+        }
 
-        public Awaitable<TurnRecord> SubmitSpeechAsync(float[] samples, int sampleRate) =>
-            RunTurn("speech", null, WavCodec.Encode(samples, sampleRate));
+        /// <summary>Stop the reply that is playing (push-to-talk pressed, or barge-in).</summary>
+        public void StopSpeaking()
+        {
+            if (player != null) player.Stop();
+        }
+
+        public Awaitable<TurnRecord> SubmitTextAsync(string text) => RunTurn("text", text, null, Time.unscaledTime);
+
+        /// <param name="startedAt">When the user started speaking (Time.unscaledTime); default = now - duration.
+        /// Pointing/gaze are resolved over the utterance window, so "bring that" uses what was pointed at while
+        /// speaking even if the controller is lowered before transcription ends.</param>
+        public Awaitable<TurnRecord> SubmitSpeechAsync(float[] samples, int sampleRate, float? startedAt = null) =>
+            RunTurn("speech", null, WavCodec.Encode(samples, sampleRate),
+                startedAt ?? Time.unscaledTime - samples.Length / (float)Mathf.Max(1, sampleRate));
 
         AvatarFeedback Feedback => _avatar ??= new AvatarFeedback(avatar as IAvatarView, runtime != null ? runtime.GetComponent<SceneRegistry>() : null);
 
-        async Awaitable<TurnRecord> RunTurn(string mode, string text, byte[] wav)
+        async Awaitable<TurnRecord> RunTurn(string mode, string text, byte[] wav, float startedAt)
         {
             if (Busy || runtime == null || !runtime.IsInitialised) return null;
             Busy = true;
-            Backend ??= new HttpAssistantBackend(backendUrl, timeoutSeconds);
+            Backend ??= new HttpAssistantBackend(BackendUrl ?? BackendSettings.ResolveUrl(backendUrlOverride), timeoutSeconds);
             _applier ??= new ReplyApplier(runtime);
             var rec = new TurnRecord { InputMode = mode, Condition = condition.ToString(), Transcript = text };
+            var now = Time.unscaledTime; // capture the deictic target now, before STT/LLM latency
+            rec.PointedId = pointing != null ? pointing.TargetDuring(startedAt, now) : null;
+            rec.GazedId = gaze != null ? gaze.TargetDuring(startedAt, now) : null;
             _scenarioCts ??= CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
             var ct = _scenarioCts.Token;
             var served = runtime;
@@ -137,8 +221,13 @@ namespace HorizonVR.Assistant
                     rec.Timer.End("stt");
                 }
 
-                if (string.IsNullOrWhiteSpace(rec.Transcript))
-                    await Speak(rec, "Sorry, I didn't catch that. Hold V and try again.", ct);
+                if (wav != null && HandsFree && TranscriptFilter.IsNoise(rec.Transcript))
+                {
+                    rec.ReplyKind = "ignored"; // hands-free noise / echo / STT hallucination: stay quiet, keep listening
+                    ShowIdle();
+                }
+                else if (string.IsNullOrWhiteSpace(rec.Transcript))
+                    await Speak(rec, $"Sorry, I didn't catch that. {RetryHint}", ct);
                 else
                     await ProposeAndApply(rec, ct);
             }
@@ -166,9 +255,10 @@ namespace HorizonVR.Assistant
             Status = $"You: \"{rec.Transcript}\" — thinking…";
             rec.StepBefore = runtime.Progress?.Current?.id;
             var request = SceneStateBuilder.Build(runtime, rec.Transcript, condition,
-                pointing != null ? pointing.PointedObjectId : null, gaze != null ? gaze.GazedObjectId : null,
+                rec.PointedId, rec.GazedId,
                 _sinceLastTurn, _history);
             request.RequestId = rec.RequestId;
+            request.Persona = PersonaAvatar != null ? PersonaAvatar.PersonaKey : null; // null = the scenario's default persona
             rec.Timer.Begin();
             var reply = await Backend.ProposeAsync(request, ct);
             rec.Timer.End("llm");
@@ -199,7 +289,7 @@ namespace HorizonVR.Assistant
                 rec.Timer.Begin();
                 try
                 {
-                    var audio = await Backend.SynthesizeAsync(speech, ct);
+                    var audio = await Backend.SynthesizeAsync(speech, PersonaAvatar != null ? PersonaAvatar.VoiceId : null, ct);
                     rec.Timer.End("tts");
                     player.Play(audio);
                 }

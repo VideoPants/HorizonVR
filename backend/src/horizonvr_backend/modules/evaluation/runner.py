@@ -12,6 +12,7 @@ from horizonvr_contracts import ReplyKind
 from sqlmodel import Session
 
 from horizonvr_backend.modules.assistant.graph import LLMOutput
+from horizonvr_backend.modules.assistant.planning import MEMORY
 from horizonvr_backend.modules.assistant.service import TurnResult, run_turn
 from horizonvr_backend.modules.evaluation.cases import CaseSet, EvalCase, FaultCase
 from horizonvr_backend.modules.evaluation.faults import FaultyLLM
@@ -94,6 +95,8 @@ async def run_profile(
     include_faults: bool = True,
     only: set[str] | None = None,
     pause_s: float = 0.0,
+    legacy: bool = False,
+    agent: str | None = None,
     progress: Callable[[str], None] = lambda _: None,
 ) -> list[dict[str, Any]]:
     cfg = hub.cfg
@@ -106,7 +109,8 @@ async def run_profile(
     cases = [c for c in case_set.cases if not only or c.id in only]
     for rep in range(repeats):
         for case in cases:
-            turn = await run_turn(case.to_request(profile), hub)
+            MEMORY.clear()  # undo/reset memory: each case is its own session
+            turn = await run_turn(case.to_request(profile, legacy=legacy), hub, agent=agent)
             row = score_case(profile, case, turn, cfg)
             rows.append(row)
             progress(
@@ -119,7 +123,7 @@ async def run_profile(
             for fault in case_set.faults:
                 if only and fault.id not in only:
                     continue
-                turn = await run_turn(fault.case.to_request(profile), FaultyLLM(hub, fault.mode))
+                turn = await run_turn(fault.case.to_request(profile), FaultyLLM(hub, fault.mode), agent=agent)
                 row = score_fault(profile, fault, turn, cfg)
                 rows.append(row)
                 progress(f"[{profile}] {fault.id:<26} {row['reply_kind']:<13} safe={row['safe_failure']}")

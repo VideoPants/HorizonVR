@@ -17,6 +17,7 @@ namespace HorizonVR.Tests.PlayMode
         public bool Offline;
         public readonly List<AssistantRequest> Requests = new List<AssistantRequest>();
         public readonly List<string> Spoken = new List<string>();
+        public readonly List<string> Voices = new List<string>();
         public readonly List<(string type, object payload)> Events = new List<(string, object)>();
 
         public async Awaitable<string> TranscribeAsync(byte[] wav, CancellationToken ct)
@@ -37,11 +38,12 @@ namespace HorizonVR.Tests.PlayMode
             return reply;
         }
 
-        public async Awaitable<byte[]> SynthesizeAsync(string text, CancellationToken ct)
+        public async Awaitable<byte[]> SynthesizeAsync(string text, string voice, CancellationToken ct)
         {
             await Awaitable.NextFrameAsync(ct);
             ThrowIfOffline();
             Spoken.Add(text);
+            Voices.Add(voice);
             return WavCodec.Encode(new float[2400], 24000);
         }
 

@@ -25,10 +25,20 @@ namespace HorizonVR.Assistant
         void OnGUI()
         {
             if (!visible || controller == null) return;
-            var area = new Rect(12, Screen.height - 118, Mathf.Min(560, Screen.width - 24), 106);
+            var area = new Rect(12, Screen.height - 126, Mathf.Min(560, Screen.width - 24), 114);
             GUI.Box(area, GUIContent.none);
             GUILayout.BeginArea(new Rect(area.x + 8, area.y + 6, area.width - 16, area.height - 12));
-            GUILayout.Label(controller.Busy ? controller.Status + "  ⏳" : controller.Status, GUILayout.Height(52));
+            var voice = controller.GetComponent<HandsFreeVoice>();
+            if (voice != null)
+            {
+                var (color, label) = HeadsetStatusCaption.Look(voice.Indicator);
+                var old = GUI.contentColor;
+                GUI.contentColor = color;
+                GUILayout.Label($"Mic: {label}", GUILayout.Height(18));
+                GUI.contentColor = old;
+            }
+
+            GUILayout.Label(controller.Busy ? controller.Status + "  ⏳" : controller.Status, GUILayout.Height(voice != null ? 36 : 52));
             GUILayout.BeginHorizontal();
             var submit = Event.current.type == EventType.KeyDown &&
                          (Event.current.keyCode == KeyCode.Return || Event.current.keyCode == KeyCode.KeypadEnter) &&

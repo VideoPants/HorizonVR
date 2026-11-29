@@ -4,11 +4,16 @@ import asyncio
 import time
 from dataclasses import dataclass, field
 
+import structlog
 from horizonvr_contracts import AssistantReply, AssistantRequest, ReplyKind
 
+from horizonvr_backend.core.config import get_settings
+from horizonvr_backend.modules.assistant.agent import build_agent_graph
 from horizonvr_backend.modules.assistant.graph import build_graph
 from horizonvr_backend.modules.assistant.nodes.errors import spoken_error
 from horizonvr_backend.modules.llm import LLMPort, UnknownProfileError, get_hub
+
+log = structlog.get_logger(__name__)
 
 
 @dataclass
@@ -34,7 +39,13 @@ class TurnResult:
         return self.reply.kind is not ReplyKind.ERROR and not self.issues
 
 
-async def run_turn(req: AssistantRequest, llm: LLMPort | None = None) -> TurnResult:
+def graph_for(llm: LLMPort, agent: str | None = None):
+    """The assistant flow: the tool-calling agent (default) or the earlier structured graph (A/B evals)."""
+    kind = agent or get_settings().assistant_agent
+    return build_graph(llm) if kind == "structured" else build_agent_graph(llm)
+
+
+async def run_turn(req: AssistantRequest, llm: LLMPort | None = None, agent: str | None = None) -> TurnResult:
     llm = llm or get_hub()
     start = time.perf_counter()
     try:
@@ -43,7 +54,7 @@ async def run_turn(req: AssistantRequest, llm: LLMPort | None = None) -> TurnRes
         deadline = None  # the graph reports unknown_profile itself
     try:
         async with asyncio.timeout(deadline):
-            final = await build_graph(llm).ainvoke({"request": req})
+            final = await graph_for(llm, agent).ainvoke({"request": req})
         result = TurnResult(
             reply=final["reply"],
             trace=list(final.get("trace", [])),
@@ -61,6 +72,16 @@ async def run_turn(req: AssistantRequest, llm: LLMPort | None = None) -> TurnRes
         )
         result = TurnResult(reply=reply)
     result.reply.latency_ms = round((time.perf_counter() - start) * 1000, 1)
+    log.info(  # one line per turn: explains slow turns (replans, parse retries) without the DB
+        "assistant_turn",
+        request_id=req.request_id,
+        kind=result.reply.kind.value,
+        latency_ms=result.reply.latency_ms,
+        model=result.reply.model,
+        trace=",".join(result.trace),
+        tokens=sum(result.usage.values()) if result.usage else 0,
+        error=result.reply.error,
+    )
     return result
 
 

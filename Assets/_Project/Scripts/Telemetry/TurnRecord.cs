@@ -19,6 +19,8 @@ namespace HorizonVR.Telemetry
         public string Model;
         public string StepBefore;
         public string StepAfter;
+        public string PointedId; // what the controller pointed at during the utterance (condition M)
+        public string GazedId;
         public double? BackendLatencyMs;
         public readonly List<string> Proposals = new List<string>();
         public readonly List<string> Outcomes = new List<string>();
@@ -36,6 +38,8 @@ namespace HorizonVR.Telemetry
             ["model"] = Model,
             ["step_before"] = StepBefore,
             ["step_after"] = StepAfter,
+            ["pointed_id"] = PointedId,
+            ["gazed_id"] = GazedId,
             ["backend_latency_ms"] = BackendLatencyMs,
             ["proposals"] = Proposals,
             ["outcomes"] = Outcomes,
@@ -46,7 +50,7 @@ namespace HorizonVR.Telemetry
         {
             var parts = new List<string>();
             foreach (var kv in Timer.Stages) parts.Add($"{kv.Key.Replace("_ms", "")} {kv.Value:0} ms");
-            return $"[{InputMode}] \"{Transcript}\" -> {ReplyKind}: {string.Join(", ", parts)}";
+            return $"[{InputMode}] \"{Transcript}\" {(PointedId != null ? $" (pointing {PointedId})" : "")} -> {ReplyKind}: {string.Join(", ", parts)}";
         }
     }
 }

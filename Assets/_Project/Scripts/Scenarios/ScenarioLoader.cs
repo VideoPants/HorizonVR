@@ -76,7 +76,15 @@ namespace HorizonVR.Scenarios
             }
 
             if (count > 1) await UnloadAllScenariosAsync();
-            if (!string.IsNullOrEmpty(startScenario)) await LoadScenarioAsync(startScenario);
+            var start = startScenario;
+            var launch = HorizonVR.Platform.LaunchArgs.Get("scenario"); // adb shell am start … -e scenario Kitchen
+            if (!string.IsNullOrEmpty(launch))
+            {
+                if (IsScenario(launch)) { start = launch; Debug.Log($"[ScenarioLoader] Starting in '{launch}' (launch argument)."); }
+                else Debug.LogWarning($"[ScenarioLoader] Launch argument scenario '{launch}' is not a scenario scene.");
+            }
+
+            if (!string.IsNullOrEmpty(start)) await LoadScenarioAsync(start);
             else ScenarioChanged?.Invoke(null);
         }
 

@@ -7,6 +7,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, Field
 
 from horizonvr_contracts.outcomes import ActionOutcome
+from horizonvr_contracts.procedure import ProcedureSpec
 
 
 class Scenario(StrEnum):
@@ -58,11 +59,16 @@ class SceneState(BaseModel):
     step_instruction: str | None = None
     completed_step_ids: list[str] = Field(default_factory=list)
     available_recipes: list[RecipeSummary] = Field(default_factory=list)
+    procedure: ProcedureSpec | None = Field(
+        default=None, description="The active procedure's rules (gates, conditions, effects) for planning"
+    )
 
 
 class MultimodalInput(BaseModel):
     transcript: str = Field(description="Whisper transcript of the user's request")
-    pointed_object_id: str | None = Field(default=None, description="M only: controller ray hit")
+    pointed_object_id: str | None = Field(
+        default=None, description="M only: controller/mouse ray target captured while the user was speaking"
+    )
     gazed_object_id: str | None = Field(default=None, description="M only: headset-direction cue (not eye tracking)")
 
 
@@ -78,4 +84,9 @@ class AssistantRequest(BaseModel):
     profile: str | None = Field(
         default=None,
         description="Optional LLM profile override (see config/models.yaml); default = server env",
+    )
+    persona: str | None = Field(
+        default=None,
+        examples=["chef", "pc_technician"],
+        description="Assistant persona key (config/personas.yaml); default = the scenario's persona",
     )

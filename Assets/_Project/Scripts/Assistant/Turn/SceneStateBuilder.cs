@@ -44,6 +44,7 @@ namespace HorizonVR.Assistant
                 Objects = new List<SceneObject>(),
                 Destinations = new List<string>(),
                 AvailableRecipes = Recipes(runtime.Definition),
+                Procedure = ProcedureMapper.ToSpec(runtime.Recipe),
             };
             foreach (var o in world.Objects) scene.Objects.Add(ToSceneObject(o));
             foreach (var z in world.Zones)

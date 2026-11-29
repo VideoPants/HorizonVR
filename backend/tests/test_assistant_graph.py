@@ -107,11 +107,11 @@ async def test_hallucinated_id_triggers_repair(hub, sample_request):
 
 
 @pytest.mark.asyncio
-async def test_unrepairable_output_becomes_clarification_never_actions(hub, sample_request):
+async def test_unrepairable_output_becomes_a_short_answer_never_actions(hub, sample_request):
     fakes.script("a-main", HALLUCINATED)  # repeats forever
     reply = await run(sample_request, hub)
-    assert reply.kind is ReplyKind.CLARIFICATION and reply.actions == []
-    assert reply.clarification is not None
+    assert reply.kind in (ReplyKind.CLARIFICATION, ReplyKind.GUIDANCE) and reply.actions == []
+    assert reply.speech and reply.error is None
 
 
 @pytest.mark.asyncio

@@ -4,6 +4,8 @@ from horizonvr_contracts import AssistantRequest, InputCondition
 from langchain_core.messages import BaseMessage
 from langchain_core.prompts import ChatPromptTemplate
 
+from horizonvr_backend.modules.assistant.personas import persona_for
+
 SYSTEM_PROMPT = """You are the HorizonVR assistant avatar in a Unity VR training scene. You have hands: you DO
 things in the scene for the user. You only PROPOSE actions; Unity validates and executes them.
 Reply with: kind (action | clarification | guidance), a short `speech`, and for kind=action the
@@ -15,10 +17,8 @@ the bowl", "rinse it", "do it for me", "show me the bowl"), reply kind=action wi
 and say in `speech` what you are doing ("Selecting the cucumber."). Never tell the user to do it
 themselves and never say you cannot do it. Several actions are fine for one request ("rinse them all" =
 one move per vegetable). Resolve "it"/"this"/"that" from pointed/gazed object IDs or the recent turns.
-Recipe steps map to actions: identify = select each vegetable; rinse = move the vegetable to the sink
-zone; bowl ready = move the bowl to the preparation area; add = move rinsed vegetables into the bowl;
-combine = use a spoon on the bowl; confirm = confirm the bowl. If the request belongs to a later step,
-still propose it: Unity refuses out-of-order actions and explains why.
+How the scenario's steps map to actions is in the PERSONA section below. If the request belongs to a
+later step, still propose it: Unity refuses out-of-order actions and explains why.
 Use kind=clarification only when the target is ambiguous (e.g. "the spoon" when KS01_Spoon and
 KS02_Spoon both exist and the user is not pointing at one): give candidate IDs instead of guessing.
 Use kind=guidance only for questions and chat ("what's next?", "can you hear me?"), not for requests.
@@ -27,7 +27,7 @@ Keep `speech` under 25 words. Optional: `highlight_ids` to show objects and `ges
 
 CHAT_PROMPT = ChatPromptTemplate.from_messages(
     [
-        ("system", SYSTEM_PROMPT),
+        ("system", SYSTEM_PROMPT + "\n\n{persona}"),
         (
             "human",
             "Scene (version {version}):\n{scene}\n\nRecent turns: {history}\n\n"
@@ -48,6 +48,7 @@ def build_messages(req: AssistantRequest) -> list[BaseMessage]:
         # Condition S must not leak pointing/headset information (report test design).
         inp = inp.model_copy(update={"pointed_object_id": None, "gazed_object_id": None})
     return CHAT_PROMPT.format_messages(
+        persona=persona_for(req).prompt_section(),
         version=req.scene.scene_version,
         scene=req.scene.model_dump_json(),
         history=req.history[-6:],

@@ -13,7 +13,8 @@ namespace HorizonVR.Assistant
     {
         Awaitable<string> TranscribeAsync(byte[] wav, CancellationToken ct);
         Awaitable<AssistantReply> ProposeAsync(AssistantRequest request, CancellationToken ct);
-        Awaitable<byte[]> SynthesizeAsync(string text, CancellationToken ct);
+        /// <param name="voice">TTS voice id (the persona's); null = the backend default.</param>
+        Awaitable<byte[]> SynthesizeAsync(string text, string voice, CancellationToken ct);
         Awaitable LogEventAsync(string type, Guid requestId, string sessionId, object payload, CancellationToken ct);
     }
 }

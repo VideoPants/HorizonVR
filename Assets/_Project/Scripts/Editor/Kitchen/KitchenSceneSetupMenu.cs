@@ -68,7 +68,7 @@ namespace HorizonVR.Editor
             WireZones(furniture, taskObjects);
             var runtime = WireRuntime(scene);
             KitchenFeedback.Build(furniture, taskObjects, runtime);
-            ChefScenePlacement.Place(scene, furniture, null); // the assistant lives in Base and finds the chef
+            AvatarScenePlacement.Place(scene, PersonaAssets.Load("Chef"), furniture.Find(Counter)); // Base assistant finds it
             LevelSceneParts.Spawn(scene, furniture.gameObject, "PlayerSpawn");
 
             EditorSceneManager.MarkSceneDirty(scene);

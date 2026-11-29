@@ -69,16 +69,19 @@ namespace HorizonVR.Tests.PlayMode
             Assert.IsTrue(HasObject("KT01_Tomato"));
             Assert.AreSame(ScenarioRuntime.Active, turn.Runtime);
             Assert.AreEqual(Scenario.Cooking, SceneStateBuilder.BuildScene(turn.Runtime).Scenario);
+            Assert.IsInstanceOf<ChefAvatar>(turn.PersonaAvatar, "the chef serves the kitchen");
 
             yield return Switch(() => ScenarioLoader.LoadScenarioAsync(ScenarioScenes.PCAssembly), ScenarioScenes.PCAssembly);
             Assert.AreEqual(ScenarioScenes.PCAssembly, ScenarioLoader.CurrentScenario);
             Assert.IsFalse(SceneManager.GetSceneByName(ScenarioScenes.Kitchen).isLoaded, "Kitchen unloaded");
             Assert.IsFalse(HasObject("KT01_Tomato"), "no kitchen objects left");
-            Assert.IsNull(Object.FindAnyObjectByType<ChefAvatarController>(), "chef left with the kitchen");
+            Assert.IsNull(Object.FindAnyObjectByType<ChefAvatar>(), "chef left with the kitchen");
+            Assert.AreEqual(1, Count<AssistantAvatar>(), "one assistant per scenario");
             Assert.AreEqual(1, Count<ScenarioRuntime>());
             Assert.IsTrue(HasObject("PU01_CPU"));
             Assert.AreSame(ScenarioRuntime.Active, turn.Runtime, "assistant rebound to the PC scenario");
             Assert.AreEqual(Scenario.PcAssembly, SceneStateBuilder.BuildScene(turn.Runtime).Scenario);
+            Assert.IsInstanceOf<AssemblyHelperAvatar>(turn.PersonaAvatar, "the technician takes over");
 
             yield return Switch(ScenarioLoader.ExitToHubAsync, null);
             Assert.IsNull(ScenarioLoader.CurrentScenario);

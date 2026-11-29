@@ -12,7 +12,8 @@ from horizonvr_backend.modules.assistant.graph.state import LLMOutput
 
 _REQUEST = re.compile(
     r"\b(select|pick|grab|take|hold|put|place|move|add|drop|rinse|wash|clean|stir|mix|combine|highlight|"
-    r"show me|point|confirm|finish|bring|hand me|give me|do it|do that|do this|for me|yourself)\b"
+    r"show me|point|confirm|finish|bring|hand me|give me|do it|do that|do this|for me|yourself|install|mount|seat|"
+    r"insert|plug|disassemble|take (it )?apart|undo|put (it|them|everything) back|reset|start over)\b"
 )
 _QUESTION = re.compile(r"^\s*(what|why|how|when|where|who|can you hear|are you|is it|should i)\b")
 _NOT_A_SCENE_ACTION = re.compile(r"\b(code|script|execute|import|os\.system)\b")

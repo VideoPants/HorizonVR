@@ -8,7 +8,7 @@
 #
 # TO ENABLE ANOTHER MODEL LATER: set `enabled: true` on its profile (+ put its key in .env, or start the local
 # server). It then joins the benchmark automatically (`make eval`). No code changes.
-default_profile: openrouter
+default_profile: deepseek
 
 providers:
   openrouter:  # the user's key (OPENROUTER_API_KEY); calls it their "opencode" key
@@ -32,6 +32,10 @@ providers:
   anthropic:
     model_provider: anthropic
     api_key_env: ANTHROPIC_API_KEY
+  deepseek:  # OpenAI-compatible DeepSeek API (DEEPSEEK_API_KEY)
+    model_provider: openai
+    base_url: https://api.deepseek.com/v1
+    api_key_env: DEEPSEEK_API_KEY
 
 models:
   # --- ACTIVE: one cheap OpenRouter model (works with function calling; ~$0.0001 per request) ---
@@ -41,6 +45,11 @@ models:
     params: { temperature: 0, max_tokens: 512 }  # token cap keeps cost tiny and avoids 402 on small balances
     structured: { method: function_calling }  # most widely supported across OpenRouter models
     price_per_mtok: { input: 0.15, output: 0.60 }  # OpenRouter listing, 27 Nov 2026
+  deepseek-chat:
+    provider: deepseek
+    model: deepseek-chat
+    params: { temperature: 0, max_tokens: 512 }
+    structured: { method: function_calling }
   # --- declared, inactive ---
   or-free:
     provider: openrouter
@@ -81,6 +90,12 @@ models:
     params: { temperature: 0 }
 
 profiles:
+  deepseek:  # ACTIVE (29 Nov 2026): DeepSeek direct API
+    enabled: true
+    timeout_s: 10
+    retries: 0
+    deadline_s: 12
+    roles: { planner: [deepseek-chat] }
   openrouter:  # ACTIVE: single model, no fallback, so benchmark results are attributable to one model
     enabled: true
     timeout_s: 8  # per attempt; with deadline_s this keeps error feedback inside D3's 10 s target

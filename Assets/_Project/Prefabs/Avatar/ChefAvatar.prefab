@@ -286,7 +286,7 @@ PrefabInstance:
     - target: {fileID: 5866666021909216657, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: 5cf8d158966e0f14392dba7e0512bbef, type: 2}
+      objectReference: {fileID: 9100000, guid: 1735bb6ae23370860aeca704542a80d0, type: 2}
     - target: {fileID: 5866666021909216657, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
       propertyPath: m_CullingMode
       value: 0
@@ -311,6 +311,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1394747143120947542}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7514188127429752417}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8550219051169979744}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5349759892971284122}
   m_SourcePrefab: {fileID: 100100000, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
 --- !u!137 &5274592683215783861 stripped
 SkinnedMeshRenderer:
@@ -338,10 +347,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0bb31c84a7c5db6a3bf36d3f3878eb5d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: HorizonVR.Assistant::HorizonVR.ChefAvatarController
+  m_EditorClassIdentifier: HorizonVR.Assistant::HorizonVR.ChefAvatar
+  persona: {fileID: 11400000, guid: d677f61f9db8e91ed8a7f8fac6b15e2e, type: 2}
   voice: {fileID: 3035797226012384649}
   lookTarget: {fileID: 0}
-  lookWeight: 0.85
   pointSeconds: 2.5
 --- !u!114 &5369398533079714972
 MonoBehaviour:
@@ -380,3 +389,56 @@ MonoBehaviour:
   left: AK_09_EyeBlinkLeft
   right: AK_10_EyeBlinkRight
   interval: {x: 2.5, y: 6}
+--- !u!114 &7514188127429752417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7631851512185958560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bbb953dfc895effdb084ca93eddc46e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Assistant::HorizonVR.AvatarNameTag
+  heightAboveHead: 0.32
+  characterSize: 0.012
+--- !u!195 &8550219051169979744
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7631851512185958560}
+  m_Enabled: 0
+  m_AgentTypeID: 0
+  m_Radius: 0.25
+  m_Speed: 0.9
+  m_Acceleration: 3
+  avoidancePriority: 50
+  m_AngularSpeed: 0
+  m_StoppingDistance: 0.05
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.7
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 1
+--- !u!114 &5349759892971284122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7631851512185958560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 402187cafc83c0c66ab4172711b74906, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Assistant::HorizonVR.AvatarBodyActor
+  animateAssistantActions: 1
+  clipWalkSpeed: 1.1
+  reachSeconds: 0.5
+  crouchSeconds: 0.9
+  walkTimeout: 10

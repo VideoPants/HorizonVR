@@ -4,7 +4,7 @@ Business code never imports a provider SDK or a provider-specific LangChain pack
 """
 
 from dataclasses import dataclass, field
-from typing import Protocol, TypeVar
+from typing import Any, Protocol, TypeVar
 
 from langchain_core.runnables import Runnable
 from pydantic import BaseModel
@@ -31,6 +31,15 @@ class StructuredResult[T: BaseModel]:
     usage: dict[str, int] = field(default_factory=dict)  # input_tokens/output_tokens/total_tokens
 
 
+@dataclass(frozen=True)
+class ToolTurn:
+    """One tool-calling model step: the AIMessage (with `tool_calls`) and who answered."""
+
+    message: Any
+    model: str
+    usage: dict[str, int] = field(default_factory=dict)
+
+
 class LLMPort(Protocol):
     def resolve_profile(self, profile: str | None) -> str: ...
 
@@ -45,3 +54,8 @@ class LLMPort(Protocol):
         self, role: str, schema: type[T], profile: str | None = None
     ) -> Runnable[object, StructuredResult[T]]:
         """Runnable: messages -> StructuredResult(schema instance). Retries/fallbacks applied."""
+
+    def get_tool_model(
+        self, role: str, tools: list[Any], profile: str | None = None, tool_choice: str | None = "any"
+    ) -> Runnable[object, ToolTurn]:
+        """Runnable: messages -> ToolTurn. `tools` are LangChain tools / Pydantic schemas (provider-agnostic)."""

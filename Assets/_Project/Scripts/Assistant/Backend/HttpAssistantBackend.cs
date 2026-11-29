@@ -24,8 +24,8 @@ namespace HorizonVR.Assistant
         public Awaitable<AssistantReply> ProposeAsync(AssistantRequest request, CancellationToken ct) =>
             _client.ProposeAsync(request, ct);
 
-        public Awaitable<byte[]> SynthesizeAsync(string text, CancellationToken ct) =>
-            _client.SynthesizeAsync(text, _voice, ct);
+        public Awaitable<byte[]> SynthesizeAsync(string text, string voice, CancellationToken ct) =>
+            _client.SynthesizeAsync(text, string.IsNullOrEmpty(voice) ? _voice : voice, ct);
 
         public Awaitable LogEventAsync(string type, Guid requestId, string sessionId, object payload, CancellationToken ct) =>
             _client.LogEventAsync(type, requestId, payload, ct, sessionId);

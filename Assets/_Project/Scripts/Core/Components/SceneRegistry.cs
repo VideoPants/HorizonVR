@@ -13,6 +13,15 @@ namespace HorizonVR.Core
         readonly Dictionary<string, Zone> _zones = new Dictionary<string, Zone>();
         readonly Dictionary<string, Transform> _homeParents = new Dictionary<string, Transform>();
         readonly Dictionary<string, SettledPose> _settled = new Dictionary<string, SettledPose>();
+        readonly Dictionary<string, Placement> _placed = new Dictionary<string, Placement>();
+
+        /// <summary>Where Snap put an object (logical, so a spot stays taken while an avatar is still carrying it there).</summary>
+        struct Placement
+        {
+            public string Zone;
+            public Transform Spot;
+            public int Slot;
+        }
 
         /// <summary>Where an object last legitimately rested (start pose or last snap).</summary>
         struct SettledPose
@@ -43,6 +52,7 @@ namespace HorizonVR.Core
             _zones.Clear();
             _homeParents.Clear();
             _settled.Clear();
+            _placed.Clear();
 
             foreach (var zone in FindObjectsByType<Zone>(FindObjectsInactive.Exclude))
             {
@@ -92,11 +102,37 @@ namespace HorizonVR.Core
             var t = taskObject.transform;
             var uprightRotation = _settled.TryGetValue(objectId, out var pose) ? pose.WorldRotation : t.rotation;
             _homeParents.TryGetValue(objectId, out var home);
-            t.SetParent(zone.ParentContents ? zone.Anchor : home, true);
-            t.SetPositionAndRotation(zone.SlotPosition(FreeSlot(zone, objectId)), uprightRotation);
+            if (zone.TryGetFit(objectId, taskObject.ObjectType, spot => SpotIsFree(zone, spot, objectId), out var fit))
+            {
+                t.SetParent(zone.ParentContents ? fit : home, true); // fitted parts move with what they sit in
+                t.SetPositionAndRotation(fit.position, fit.rotation);
+                _placed[objectId] = new Placement { Zone = zone.Id, Spot = fit, Slot = -1 };
+            }
+            else
+            {
+                var slot = FreeSlot(zone, objectId);
+                t.SetParent(zone.ParentContents ? zone.Anchor : home, true);
+                t.SetPositionAndRotation(zone.SlotPosition(slot), uprightRotation);
+                _placed[objectId] = new Placement { Zone = zone.Id, Spot = null, Slot = slot };
+            }
             _settled[objectId] = SettledPose.Of(t);
             StopBody(t);
         }
+
+        bool SpotIsFree(Zone zone, Transform spot, string objectId)
+        {
+            foreach (var o in World.Objects)
+            {
+                if (o.Id == objectId || o.Location != zone.Id || !_objects.TryGetValue(o.Id, out var other)) continue;
+                if (PlacedIn(o.Id, zone, out var placed) && placed.Spot == spot) return false;
+                if ((other.transform.position - spot.position).sqrMagnitude < 0.0004f) return false;
+            }
+
+            return true;
+        }
+
+        bool PlacedIn(string objectId, Zone zone, out Placement placed) =>
+            _placed.TryGetValue(objectId, out placed) && placed.Zone == zone.Id;
 
         /// <summary>First slot of the zone that no other object in it is standing on.</summary>
         int FreeSlot(Zone zone, string objectId)
@@ -109,6 +145,7 @@ namespace HorizonVR.Core
                 foreach (var o in World.Objects)
                 {
                     if (o.Id == objectId || o.Location != zone.Id || !_objects.TryGetValue(o.Id, out var other)) continue;
+                    if (PlacedIn(o.Id, zone, out var placed) && placed.Slot == i) { taken = true; break; }
                     var offset = other.transform.position - slot;
                     offset.y = 0f;
                     if (offset.magnitude < half) { taken = true; break; }

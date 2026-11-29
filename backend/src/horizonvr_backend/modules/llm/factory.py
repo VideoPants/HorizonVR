@@ -20,6 +20,7 @@ from horizonvr_backend.modules.llm.port import (
     NoUsableModelError,
     OutputParsingError,
     StructuredResult,
+    ToolTurn,
     UnknownProfileError,
 )
 
@@ -102,22 +103,50 @@ class ModelHub:
     def get_structured_model(self, role: str, schema: type, profile: str | None = None) -> Runnable:
         return self._chain(role, profile, schema=schema)
 
+    def get_tool_model(
+        self, role: str, tools: list[Any], profile: str | None = None, tool_choice: str | None = "any"
+    ) -> Runnable:
+        return self._chain(role, profile, schema=None, tools=(tools, tool_choice))
+
     # --- internals ---
-    def _chain(self, role: str, profile: str | None, schema: type | None) -> Runnable:
+    def _chain(self, role: str, profile: str | None, schema: type | None, tools: tuple | None = None) -> Runnable:
         pname = self.resolve_profile(profile)
         prof = self.cfg.profiles[pname]
         aliases = prof.roles.get(role) or prof.roles["planner"]
         links: list[Runnable] = []
-        for alias in aliases:
+        for i, alias in enumerate(aliases):
             try:
                 model = _build(self.cfg, alias)
             except MissingCredentialsError as exc:
                 log.warning("llm_model_skipped", profile=pname, model=alias, reason=str(exc))
                 continue
+            if tools is not None:
+                strict = i < len(aliases) - 1  # earlier links: no tool call -> try the next model
+                links.append(self._wrap_tools(model, alias, tools, prof.timeout_s, prof.retries, strict))
+                continue
             links.append(self._wrap(model, alias, schema, prof.timeout_s, prof.retries))
         if not links:
             raise NoUsableModelError(f"profile {pname!r} role {role!r}: no model could be built")
         return links[0].with_fallbacks(links[1:]) if len(links) > 1 else links[0]
+
+    def _wrap_tools(
+        self, model: BaseChatModel, alias: str, tools: tuple, timeout_s: float, retries: int, strict: bool = False
+    ) -> Runnable:
+        specs, choice = tools
+        runnable: Runnable = model.bind_tools(specs, tool_choice=choice) if choice else model.bind_tools(specs)
+        runnable = _with_deadline(runnable, timeout_s)
+        if retries > 0:
+            runnable = runnable.with_retry(stop_after_attempt=retries + 1, wait_exponential_jitter=False)
+
+        def tag(msg: Any) -> ToolTurn:
+            if strict and choice == "any" and not getattr(msg, "tool_calls", None):  # broken tool use -> next model
+                raise OutputParsingError(f"{alias}: no tool call in reply")  # (the last model's reply is kept and
+            # repaired/retried by the agent node instead of failing the turn)
+            meta = getattr(msg, "usage_metadata", None) or {}
+            usage = {k: int(v) for k, v in meta.items() if k in _USAGE_KEYS and isinstance(v, int)}
+            return ToolTurn(message=msg, model=alias, usage=usage)
+
+        return runnable | RunnableLambda(tag)
 
     def _wrap(self, model: BaseChatModel, alias: str, schema: type | None, timeout_s: float, retries: int) -> Runnable:
         runnable: Runnable = model

@@ -24,8 +24,26 @@ from horizonvr_contracts.context import (
     SceneState,
 )
 from horizonvr_contracts.outcomes import ActionOutcome, ValidationReason
+from horizonvr_contracts.procedure import (
+    ActionPatternSpec,
+    ConditionKind,
+    ConditionSpec,
+    EffectSpec,
+    EffectSubject,
+    GateSpec,
+    ProcedureSpec,
+    StepSpec,
+)
 
 __all__ = [
+    "ActionPatternSpec",
+    "ConditionKind",
+    "ConditionSpec",
+    "EffectSpec",
+    "EffectSubject",
+    "GateSpec",
+    "ProcedureSpec",
+    "StepSpec",
     "ActionOutcome",
     "ActionProposal",
     "ActionType",
@@ -43,4 +61,4 @@ __all__ = [
     "ValidationReason",
 ]
 
-SCHEMA_VERSION = "0.2.0-draft"
+SCHEMA_VERSION = "0.3.0-draft"  # 0.3: SceneState.procedure (rules for prerequisite planning)

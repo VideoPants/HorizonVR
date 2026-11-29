@@ -133,4 +133,7 @@ def test_dry_run_lists_local_and_other_profiles_without_calls():
 
 def test_default_matrix_is_only_enabled_profile():
     res = CliRunner().invoke(app, ["run", "--dry-run"])
-    assert "profiles in run: ['openrouter']" in res.output
+    from horizonvr_backend.modules.llm.config import load_config
+
+    enabled = load_config(REPO / "config" / "models.yaml").eval_profiles()
+    assert f"profiles in run: {enabled}" in res.output

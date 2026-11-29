@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc8f217731fe3a2f3a9b89eb78ca4def, type: 3}
+  m_Name: PCBuild
+  m_EditorClassIdentifier: HorizonVR.Scenarios::HorizonVR.Scenarios.RecipeDefinition
+  id: pc_build
+  displayName: Desktop PC build
+  ingredientIds:
+  - PM01_Motherboard
+  - PU01_CPU
+  - PR01_RAM_Stick
+  - PR02_RAM_Stick
+  - PD01_SSD
+  - PF01_CaseFan
+  - PG01_GPU
+  - PS01_PowerSupply
+  - PK01_PCCase
+  dietaryTags: []
+  minutes: 10
+  playable: 1
+  steps:
+  - {fileID: 11400000, guid: 519c99847c92fe1a1851947c78938faa, type: 2}
+  - {fileID: 11400000, guid: 1b919714fc7d8dddab846620376f6177, type: 2}
+  - {fileID: 11400000, guid: 89ca61bb39d6be847bf729dca21a7912, type: 2}
+  - {fileID: 11400000, guid: 4c13f87fc0c9b5b28a9cf939c0d2052c, type: 2}
+  - {fileID: 11400000, guid: d747620979bd404c080be92628c39255, type: 2}
+  - {fileID: 11400000, guid: c3b16df6b3d827c7a91a699827f1479a, type: 2}
+  effects:
+  - pattern:
+      verb: 2
+      targetIds: []
+      destinationId: PM01_Motherboard
+    subject: 0
+    flag: installed
+  - pattern:
+      verb: 2
+      targetIds: []
+      destinationId: PK01_PCCase
+    subject: 0
+    flag: installed
+  - pattern:
+      verb: 7
+      targetIds:
+      - PK01_PCCase
+      destinationId: 
+    subject: 0
+    flag: completed
+  expectedEndState:
+  - kind: 0
+    objectIds:
+    - PU01_CPU
+    - PR01_RAM_Stick
+    - PR02_RAM_Stick
+    - PG01_GPU
+    - PD01_SSD
+    zoneId: PM01_Motherboard
+    flag: 
+  - kind: 0
+    objectIds:
+    - PM01_Motherboard
+    - PS01_PowerSupply
+    - PF01_CaseFan
+    zoneId: PK01_PCCase
+    flag: 

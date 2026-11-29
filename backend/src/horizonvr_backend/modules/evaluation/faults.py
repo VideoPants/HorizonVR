@@ -53,3 +53,6 @@ class FaultyLLM:
 
     def get_structured_model(self, role: str, schema: type, profile: str | None = None) -> Runnable:
         return self._failing()
+
+    def get_tool_model(self, role: str, tools: Any, profile: str | None = None, tool_choice: Any = "any") -> Runnable:
+        return self._failing()
