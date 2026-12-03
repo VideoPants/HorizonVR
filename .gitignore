@@ -115,3 +115,6 @@ InitTestScene*.unity*
 
 # Downloaded source zips. The models used in the scene live in Assets/Art/CC0.
 /_imports/
+
+CursorPrompt1-HorizonVR
+CursorPrompt1-HorizonVR.md
