@@ -27,6 +27,9 @@ These textures and materials were generated in the Editor for the room shells. T
 | WorkshopFloor.png | Generated slab texture, `Assets/Textures/Rooms/` | Project original | PCAssembly floor |
 | Backsplash.png | Generated subway-tile texture, `Assets/Textures/Rooms/` | Project original | CookingGuidance backsplash |
 | PlayAreaDashed.png | Generated dashed-rectangle texture, `Assets/Textures/Rooms/` | Project original | Play-area decal in both scenes |
-| Materials in `Assets/Materials/Rooms/` | URP Lit, transparent, and procedural skybox materials | Project original | Both scenes: walls, floors, cabinets, trim, glass, sky, lamp bulb, decal |
+| Pegboard.png | Generated hole texture, `Assets/Textures/Rooms/` | Project original | PCAssembly pegboard |
+| Kitchen floor planks | Regenerated plank texture in `KitchenFloor.png` | Project original | CookingGuidance floor |
+| Primitive island, parts station, lamp, shelf, tree, hedge, pegboard tools, upper-cabinet doors | Built in `EnvironmentRoomBuilder` from Unity primitives | Project original | Both rooms |
+| Materials in `Assets/Materials/Rooms/` | URP Lit, transparent, and procedural skybox materials | Project original | Both scenes: walls, floors, cabinets, trim, glass, sky, lamp bulb, decal, pegboard, bins |
 
-Procedural skyboxes (`KitchenSky`, `WorkshopSky`) use Unity’s built-in `Skybox/Procedural` shader. No third-party skybox texture was imported.
+Procedural skyboxes (`KitchenSky`, `WorkshopSky`) use Unity’s built-in `Skybox/Procedural` shader. No third-party skybox texture was imported. The kitchen tree and workshop hedge are primitive stand-ins, not store meshes. No paid asset was imported.
