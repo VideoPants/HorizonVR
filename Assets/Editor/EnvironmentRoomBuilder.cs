@@ -221,8 +221,8 @@ namespace HorizonVR.EditorTools
             BakedPoint("Pendant", Hex("FFD9A0"), 2f, 3.5f, new Vector3(2.45f, 2.15f, 2.15f));
             Primitive(furniture.transform, "PendantShade", PrimitiveType.Cylinder, m.Metal,
                 new Vector3(2.45f, 2.28f, 2.15f), new Vector3(0.28f, 0.06f, 0.28f));
-            BakedPoint("UnderCabinet_A", Hex("FFE2B8"), 1.2f, 1.6f, new Vector3(1.70f, 1.40f, 0.40f));
-            BakedPoint("UnderCabinet_B", Hex("FFE2B8"), 1.2f, 1.6f, new Vector3(2.60f, 1.40f, 0.40f));
+            BakedPoint("UnderCabinet_A", Hex("FFE2B8"), 0.6f, 1.6f, new Vector3(1.70f, 1.40f, 0.45f));
+            BakedPoint("UnderCabinet_B", Hex("FFE2B8"), 0.6f, 1.6f, new Vector3(2.60f, 1.40f, 0.45f));
             Probes(new[]
             {
                 new Vector3(1.6f, 0.4f, 3.4f), new Vector3(2.6f, 0.4f, 3.4f), new Vector3(3.6f, 0.4f, 3.4f),
@@ -1278,13 +1278,32 @@ namespace HorizonVR.EditorTools
 
         static void SetStatic(GameObject go)
         {
-            var flags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic;
+            var lightmapped = StaticEditorFlags.BatchingStatic | StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic;
+            var probed = StaticEditorFlags.BatchingStatic | StaticEditorFlags.ReflectionProbeStatic;
             foreach (var transform in go.GetComponentsInChildren<Transform>(true))
             {
                 if (transform.name == "ScaleReference" || transform.name.StartsWith("Shot_"))
                     continue;
-                GameObjectUtility.SetStaticEditorFlags(transform.gameObject, flags);
+                bool imported = UsesImportedMesh(transform.gameObject);
+                GameObjectUtility.SetStaticEditorFlags(transform.gameObject, imported ? probed : lightmapped);
+                var renderer = transform.GetComponent<MeshRenderer>();
+                if (renderer == null || !imported)
+                    continue;
+                renderer.receiveGI = ReceiveGI.LightProbes;
+                renderer.lightmapIndex = -1;
+                renderer.scaleInLightmap = 0f;
             }
+        }
+
+        static bool UsesImportedMesh(GameObject go)
+        {
+            if (PrefabUtility.IsPartOfPrefabInstance(go))
+                return true;
+            var filter = go.GetComponent<MeshFilter>();
+            if (filter == null || filter.sharedMesh == null)
+                return false;
+            var path = AssetDatabase.GetAssetPath(filter.sharedMesh);
+            return !string.IsNullOrEmpty(path) && path.StartsWith("Assets/");
         }
 
         static GameObject Folder(string name, Transform parent = null)
