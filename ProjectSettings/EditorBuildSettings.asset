@@ -6,9 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/CookingGuidance.unity
+    guid: 5a76adb20be1f0c4b9cf1c0291d3c67b
+  - enabled: 1
+    path: Assets/Scenes/PCAssembly.unity
+    guid: 00e819add87134e418d0988f5b455ac9
+  - enabled: 0
     path: Assets/Scenes/HorizonVR_StaticEnvironment.unity
     guid: 562c337078f0ec14cb0a29476e5fca4f
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
