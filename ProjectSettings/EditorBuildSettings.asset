@@ -15,6 +15,12 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Scenarios/PCAssembly.unity
     guid: 8e1801791945bcb73b752dc8dd8a7603
   - enabled: 0
+    path: Assets/_Project/Scenes/Sandbox/CookingGuidance.unity
+    guid: 5a76adb20be1f0c4b9cf1c0291d3c67b
+  - enabled: 0
+    path: Assets/_Project/Scenes/Sandbox/PCAssembly.unity
+    guid: 00e819add87134e418d0988f5b455ac9
+  - enabled: 0
     path: Assets/_Project/Scenes/Sandbox/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:

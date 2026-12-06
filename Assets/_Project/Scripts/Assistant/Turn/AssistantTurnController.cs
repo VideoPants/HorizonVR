@@ -26,7 +26,7 @@ namespace HorizonVR.Assistant
         [SerializeField] SpeechPlayer player;
         [SerializeField] PointingProvider pointing;
         [SerializeField] GazeProvider gaze;
-        [SerializeField, Tooltip("Optional: any IAvatarView (an AssistantAvatar persona, FabRobot)")] MonoBehaviour avatar;
+        [SerializeField, Tooltip("Optional: any IAvatarView persona")] MonoBehaviour avatar;
         [SerializeField] InputCondition condition = InputCondition.M;
         [SerializeField, Tooltip("Optional; empty = BackendSettings (Resources/HorizonVR), launch argument or saved override")]
         string backendUrlOverride = "";
@@ -70,7 +70,7 @@ namespace HorizonVR.Assistant
         /// <summary>The scenario this assistant currently serves (null in the hub).</summary>
         public ScenarioRuntime Runtime => runtime;
 
-        /// <summary>The scenario's persona avatar (voice, backend persona), or null (no avatar / FabRobot).</summary>
+        /// <summary>The scenario's persona avatar (voice, backend persona), or null.</summary>
         public AssistantAvatar PersonaAvatar => avatar as AssistantAvatar;
 
         void Awake()
@@ -150,7 +150,7 @@ namespace HorizonVR.Assistant
             ShowIdle();
         }
 
-        /// <summary>The persona avatar in the served scenario's scene (else any), else the old FabRobot.</summary>
+        /// <summary>The persona avatar in the served scenario's scene, or another available persona.</summary>
         MonoBehaviour FindAvatar()
         {
             AssistantAvatar any = null;
@@ -160,7 +160,7 @@ namespace HorizonVR.Assistant
                 any ??= a;
             }
 
-            return any != null ? any : FindAnyObjectByType<HorizonAvatarController>();
+            return any;
         }
 
         void Remember(ActionOutcomeRecord outcome)

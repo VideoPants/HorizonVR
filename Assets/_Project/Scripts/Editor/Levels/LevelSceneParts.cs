@@ -73,6 +73,8 @@ namespace HorizonVR.Editor
         /// <summary>Scenario: PlayerSpawn ~1.1 m in front of <paramref name="station"/>, facing it (+Z).</summary>
         public static Transform Spawn(Scene scene, GameObject station, string name)
         {
+            foreach (var existing in scene.GetRootGameObjects())
+                if (existing.name == name && existing.GetComponent<PlayerSpawn>() != null) return existing.transform;
             var spawn = Root(scene, name);
             W.Ensure<PlayerSpawn>(spawn);
             if (station != null && station.GetComponentInChildren<Renderer>() != null)

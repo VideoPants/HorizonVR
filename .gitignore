@@ -148,7 +148,13 @@ node_modules/
 .~lock.*#
 .DS_Store
 
-# Third-party research PDFs (~235 MB): kept on disk only, not versioned.
-# Team-written analyses (.docx, .drawio) in docs/research/ are tracked.
-/docs/research/**/*.pdf
-/docs/research/**/*.PDF
+
+
+# Local-only markdown 
+*.md
+*.md.meta
+*.markdown
+/backend/migrations/README
+
+# Local-only docs 
+/docs/

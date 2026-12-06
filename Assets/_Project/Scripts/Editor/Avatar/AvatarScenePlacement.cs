@@ -42,28 +42,6 @@ namespace HorizonVR.Editor
             return avatar.GetComponent<AssistantAvatar>();
         }
 
-        /// <summary>Hides the old FabRobot in the base scene (kept in the repo). Saves only a scene that was clean.</summary>
-        public static void HideFabRobot()
-        {
-            var scene = SceneManager.GetSceneByName("HorizonVR_Base");
-            if (!scene.IsValid() || !scene.isLoaded) return;
-            var wasDirty = scene.isDirty;
-            var changed = false;
-            foreach (var go in scene.GetRootGameObjects())
-                foreach (var robot in go.GetComponentsInChildren<HorizonAvatarController>(true))
-                {
-                    var target = PrefabUtility.GetOutermostPrefabInstanceRoot(robot.gameObject) ?? robot.gameObject;
-                    if (!target.activeSelf) continue;
-                    target.SetActive(false);
-                    changed = true;
-                }
-
-            if (!changed) return;
-            EditorSceneManager.MarkSceneDirty(scene);
-            if (wasDirty) Debug.LogWarning("[HorizonVR] FabRobot hidden; base scene had unsaved changes, NOT saved.");
-            else EditorSceneManager.SaveScene(scene);
-        }
-
         static Vector3 UserPosition(Scene scene)
         {
             foreach (var go in scene.GetRootGameObjects())

@@ -11,7 +11,7 @@ namespace HorizonVR.Editor
 {
     /// <summary>
     /// HorizonVR > Scenarios > Bake NavMesh (open scenarios): a NavMeshSurface per scenario scene, limited to a volume
-    /// around its station (the floor comes from Base), so avatars with an AvatarBodyActor can walk there.
+    /// around its station and scenario floor, so avatars with an AvatarBodyActor can walk there.
     /// </summary>
     public static class ScenarioNavMesh
     {
@@ -48,9 +48,21 @@ namespace HorizonVR.Editor
             var dir = Path.ChangeExtension(scene.path, null);
             SceneWiringUtility.EnsureFolder(dir);
             var path = $"{dir}/NavMesh.asset";
-            AssetDatabase.DeleteAsset(path);
-            AssetDatabase.CreateAsset(surface.navMeshData, path);
-            surface.navMeshData = AssetDatabase.LoadAssetAtPath<NavMeshData>(path);
+            var bakedData = surface.navMeshData;
+            var existingData = AssetDatabase.LoadAssetAtPath<NavMeshData>(path);
+            if (existingData == null)
+            {
+                AssetDatabase.CreateAsset(bakedData, path);
+                existingData = AssetDatabase.LoadAssetAtPath<NavMeshData>(path);
+            }
+            else if (bakedData != existingData)
+            {
+                EditorUtility.CopySerialized(bakedData, existingData);
+                if (!AssetDatabase.Contains(bakedData))
+                    Object.DestroyImmediate(bakedData);
+            }
+
+            surface.navMeshData = existingData;
             surface.AddData();
             EditorUtility.SetDirty(surface);
             EditorSceneManager.MarkSceneDirty(scene);

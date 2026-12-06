@@ -18,8 +18,8 @@ namespace HorizonVR.Editor
         public static void Build(Transform furniture, Transform taskObjects, ScenarioRuntime runtime)
         {
             var station = taskObjects.parent;
-            StepBoardBuilder.Build(station, runtime, new Vector3(-1.87f, 1.55f, 2.95f), Quaternion.identity);
-            StepBoardBuilder.DoneButton(station, DoneButton, Bowl, new Vector3(-1.52f, 0.91f, 2.72f));
+            StepBoardBuilder.Build(station, runtime, new Vector3(3.15f, 1.65f, 0.08f), Quaternion.identity);
+            StepBoardBuilder.DoneButton(station, DoneButton, Bowl, new Vector3(3.72f, 0.91f, 2.40f));
             BuildSplash(furniture.Find(Sink), runtime);
         }
 
