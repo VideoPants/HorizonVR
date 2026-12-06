@@ -153,6 +153,8 @@ node_modules/
 # Local-only markdown 
 *.md
 !/README.md
+!/backend/README.md
+!/shared/contracts/README.md
 *.md.meta
 *.markdown
 /backend/migrations/README

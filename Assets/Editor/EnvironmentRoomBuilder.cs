@@ -803,16 +803,24 @@ namespace HorizonVR.EditorTools
             LocalPrimitive(root.transform, "DeskLampBulb", PrimitiveType.Sphere, bulb, new Vector3(0.12f, 0.27f, 0f), new Vector3(0.04f, 0.03f, 0.04f));
             var spotGo = new GameObject("DeskLampSpot");
             spotGo.transform.SetParent(root.transform, false);
-            spotGo.transform.localPosition = new Vector3(0.12f, 0.28f, 0f);
+            spotGo.transform.localPosition = new Vector3(0.12f, 0.27f, 0f);
             spotGo.transform.localRotation = Quaternion.Euler(75f, 0f, 0f);
             var light = spotGo.AddComponent<Light>();
             light.type = LightType.Spot;
             light.color = Hex("FFB45C");
             light.intensity = 3f;
-            light.range = 2.5f;
+            light.range = 0.7f;
             light.spotAngle = 80f;
-            light.shadows = LightShadows.Soft;
-            light.lightmapBakeType = LightmapBakeType.Baked;
+            light.shadows = LightShadows.Hard;
+            light.shadowNearPlane = 0.05f;
+            light.shadowBias = 0.02f;
+            light.shadowNormalBias = 0.05f;
+            light.lightmapBakeType = LightmapBakeType.Realtime;
+            var extra = spotGo.AddComponent<UniversalAdditionalLightData>();
+            var serialized = new SerializedObject(extra);
+            serialized.FindProperty("m_AdditionalLightsShadowResolutionTier").intValue =
+                UniversalAdditionalLightData.AdditionalLightsShadowResolutionTierLow;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static void Monitor(Transform parent, Mats m)
