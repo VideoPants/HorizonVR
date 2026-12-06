@@ -21,7 +21,8 @@ MonoBehaviour:
   - when: 4
     play: 0
   lookWeight: 0.75
-  model: {fileID: 919132149155446097, guid: 78fe4d635c4e15137b06d7a49972caa6, type: 3}
+  model: {fileID: 919132149155446097, guid: 76487810f9fba874789cf46f99c02ac6, type: 3}
+  halo: 1
   animationSet: 1
   avatarType: AssemblyHelperAvatar
   prefab: {fileID: 8149139678000369938, guid: fa33d97f91c2689729f147125a5328ae, type: 3}

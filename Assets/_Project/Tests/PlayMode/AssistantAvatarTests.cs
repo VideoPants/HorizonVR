@@ -24,7 +24,8 @@ namespace HorizonVR.Tests.PlayMode
             Assert.IsNotNull(chef.Voice, "chef has a voice");
 
             var face = FindFace(chef);
-            Assert.IsNotNull(face, "face mesh with visemes");
+            var halo = chef.GetComponent<AvatarHalo>();
+            Assert.IsTrue(face != null || halo != null, "either a face mesh with visemes or a status halo");
             GameObject ear = null; // Kitchen alone has no camera: without a listener Unity outputs no audio
             if (Object.FindAnyObjectByType<AudioListener>() == null)
                 ear = new GameObject("TestListener", typeof(AudioListener));
@@ -34,15 +35,18 @@ namespace HorizonVR.Tests.PlayMode
             chef.Voice.Play(WavCodec.Encode(samples, 24000));
 
             var maxMouth = 0f;
+            var maxGlow = 0f;
             var end = Time.realtimeSinceStartup + 1.5f; // audio starts a few DSP buffers late
             while (Time.realtimeSinceStartup < end)
             {
                 yield return null;
-                maxMouth = Mathf.Max(maxMouth, MouthWeight(face));
+                if (face != null) maxMouth = Mathf.Max(maxMouth, MouthWeight(face));
+                if (halo != null) maxGlow = Mathf.Max(maxGlow, halo.Glow);
             }
 
             Assert.IsTrue(chef.IsSpeaking);
-            Assert.Greater(maxMouth, 5f, "jaw/visemes move with the voice");
+            if (face != null) Assert.Greater(maxMouth, 5f, "jaw/visemes move with the voice");
+            else Assert.Greater(maxGlow, 1.15f, "status halo pulses with the voice");
             chef.Voice.Stop();
             if (ear != null) Object.Destroy(ear);
         }

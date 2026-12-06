@@ -26,7 +26,8 @@ namespace HorizonVR
         [Range(0f, 1f)] public float lookWeight = 0.85f;
 
         [Header("Build (HorizonVR > Avatar > Build Avatar Prefabs)")]
-        [Tooltip("Humanoid model with Rocketbox facial blendshapes")] public GameObject model;
+        [Tooltip("Humanoid model (Rocketbox, or the FabRobot). Rocketbox facial blendshapes give lip-sync")] public GameObject model;
+        [Tooltip("Glowing status halo above the head that pulses while talking (the robot look)")] public bool halo;
         [Tooltip("Which Rocketbox clip set (f_* or m_*) drives the body")] public AnimationSet animationSet;
         [Tooltip("AssistantAvatar subclass to add, e.g. StandardAssistantAvatar, ChefAvatar, AssemblyHelperAvatar")]
         public string avatarType = nameof(StandardAssistantAvatar);
