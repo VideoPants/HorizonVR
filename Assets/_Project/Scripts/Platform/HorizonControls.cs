@@ -56,6 +56,9 @@ namespace HorizonVR.Platform
 
         static string KeyName(InputAction action, InputBinding binding)
         {
+            var key = binding.effectivePath.Substring(binding.effectivePath.LastIndexOf('/') + 1);
+            if (key == "escape") return "Esc";
+
             for (var i = 0; i < action.bindings.Count; i++)
             {
                 if (action.bindings[i].id != binding.id) continue;
@@ -63,8 +66,7 @@ namespace HorizonVR.Platform
                 if (!string.IsNullOrWhiteSpace(text) && !char.IsControl(text[0])) return text;
             }
 
-            var key = binding.effectivePath.Substring(binding.effectivePath.LastIndexOf('/') + 1);
-            return key == "escape" ? "Esc" : key.ToUpperInvariant();
+            return key.ToUpperInvariant();
         }
 
         /// <summary>Quest Touch / Touch Pro names for the common OpenXR paths.</summary>
