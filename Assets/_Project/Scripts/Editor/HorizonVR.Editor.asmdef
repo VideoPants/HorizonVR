@@ -1,0 +1,34 @@
+{
+    "name": "HorizonVR.Editor",
+    "rootNamespace": "HorizonVR.Editor",
+    "references": [
+        "HorizonVR.Core",
+        "HorizonVR.Actions",
+        "HorizonVR.Scenarios",
+        "HorizonVR.Interaction",
+        "HorizonVR.UI",
+        "HorizonVR.Assistant",
+        "HorizonVR.Speech",
+        "uLipSync.Runtime",
+        "Unity.XR.Interaction.Toolkit",
+        "Unity.XR.CoreUtils",
+        "Unity.AI.Navigation",
+        "HorizonVR.Platform",
+        "Unity.XR.OpenXR",
+        "Unity.XR.OpenXR.Editor",
+        "Unity.XR.Management",
+        "Unity.XR.Management.Editor",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

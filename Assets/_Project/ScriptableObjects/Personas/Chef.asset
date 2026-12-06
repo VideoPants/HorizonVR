@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfaea82fcb94dd6cd8b2a14bcba51267, type: 3}
+  m_Name: Chef
+  m_EditorClassIdentifier: HorizonVR.Assistant::HorizonVR.AssistantPersona
+  key: chef
+  displayName: Chef
+  role: 'Cooking assistant: warm, encouraging, kitchen vocabulary.'
+  voice: af_heart
+  accentColor: {r: 1, g: 0.62, b: 0.2, a: 1}
+  gestureOverrides: []
+  lookWeight: 0.85
+  model: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+  animationSet: 0
+  avatarType: ChefAvatar
+  prefab: {fileID: 7631851512185958560, guid: d132c242eed252d16952961114a28029, type: 3}

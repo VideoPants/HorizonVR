@@ -1,0 +1,8 @@
+{
+  "name": "HorizonVR.BackendClient",
+  "rootNamespace": "HorizonVR.Backend",
+  "references": [],
+  "autoReferenced": true,
+  "overrideReferences": false,
+  "noEngineReferences": false
+}

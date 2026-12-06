@@ -1,0 +1,19 @@
+# Hooks cover the backend, tooling and Markdown docs only. Unity-owned folders and supplied
+# coursework files are left exactly as Unity / the team saved them.
+exclude: '^(Assets|Packages|ProjectSettings|Screenshots|docs/(deliverables|contributions|presentations|meetings|literature|research))/'
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: end-of-file-fixer
+        exclude: '(\.(docx|pdf|pptx|drawio)$|^(docs/guides/)?[A-Z0-9_]+\.md$)'
+      - id: check-added-large-files
+        args: [--maxkb=8000]

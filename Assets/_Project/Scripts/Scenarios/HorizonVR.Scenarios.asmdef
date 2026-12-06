@@ -1,0 +1,19 @@
+{
+    "name": "HorizonVR.Scenarios",
+    "rootNamespace": "HorizonVR.Scenarios",
+    "references": [
+        "HorizonVR.Core",
+        "HorizonVR.Actions",
+        "HorizonVR.Interaction",
+        "HorizonVR.Platform"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

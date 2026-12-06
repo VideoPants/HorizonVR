@@ -1,0 +1,38 @@
+Models in this folder are CC0 (public domain). No attribution is required.
+
+Grab3D (https://grab3d.com), CC0 1.0:
+kitchen counter, kitchen sink, cutting board, mixing bowl, cheese wheel,
+fried egg, cutlery set, lettuce (KL01, Models/Kitchen/lettuce), workbench, motherboard, CPU, RAM stick, graphics card,
+power supply, PC case, SSD, CPU cooler, refrigerator, oven.
+
+Kenney Food Kit (https://kenney.nl/assets/food-kit), CC0:
+tomato, cabbage (previous lettuce stand-in), egg, cooking spoon, cutting board.
+
+Quaternius Ultimate Food Pack (https://quaternius.com, via https://poly.pizza/m/nyGEAKs590), CC0:
+cucumber (KC01, Models/Kitchen/cucumber; GLB converted to FBX with Blender).
+
+KS02_Spoon reuses the Kenney cooking spoon model (second, look-alike spoon for the D3 ambiguity case).
+
+Microsoft Rocketbox Avatar Library (https://github.com/microsoft/Microsoft-Rocketbox), MIT License, Copyright (c) 2020 Microsoft:
+Chef_Female_01 (facial blendshape version, Characters/Rocketbox/Chef_Female_01) and animations
+f_idle_neutral_01, f_gestic_listen_neutral_01, f_gestic_thoughtful_01, f_gestic_talk_neutral_01,
+f_gestic_presentation_right_01, f_work_table, f_gestic_listen_accept_01, f_gestic_shrug_01 (Characters/Rocketbox/Animations).
+Licence text: Characters/Rocketbox/LICENSE.md. Import fix adapted from the repo's FixRocketboxMaxImport.cs (MIT).
+Cite: M. Gonzalez-Franco et al., "The Rocketbox Library and the Utility of Freely Available Rigged Avatars",
+Frontiers in Virtual Reality, 2020.
+
+uLipSync (https://github.com/hecomi/uLipSync), MIT License, Copyright (c) hecomi:
+lip-sync package and its sample profile uLipSync-Profile-UnityChan (Characters/Rocketbox/LipSync).
+
+Microsoft Rocketbox locomotion clips (same library, MIT License, Copyright (c) 2020 Microsoft):
+f_walk_neutral_01 (Animations/motextr_xy), f_crouch_in, f_crouch_idle, f_crouch_out (Animations/motextr_static)
+-> Characters/Rocketbox/Animations; used by the chef's Walk / CrouchIn / CrouchIdle / CrouchOut states.
+
+Unity AI Navigation (com.unity.ai.navigation 2.0.17, Unity Companion License, official Unity package):
+NavMeshSurface for the per-scenario NavMesh the chef walks on (the NavMeshAgent itself is built into the engine).
+
+Microsoft Rocketbox Avatar Library (same library, MIT License, Copyright (c) 2020 Microsoft) - PC Assembly helper:
+Male_Adult_08 (facial blendshape version, Characters/Rocketbox/Male_Adult_08; textures m014_*) as "Sam - PC technician",
+and the male clip set m_idle_neutral_01, m_gestic_listen_neutral_01, m_gestic_thoughtful_01, m_gestic_talk_neutral_01,
+m_gestic_presentation_right_01, m_work_table, m_gestic_listen_accept_01, m_gestic_shrug_01, m_walk_neutral_01,
+m_crouch_in, m_crouch_idle, m_crouch_out (Characters/Rocketbox/Animations).

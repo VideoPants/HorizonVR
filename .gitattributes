@@ -169,3 +169,30 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# ---------------------------------------------------------------------------
+# HorizonVR additions: backend (Python), tooling (Node) and docs
+# ---------------------------------------------------------------------------
+# Office documents are zip containers: store them in LFS like *.pdf above
+*.docx                  lfs
+*.pptx                  lfs
+*.xlsx                  lfs
+# Text sources: normalise to LF
+*.py                    text eol=lf diff=python
+*.toml                  text eol=lf
+*.yml                   text eol=lf
+*.yaml                  text eol=lf
+*.md                    text eol=lf diff=markdown
+*.ini                   text eol=lf
+*.mako                  text eol=lf
+*.drawio                text eol=lf
+Makefile                text eol=lf
+Dockerfile              text eol=lf
+.python-version         text eol=lf
+.editorconfig           text eol=lf
+.env.example            text eol=lf
+# Generated / lock files: collapse in GitHub diffs
+uv.lock                 text eol=lf linguist-generated
+package-lock.json       linguist-generated
+shared/contracts/schemas/*.json        linguist-generated
+clients/unity/**/Generated/*.cs        linguist-generated

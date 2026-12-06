@@ -18,9 +18,8 @@ namespace HorizonVR.EditorTools
     /// </summary>
     public static class EnvironmentRoomBuilder
     {
-        const string MatDir = "Assets/Materials/Rooms";
-        const string TexDir = "Assets/Textures/Rooms";
-        const string AvatarPath = "Assets/Prefabs/HorizonAvatar.prefab";
+        const string MatDir = "Assets/_Project/Art/Materials/Environment/Rooms";
+        const string TexDir = "Assets/_Project/Art/Textures/Rooms";
         const string LightingPath = "Assets/Settings/EnvironmentLighting.lighting";
 
         public static class RoomSpec
@@ -105,13 +104,6 @@ namespace HorizonVR.EditorTools
             var workshop = MakeMaterials(false);
             BuildKitchen(kitchen);
             BuildWorkshop(workshop);
-            EditorBuildSettings.scenes = new[]
-            {
-                new EditorBuildSettingsScene("Assets/Scenes/CookingGuidance.unity", true),
-                new EditorBuildSettingsScene("Assets/Scenes/PCAssembly.unity", true),
-                new EditorBuildSettingsScene("Assets/Scenes/HorizonVR_StaticEnvironment.unity", false),
-                new EditorBuildSettingsScene("Assets/Scenes/SampleScene.unity", false),
-            };
             AssetDatabase.SaveAssets();
             File.WriteAllText("Docs/SURFACE_REPORT.txt", File.ReadAllText("Docs/SURFACE_REPORT_kitchen.txt") + "\n" + File.ReadAllText("Docs/SURFACE_REPORT_workshop.txt"));
             File.WriteAllText("Docs/SHELL_REPORT.txt", File.ReadAllText("Docs/SHELL_REPORT_kitchen.txt") + "\n" + File.ReadAllText("Docs/SHELL_REPORT_workshop.txt"));
@@ -132,8 +124,8 @@ namespace HorizonVR.EditorTools
         public static void OpenBuiltScene(int index)
         {
             var path = index == 0
-                ? "Assets/Scenes/CookingGuidance.unity"
-                : "Assets/Scenes/PCAssembly.unity";
+                ? "Assets/_Project/Scenes/Sandbox/CookingGuidance.unity"
+                : "Assets/_Project/Scenes/Sandbox/PCAssembly.unity";
             EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
         }
 
@@ -156,15 +148,15 @@ namespace HorizonVR.EditorTools
             ExteriorKitchen(exterior.transform, m);
             Skirting(shell.transform, m.Wood, door.Center, true);
 
-            PlaceModel("Assets/Art/CC0/refrigerator/refrigerator.obj", furniture.transform, "KR01_Fridge",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/refrigerator/refrigerator.obj", furniture.transform, "KR01_Fridge",
                 Quaternion.identity, 0.55f, 0f, Fit.Height, RoomSpec.FridgeH, 0f, "fridge", 0f, true, 0.02f);
-            PlaceModel("Assets/Art/CC0/kitchen-counter/kitchen-counter.obj", furniture.transform, "KitchenCounter_0",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/kitchen-counter/kitchen-counter.obj", furniture.transform, "KitchenCounter_0",
                 Quaternion.identity, 1.39f, 0f, Fit.Worktop, RoomSpec.Worktop, 0f, "counter", 0f, true, 0.02f);
-            PlaceModel("Assets/Art/CC0/kitchen-sink/kitchen-sink.obj", furniture.transform, "KW01_Sink",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/kitchen-sink/kitchen-sink.obj", furniture.transform, "KW01_Sink",
                 Quaternion.identity, 2.22f, 0f, Fit.Worktop, RoomSpec.Worktop, 0f, "sink", 0f, true, 0.02f);
-            PlaceModel("Assets/Art/CC0/kitchen-counter/kitchen-counter.obj", furniture.transform, "KitchenCounter_1",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/kitchen-counter/kitchen-counter.obj", furniture.transform, "KitchenCounter_1",
                 Quaternion.identity, 3.05f, 0f, Fit.Worktop, RoomSpec.Worktop, 0f, "counter", 0f, true, 0.02f);
-            PlaceModel("Assets/Art/CC0/oven/oven.obj", furniture.transform, "KA01_Appliance_Stove",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/oven/oven.obj", furniture.transform, "KA01_Appliance_Stove",
                 Quaternion.identity, 3.70f, 0f, Fit.Worktop, RoomSpec.Worktop, 0f, "stove", 0f, true, 0.02f);
 
             Hood(furniture.transform, m.Metal, 3.70f);
@@ -173,21 +165,21 @@ namespace HorizonVR.EditorTools
             var shelf = WallShelf(furniture.transform, m.Wood);
 
             Island(furniture.transform, m.Worktop, m.Wood);
-            PlaceModel("Assets/Art/CC0/mixing-bowl/mixing-bowl.obj", tasks.transform, "KB01_Bowl",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/mixing-bowl/mixing-bowl.obj", tasks.transform, "KB01_Bowl",
                 Quaternion.identity, 2.15f, 2.05f, Fit.MaxAxis, 0.26f, RoomSpec.Worktop, "bowl", 0f, false, 0f);
-            PlaceModel("Assets/Art/CC0/Kenney/tomato.fbx", tasks.transform, "KT01_Tomato",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/Kenney/tomato.fbx", tasks.transform, "KT01_Tomato",
                 Quaternion.identity, 2.55f, 2.25f, Fit.MaxAxis, 0.09f, RoomSpec.Worktop, "tomato", 0f, false, 0f);
-            PlaceModel("Assets/Art/CC0/Kenney/cooking-spoon.fbx", tasks.transform, "KS01_Spoon",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/Kenney/cooking-spoon.fbx", tasks.transform, "KS01_Spoon",
                 Quaternion.Euler(0f, 25f, 0f), 2.75f, 2.05f, Fit.MaxAxis, 0.26f, RoomSpec.Worktop, "spoon", 0f, false, 0f);
-            PlaceModel("Assets/Art/CC0/Kenney/cooking-spoon.fbx", tasks.transform, "KS02_Spoon",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/Kenney/cooking-spoon.fbx", tasks.transform, "KS02_Spoon",
                 Quaternion.Euler(0f, -15f, 0f), 2.85f, 2.22f, Fit.MaxAxis, 0.26f, RoomSpec.Worktop, "spoon", 0f, false, 0f);
             var runner = Primitive(tasks.transform, "Runner", PrimitiveType.Cube, m.Accent,
                 new Vector3(2.45f, RoomSpec.Worktop + 0.004f, 2.15f), new Vector3(0.55f, 0.008f, 0.28f));
             Ignore(runner);
 
-            PlaceModel("Assets/Art/CC0/cutting-board/cutting-board.obj", clutter.transform, "CuttingBoard",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/cutting-board/cutting-board.obj", clutter.transform, "CuttingBoard",
                 Quaternion.identity, 2.85f, 0.36f, Fit.MaxAxis, 0.38f, RoomSpec.Worktop, "board", 0f, false, 0f);
-            PlaceModel("Assets/Art/CC0/cutlery-set/cutlery-set.obj", clutter.transform, "Cutlery",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/cutlery-set/cutlery-set.obj", clutter.transform, "Cutlery",
                 Quaternion.identity, 3.25f, 0.32f, Fit.MaxAxis, 0.18f, RoomSpec.Worktop, "cutlery", 0f, false, 0f);
             var pot = Primitive(tasks.transform, "Placeholder_Pot", PrimitiveType.Cylinder, m.Dark,
                 new Vector3(3.55f, RoomSpec.Worktop + 0.06f, 0.36f), new Vector3(0.20f, 0.12f, 0.20f));
@@ -196,7 +188,7 @@ namespace HorizonVR.EditorTools
             Ignore(lid);
             Primitive(tasks.transform, "Placeholder_Pan", PrimitiveType.Cylinder, m.Metal,
                 new Vector3(3.90f, RoomSpec.Worktop + 0.015f, 0.40f), new Vector3(0.24f, 0.03f, 0.24f));
-            PlaceModel("Assets/Art/CC0/cheese-wheel/cheese-wheel.obj", tasks.transform, "Loaf",
+            PlaceModel("Assets/_Project/Art/Models/Kitchen/cheese-wheel/cheese-wheel.obj", tasks.transform, "Loaf",
                 Quaternion.identity, 3.55f, 0.52f, Fit.MaxAxis, 0.14f, RoomSpec.Worktop, "loaf", 0f, false, 0f);
 
             PlantOn(shelf, new Vector3(-0.18f, 0.02f, 0.02f), m.Plant, m.Dark);
@@ -240,7 +232,7 @@ namespace HorizonVR.EditorTools
             int shellFails = RoomShellVerifier.Verify("Docs/SHELL_REPORT_kitchen.txt");
             if (snapFails > 0) Debug.LogError("Kitchen surface failures: " + snapFails);
             if (shellFails > 0) Debug.LogError("Kitchen shell failures: " + shellFails);
-            EditorSceneManager.SaveScene(scene, "Assets/Scenes/CookingGuidance.unity");
+            EditorSceneManager.SaveScene(scene, "Assets/_Project/Scenes/Sandbox/CookingGuidance.unity");
         }
 
         static void BuildWorkshop(Mats m)
@@ -262,23 +254,23 @@ namespace HorizonVR.EditorTools
             ExteriorWorkshop(exterior.transform, m);
             Skirting(shell.transform, m.Steel, door.Center, true);
 
-            PlaceModel("Assets/Art/CC0/workbench/workbench.obj", furniture.transform, "PW01_Workbench",
+            PlaceModel("Assets/_Project/Art/Models/PC/workbench/workbench.obj", furniture.transform, "PW01_Workbench",
                 Quaternion.identity, 2.45f, 1.00f, Fit.Worktop, RoomSpec.BenchTop, 0f, null, 2.0f, false, 0f);
             var pc = PlaceCase(tasks.transform);
-            PlaceModel("Assets/Art/CC0/motherboard/motherboard.obj", tasks.transform, "PM01_Motherboard",
+            PlaceModel("Assets/_Project/Art/Models/PC/motherboard/motherboard.obj", tasks.transform, "PM01_Motherboard",
                 Quaternion.Euler(90f, 180f, 0f), 0f, 0f, Fit.UniformScale, 1f, 0f, "board", 0f, false, 0f);
-            PlaceModel("Assets/Art/CC0/power-supply-unit/power-supply-unit.obj", tasks.transform, "PS01_PowerSupply",
+            PlaceModel("Assets/_Project/Art/Models/PC/power-supply-unit/power-supply-unit.obj", tasks.transform, "PS01_PowerSupply",
                 Quaternion.Euler(0f, 180f, 0f), 0f, 0f, Fit.Height, 0.086f, 0f, "psu", 0f, false, 0f);
             PositionInsideCase(pc);
 
             float top = RoomSpec.BenchTop;
-            PlaceModel("Assets/Art/CC0/cpu-cooler/cpu-cooler.obj", tasks.transform, "CPUCooler_Bench",
+            PlaceModel("Assets/_Project/Art/Models/PC/cpu-cooler/cpu-cooler.obj", tasks.transform, "CPUCooler_Bench",
                 Quaternion.identity, 2.15f, 1.05f, Fit.SeatHeight, 0.16f, top, "cooler", 0f, false, 0f);
-            PlaceModel("Assets/Art/CC0/cpu/cpu.obj", tasks.transform, "PU01_CPU_Bench",
+            PlaceModel("Assets/_Project/Art/Models/PC/cpu/cpu.obj", tasks.transform, "PU01_CPU_Bench",
                 Quaternion.identity, 2.40f, 0.95f, Fit.MaxAxis, 0.06f, top, "cpu", 0f, false, 0f);
-            PlaceModel("Assets/Art/CC0/ram-stick/ram-stick.obj", tasks.transform, "PR01_RAM_Stick",
+            PlaceModel("Assets/_Project/Art/Models/PC/ram-stick/ram-stick.obj", tasks.transform, "PR01_RAM_Stick",
                 Quaternion.Euler(90f, 0f, 0f), 2.58f, 1.05f, Fit.UniformScale, 1f, top, "ram", 0f, false, 0f);
-            PlaceModel("Assets/Art/CC0/ssd/ssd.obj", tasks.transform, "PD01_SSD",
+            PlaceModel("Assets/_Project/Art/Models/PC/ssd/ssd.obj", tasks.transform, "PD01_SSD",
                 Quaternion.identity, 2.78f, 0.95f, Fit.MaxAxis, 0.10f, top, "ssd", 0f, false, 0f);
             Primitive(tasks.transform, "Placeholder_HDD", PrimitiveType.Cube, m.Metal,
                 new Vector3(2.98f, top + 0.013f, 1.00f), new Vector3(0.147f, 0.026f, 0.102f));
@@ -286,13 +278,13 @@ namespace HorizonVR.EditorTools
                 new Vector3(3.16f, top + 0.006f, 0.95f), new Vector3(0.08f, 0.012f, 0.04f));
             Primitive(tasks.transform, "Placeholder_Bracket_B2", PrimitiveType.Cube, m.Dark,
                 new Vector3(3.30f, top + 0.006f, 1.05f), new Vector3(0.08f, 0.012f, 0.04f));
-            PlaceModel("Assets/Art/CC0/graphics-card/graphics-card.obj", tasks.transform, "PG01_GPU",
+            PlaceModel("Assets/_Project/Art/Models/PC/graphics-card/graphics-card.obj", tasks.transform, "PG01_GPU",
                 Quaternion.Euler(0f, 90f, 0f), 2.35f, 1.22f, Fit.MaxAxis, 0.28f, top, "gpu", 0f, false, 0f);
 
             Station(furniture.transform, m.Worktop, m.Steel);
-            PlaceModel("Assets/Art/CC0/cpu/cpu.obj", tasks.transform, "PU01_CPU_Station",
+            PlaceModel("Assets/_Project/Art/Models/PC/cpu/cpu.obj", tasks.transform, "PU01_CPU_Station",
                 Quaternion.identity, 0.42f, 2.20f, Fit.MaxAxis, 0.06f, RoomSpec.StationTop, "cpu", 0f, false, 0f);
-            PlaceModel("Assets/Art/CC0/cpu-cooler/cpu-cooler.obj", tasks.transform, "CPUCooler_Station",
+            PlaceModel("Assets/_Project/Art/Models/PC/cpu-cooler/cpu-cooler.obj", tasks.transform, "CPUCooler_Station",
                 Quaternion.identity, 0.70f, 2.35f, Fit.SeatHeight, 0.16f, RoomSpec.StationTop, "cooler", 0f, false, 0f);
             var screws = new GameObject("ScrewTray");
             screws.transform.SetParent(tasks.transform, true);
@@ -358,7 +350,7 @@ namespace HorizonVR.EditorTools
             int shellFails = RoomShellVerifier.Verify("Docs/SHELL_REPORT_workshop.txt");
             if (snapFails > 0) Debug.LogError("Workshop surface failures: " + snapFails);
             if (shellFails > 0) Debug.LogError("Workshop shell failures: " + shellFails);
-            EditorSceneManager.SaveScene(scene, "Assets/Scenes/PCAssembly.unity");
+            EditorSceneManager.SaveScene(scene, "Assets/_Project/Scenes/Sandbox/PCAssembly.unity");
         }
 
         static void PositionInsideCase(GameObject pc)
@@ -382,8 +374,8 @@ namespace HorizonVR.EditorTools
 
         static GameObject PlaceCase(Transform parent)
         {
-            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>("Assets/Art/CC0/pc-case/pc-case_body_only.asset");
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/CC0/pc-case/pc-case.obj");
+            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_Project/Art/Models/PC/pc-case/pc-case_body_only.asset");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Art/Models/PC/pc-case/pc-case.obj");
             GameObject go;
             if (prefab == null)
             {
@@ -964,51 +956,7 @@ namespace HorizonVR.EditorTools
             camGo.transform.position = player + Vector3.up * RoomSpec.Eye;
             camGo.transform.LookAt(lookAt);
 
-            PlaceAvatar(avatarPos, avatarLook);
             return light;
-        }
-
-        static void PlaceAvatar(Vector3 authorPos, Vector3 authorLook)
-        {
-            var avatarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(AvatarPath);
-            if (avatarPrefab == null)
-            {
-                Debug.LogError("Avatar prefab missing at " + AvatarPath);
-                return;
-            }
-            var avatar = (GameObject)PrefabUtility.InstantiatePrefab(avatarPrefab);
-            var pos = FlipPoint(authorPos);
-            var look = FlipPoint(authorLook);
-            avatar.transform.position = pos;
-            look.y = pos.y;
-            if ((look - pos).sqrMagnitude > 0.01f)
-                avatar.transform.rotation = Quaternion.LookRotation(look - pos, Vector3.up);
-            var body = BodyBounds(avatar);
-            if (body.size.y > 0.2f)
-                avatar.transform.position += Vector3.up * (0f - body.min.y);
-            body = BodyBounds(avatar);
-            if (body.min.x < 0.2f)
-                avatar.transform.position += Vector3.right * (0.2f - body.min.x);
-            if (body.max.x > RoomSpec.Width - 0.2f)
-                avatar.transform.position += Vector3.left * (body.max.x - (RoomSpec.Width - 0.2f));
-            if (body.min.z < 0.2f)
-                avatar.transform.position += Vector3.forward * (0.2f - body.min.z);
-            if (body.max.z > RoomSpec.Depth - 0.2f)
-                avatar.transform.position += Vector3.back * (body.max.z - (RoomSpec.Depth - 0.2f));
-            body = BodyBounds(avatar);
-            var halo = FindDeep(avatar.transform, "StatusHaloRing");
-            if (halo != null)
-                halo.position = new Vector3(body.center.x, body.max.y - 0.04f, body.center.z);
-            var card = FindDeep(avatar.transform, "WorldGuidanceCard");
-            if (card != null)
-                card.gameObject.SetActive(false);
-            var controller = avatar.GetComponent<global::HorizonVR.HorizonAvatarController>();
-            if (controller != null)
-            {
-                controller.ShowFloatingCard = false;
-                if (controller.SpeechCardRoot != null)
-                    controller.SpeechCardRoot.gameObject.SetActive(false);
-            }
         }
 
         static void BakedPoint(string name, Color color, float intensity, float range, Vector3 author)
@@ -1072,8 +1020,8 @@ namespace HorizonVR.EditorTools
         {
             var sb = new StringBuilder();
             int fails = 0;
-            fails += AuditScene("Assets/Scenes/CookingGuidance.unity", true, sb);
-            fails += AuditScene("Assets/Scenes/PCAssembly.unity", false, sb);
+            fails += AuditScene("Assets/_Project/Scenes/Sandbox/CookingGuidance.unity", true, sb);
+            fails += AuditScene("Assets/_Project/Scenes/Sandbox/PCAssembly.unity", false, sb);
             sb.Insert(0, "fails=" + fails + "\n");
             File.WriteAllText("Docs/SCALE_AUDIT.txt", sb.ToString());
             return fails;
@@ -1086,7 +1034,6 @@ namespace HorizonVR.EditorTools
             sb.AppendLine("== " + path);
             var ceiling = GameObject.Find("Ceiling");
             fails += Expect("ceiling", ceiling != null ? BoundsOf(ceiling).min.y : -1f, RoomSpec.Height, 0.05f, sb);
-            fails += AuditAvatar(sb);
             if (kitchen)
             {
                 var fridge = GameObject.Find("KR01_Fridge");
@@ -1159,49 +1106,6 @@ namespace HorizonVR.EditorTools
                     fails += Expect("station.width", Mathf.Max(b.size.x, b.size.z), 0.90f, 0.05f, sb);
                     fails += Expect("station.depth", Mathf.Min(b.size.x, b.size.z), 0.60f, 0.05f, sb);
                 }
-            }
-            return fails;
-        }
-
-        static int AuditAvatar(StringBuilder sb)
-        {
-            var avatar = GameObject.Find("HorizonAvatar");
-            if (avatar == null)
-            {
-                sb.AppendLine("FAIL avatar missing");
-                return 1;
-            }
-            int fails = 0;
-            var s = avatar.transform.localScale;
-            if (Mathf.Abs(s.x - 1f) > 0.02f || Mathf.Abs(s.y - 1f) > 0.02f || Mathf.Abs(s.z - 1f) > 0.02f)
-            {
-                sb.AppendLine("FAIL avatar scale " + s);
-                fails++;
-            }
-            var body = BodyBounds(avatar);
-            fails += ExpectRange("avatar.height", body.size.y, 1.70f, 1.80f, sb);
-            var card = FindDeep(avatar.transform, "WorldGuidanceCard");
-            if (card != null && card.gameObject.activeInHierarchy)
-            {
-                sb.AppendLine("FAIL cyan card active");
-                fails++;
-            }
-            else sb.AppendLine("PASS cyan card hidden");
-            var halo = FindDeep(avatar.transform, "StatusHaloRing");
-            if (halo == null)
-            {
-                sb.AppendLine("FAIL halo missing");
-                fails++;
-            }
-            else
-            {
-                float dxz = Vector2.Distance(new Vector2(halo.position.x, halo.position.z), new Vector2(body.center.x, body.center.z));
-                if (dxz > 0.15f || halo.position.y < body.max.y - 0.25f || halo.position.y > body.max.y + 0.08f)
-                {
-                    sb.AppendLine("FAIL halo offset dxz=" + dxz.ToString("F3") + " y=" + halo.position.y.ToString("F3") + " head=" + body.max.y.ToString("F3"));
-                    fails++;
-                }
-                else sb.AppendLine("PASS halo on head");
             }
             return fails;
         }

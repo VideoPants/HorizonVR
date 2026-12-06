@@ -1,0 +1,6 @@
+Cucumber by Quaternius (Ultimate Food Pack), CC0 1.0 Universal (public domain).
+Source: https://poly.pizza/m/nyGEAKs590  (file: https://static.poly.pizza/ebe40b59-9e41-4362-a4a7-bfe562af08ca.glb)
+Pack:   https://poly.pizza/bundle/Ultimate-Food-Pack-h3WC1gyRb4  /  https://quaternius.com
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Converted for Unity on 2026-11-27: GLB -> FBX with Blender (geometry unchanged); the embedded atlas
+texture (Sushi_Atlas.png) was extracted as cucumber_atlas.png.

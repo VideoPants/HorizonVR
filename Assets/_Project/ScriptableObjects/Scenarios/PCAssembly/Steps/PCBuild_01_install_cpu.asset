@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91424dac1f6b60b87bd45a6fc1fa7498, type: 3}
+  m_Name: PCBuild_01_install_cpu
+  m_EditorClassIdentifier: HorizonVR.Scenarios::HorizonVR.Scenarios.StepDefinition
+  id: install_cpu
+  title: install_cpu
+  instruction: Seat the CPU in the motherboard socket.
+  hint: Put the CPU on the motherboard.
+  requiresStepIds: []
+  completeWhen:
+  - kind: 0
+    objectIds:
+    - PU01_CPU
+    zoneId: PM01_Motherboard
+    flag: 
+  gates:
+  - pattern:
+      verb: 2
+      targetIds:
+      - PU01_CPU
+      destinationId: PM01_Motherboard
+    requiredTargetFlag: 
+    failMessage: 
+  focusObjectIds:
+  - PU01_CPU
+  - PM01_Motherboard
+  demonstration:
+    verb: 2
+    targetIds:
+    - PU01_CPU
+    destinationId: PM01_Motherboard

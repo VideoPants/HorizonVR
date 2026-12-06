@@ -1,0 +1,695 @@
+{
+  "$defs": {
+    "ActionOutcome": {
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ActionProposal"
+        },
+        "accepted": {
+          "title": "Accepted",
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValidationReason"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Short human-readable explanation",
+          "title": "Message"
+        }
+      },
+      "required": [
+        "action",
+        "accepted"
+      ],
+      "title": "ActionOutcome",
+      "type": "object"
+    },
+    "ActionPatternSpec": {
+      "description": "Matches an action by verb, target and destination. Empty target list / no destination = any.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ActionType"
+        },
+        "target_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Target Ids",
+          "type": "array"
+        },
+        "destination_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Destination Id"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "ActionPatternSpec",
+      "type": "object"
+    },
+    "ActionProposal": {
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ActionType"
+        },
+        "target_id": {
+          "examples": [
+            "KB01_Bowl"
+          ],
+          "title": "Target Id",
+          "type": "string"
+        },
+        "destination_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "KZ01_PreparationArea"
+          ],
+          "title": "Destination Id"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "action",
+        "target_id"
+      ],
+      "title": "ActionProposal",
+      "type": "object"
+    },
+    "ActionType": {
+      "description": "Shared action catalogue (FR5). Not all are implemented in the first build.",
+      "enum": [
+        "select",
+        "highlight",
+        "move",
+        "rotate",
+        "inspect",
+        "hold",
+        "demonstrate",
+        "confirm",
+        "use"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "ConditionKind": {
+      "enum": [
+        "in_zone",
+        "has_flag",
+        "lacks_flag"
+      ],
+      "title": "ConditionKind",
+      "type": "string"
+    },
+    "ConditionSpec": {
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ConditionKind"
+        },
+        "object_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Object Ids",
+          "type": "array"
+        },
+        "zone_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone Id"
+        },
+        "flag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flag"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "ConditionSpec",
+      "type": "object"
+    },
+    "EffectSpec": {
+      "description": "An accepted action matching `pattern` sets `flag` on its target (or destination).",
+      "properties": {
+        "pattern": {
+          "$ref": "#/$defs/ActionPatternSpec"
+        },
+        "subject": {
+          "$ref": "#/$defs/EffectSubject",
+          "default": "target"
+        },
+        "flag": {
+          "title": "Flag",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern",
+        "flag"
+      ],
+      "title": "EffectSpec",
+      "type": "object"
+    },
+    "EffectSubject": {
+      "enum": [
+        "target",
+        "destination"
+      ],
+      "title": "EffectSubject",
+      "type": "string"
+    },
+    "GateSpec": {
+      "description": "'This kind of action belongs to this step': refused (wrong_step) until the step's requirements are done.",
+      "properties": {
+        "pattern": {
+          "$ref": "#/$defs/ActionPatternSpec"
+        },
+        "required_target_flag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "rinsed"
+          ],
+          "title": "Required Target Flag"
+        },
+        "fail_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fail Message"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "title": "GateSpec",
+      "type": "object"
+    },
+    "InputCondition": {
+      "description": "Evaluation conditions. B (video baseline) never calls the assistant.",
+      "enum": [
+        "M",
+        "S"
+      ],
+      "title": "InputCondition",
+      "type": "string"
+    },
+    "MultimodalInput": {
+      "properties": {
+        "transcript": {
+          "description": "Whisper transcript of the user's request",
+          "title": "Transcript",
+          "type": "string"
+        },
+        "pointed_object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "M only: controller/mouse ray target captured while the user was speaking",
+          "title": "Pointed Object Id"
+        },
+        "gazed_object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "M only: headset-direction cue (not eye tracking)",
+          "title": "Gazed Object Id"
+        }
+      },
+      "required": [
+        "transcript"
+      ],
+      "title": "MultimodalInput",
+      "type": "object"
+    },
+    "ProcedureSpec": {
+      "properties": {
+        "id": {
+          "examples": [
+            "vegetable_bowl"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/StepSpec"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "effects": {
+          "items": {
+            "$ref": "#/$defs/EffectSpec"
+          },
+          "title": "Effects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "ProcedureSpec",
+      "type": "object"
+    },
+    "RecipeSummary": {
+      "description": "A recipe the assistant may suggest (D3 UC-01: dietary needs, time limit, available items).",
+      "properties": {
+        "id": {
+          "examples": [
+            "vegetable_bowl"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "ingredients": {
+          "description": "Object IDs needed",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ingredients",
+          "type": "array"
+        },
+        "dietary_tags": {
+          "examples": [
+            [
+              "vegetarian",
+              "vegan"
+            ]
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Dietary Tags",
+          "type": "array"
+        },
+        "minutes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minutes"
+        },
+        "playable": {
+          "default": true,
+          "title": "Playable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "RecipeSummary",
+      "type": "object"
+    },
+    "Scenario": {
+      "description": "Scenarios in the current scope (Report 2 Table 5; Rubik's Cube was replaced).",
+      "enum": [
+        "cooking",
+        "pc_assembly",
+        "basic_move"
+      ],
+      "title": "Scenario",
+      "type": "string"
+    },
+    "SceneObject": {
+      "description": "One scene-graph node. `id` must be the stable Unity ID (e.g. KB01_Bowl).",
+      "properties": {
+        "id": {
+          "examples": [
+            "KB01_Bowl"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "examples": [
+            "bowl"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Containing zone/surface ID",
+          "title": "Location"
+        },
+        "state": {
+          "additionalProperties": true,
+          "title": "State",
+          "type": "object"
+        },
+        "relations": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Relations",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "title": "SceneObject",
+      "type": "object"
+    },
+    "SceneState": {
+      "description": "Filtered scene branch + task progress, owned and versioned by Unity.",
+      "properties": {
+        "scene_version": {
+          "description": "Monotonic; lets Unity reject stale proposals",
+          "minimum": 0,
+          "title": "Scene Version",
+          "type": "integer"
+        },
+        "scenario": {
+          "$ref": "#/$defs/Scenario"
+        },
+        "task_step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Step"
+        },
+        "objects": {
+          "items": {
+            "$ref": "#/$defs/SceneObject"
+          },
+          "title": "Objects",
+          "type": "array"
+        },
+        "destinations": {
+          "description": "Currently available targets",
+          "items": {
+            "type": "string"
+          },
+          "title": "Destinations",
+          "type": "array"
+        },
+        "recipe_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Active recipe/procedure, if any",
+          "title": "Recipe Id"
+        },
+        "current_step_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Derived by Unity from world state",
+          "title": "Current Step Id"
+        },
+        "step_instruction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step Instruction"
+        },
+        "completed_step_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Completed Step Ids",
+          "type": "array"
+        },
+        "available_recipes": {
+          "items": {
+            "$ref": "#/$defs/RecipeSummary"
+          },
+          "title": "Available Recipes",
+          "type": "array"
+        },
+        "procedure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProcedureSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The active procedure's rules (gates, conditions, effects) for planning"
+        }
+      },
+      "required": [
+        "scene_version",
+        "scenario"
+      ],
+      "title": "SceneState",
+      "type": "object"
+    },
+    "StepSpec": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "instruction": {
+          "default": "",
+          "title": "Instruction",
+          "type": "string"
+        },
+        "requires": {
+          "description": "Step IDs that must be complete first",
+          "items": {
+            "type": "string"
+          },
+          "title": "Requires",
+          "type": "array"
+        },
+        "complete_when": {
+          "items": {
+            "$ref": "#/$defs/ConditionSpec"
+          },
+          "title": "Complete When",
+          "type": "array"
+        },
+        "gates": {
+          "items": {
+            "$ref": "#/$defs/GateSpec"
+          },
+          "title": "Gates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "StepSpec",
+      "type": "object"
+    },
+    "ValidationReason": {
+      "description": "Why Unity refused a proposal. Mirrors HorizonVR.Actions.ValidationReason in C#.",
+      "enum": [
+        "unknown_action",
+        "unknown_target",
+        "not_allowed_for_target",
+        "missing_destination",
+        "unknown_destination",
+        "destination_unavailable",
+        "precondition_failed",
+        "wrong_step",
+        "stale_scene_version"
+      ],
+      "title": "ValidationReason",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "condition": {
+      "$ref": "#/$defs/InputCondition",
+      "default": "M"
+    },
+    "input": {
+      "$ref": "#/$defs/MultimodalInput"
+    },
+    "scene": {
+      "$ref": "#/$defs/SceneState"
+    },
+    "history": {
+      "description": "Last six turns (D2 store)",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 6,
+      "title": "History",
+      "type": "array"
+    },
+    "last_outcomes": {
+      "description": "Unity verdicts on the previous reply's actions",
+      "items": {
+        "$ref": "#/$defs/ActionOutcome"
+      },
+      "maxItems": 8,
+      "title": "Last Outcomes",
+      "type": "array"
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional LLM profile override (see config/models.yaml); default = server env",
+      "title": "Profile"
+    },
+    "persona": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Assistant persona key (config/personas.yaml); default = the scenario's persona",
+      "examples": [
+        "chef",
+        "pc_technician"
+      ],
+      "title": "Persona"
+    }
+  },
+  "required": [
+    "input",
+    "scene"
+  ],
+  "title": "AssistantRequest",
+  "type": "object"
+}

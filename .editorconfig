@@ -1,0 +1,18 @@
+root = true
+
+[*]
+end_of_line = lf
+insert_final_newline = true
+charset = utf-8
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml,md}]
+indent_size = 2
+
+# Unity-owned files keep Unity's own formatting
+[{Assets,Packages,ProjectSettings}/**]
+indent_style = unset
+indent_size = unset
+insert_final_newline = unset
+end_of_line = unset

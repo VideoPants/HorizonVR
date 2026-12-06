@@ -1,0 +1,27 @@
+{
+    "name": "HorizonVR.Assistant",
+    "rootNamespace": "HorizonVR.Assistant",
+    "references": [
+        "HorizonVR.Core",
+        "HorizonVR.Actions",
+        "HorizonVR.Scenarios",
+        "HorizonVR.Interaction",
+        "HorizonVR.Speech",
+        "HorizonVR.Telemetry",
+        "HorizonVR.BackendClient",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "Unity.InputSystem",
+        "HorizonVR.Platform",
+        "Unity.AI.Navigation"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

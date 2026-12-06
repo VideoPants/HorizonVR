@@ -1,0 +1,44 @@
+# Local infrastructure. Run from repo root:  docker compose -f infra/docker-compose.yml up -d
+name: horizonvr
+
+# NOTE: services use Docker's default `bridge` network. On this machine, containers on
+# compose-created bridge networks were unreachable from the host (TCP accepted, no data),
+# while the default bridge works. Switch back to a user network once that is fixed.
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    network_mode: bridge
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-horizonvr}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-horizonvr}
+      POSTGRES_DB: ${POSTGRES_DB:-horizonvr}
+    ports: ["${POSTGRES_PORT:-5432}:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      retries: 10
+
+  # Local LLM runtime (Report 2 Table 21). Opt-in: --profile llm. CPU-only here;
+  # on the team RTX PC add `gpus: all` (needs nvidia-container-toolkit).
+  ollama:
+    image: ollama/ollama:latest
+    network_mode: bridge
+    profiles: ["llm"]
+    ports: ["11434:11434"]
+    volumes: [ollama:/root/.ollama]
+
+  # Containerised backend. Opt-in: --profile app (normally run with `make dev`).
+  backend:
+    build: { context: .., dockerfile: backend/Dockerfile }
+    profiles: ["app"]
+    env_file: [../.env]
+    network_mode: host  # reaches postgres/ollama via their published localhost ports
+    environment:
+      HVR_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-horizonvr}:${POSTGRES_PASSWORD:-horizonvr}@localhost:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-horizonvr}
+    depends_on: { postgres: { condition: service_healthy } }
+
+volumes:
+  pgdata:
+  ollama:

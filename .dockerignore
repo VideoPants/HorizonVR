@@ -1,0 +1,13 @@
+# The backend image is built from the repo root (infra/docker-compose.yml: context ..).
+# Allow-list only what backend/Dockerfile copies; keeps Unity assets, docs and secrets out of the build context.
+*
+!pyproject.toml
+!uv.lock
+!.python-version
+!shared/
+!backend/
+!config/
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/*.egg-info

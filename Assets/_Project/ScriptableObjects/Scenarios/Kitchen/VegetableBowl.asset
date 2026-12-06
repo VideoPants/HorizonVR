@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc8f217731fe3a2f3a9b89eb78ca4def, type: 3}
+  m_Name: VegetableBowl
+  m_EditorClassIdentifier: HorizonVR.Scenarios::HorizonVR.Scenarios.RecipeDefinition
+  id: vegetable_bowl
+  displayName: Vegetable bowl
+  ingredientIds:
+  - KT01_Tomato
+  - KC01_Cucumber
+  - KL01_Lettuce
+  dietaryTags:
+  - vegetarian
+  - vegan
+  - gluten_free
+  minutes: 5
+  playable: 1
+  steps:
+  - {fileID: 11400000, guid: 9556e0b8995f9559282c5f16c64612e9, type: 2}
+  - {fileID: 11400000, guid: 9aff84b0200635ef2bf35a8aef3388c6, type: 2}
+  - {fileID: 11400000, guid: 77239da2e3891dfc9b28fbd9cd148d22, type: 2}
+  - {fileID: 11400000, guid: 765459a96888bda02bcf56f881dafd34, type: 2}
+  - {fileID: 11400000, guid: 87d22d132eece9023a37dec3c3a148a1, type: 2}
+  - {fileID: 11400000, guid: c117ccc2fedaf5f1c943e0e0dcfdfc6d, type: 2}
+  effects:
+  - pattern:
+      verb: 1
+      targetIds:
+      - KT01_Tomato
+      - KC01_Cucumber
+      - KL01_Lettuce
+      destinationId: 
+    subject: 0
+    flag: identified
+  - pattern:
+      verb: 4
+      targetIds:
+      - KT01_Tomato
+      - KC01_Cucumber
+      - KL01_Lettuce
+      destinationId: 
+    subject: 0
+    flag: identified
+  - pattern:
+      verb: 0
+      targetIds:
+      - KT01_Tomato
+      - KC01_Cucumber
+      - KL01_Lettuce
+      destinationId: 
+    subject: 0
+    flag: identified
+  - pattern:
+      verb: 5
+      targetIds:
+      - KT01_Tomato
+      - KC01_Cucumber
+      - KL01_Lettuce
+      destinationId: 
+    subject: 0
+    flag: identified
+  - pattern:
+      verb: 2
+      targetIds:
+      - KT01_Tomato
+      - KC01_Cucumber
+      - KL01_Lettuce
+      destinationId: KW01_Sink
+    subject: 0
+    flag: rinsed
+  - pattern:
+      verb: 8
+      targetIds:
+      - KS01_Spoon
+      - KS02_Spoon
+      destinationId: KB01_Bowl
+    subject: 1
+    flag: mixed
+  - pattern:
+      verb: 7
+      targetIds:
+      - KB01_Bowl
+      destinationId: 
+    subject: 0
+    flag: completed
+  expectedEndState:
+  - kind: 0
+    objectIds:
+    - KB01_Bowl
+    zoneId: KZ01_PreparationArea
+    flag: 
+  - kind: 0
+    objectIds:
+    - KT01_Tomato
+    - KC01_Cucumber
+    - KL01_Lettuce
+    zoneId: KB01_Bowl
+    flag: 
+  - kind: 1
+    objectIds:
+    - KT01_Tomato
+    - KC01_Cucumber
+    - KL01_Lettuce
+    zoneId: 
+    flag: rinsed
+  - kind: 1
+    objectIds:
+    - KB01_Bowl
+    zoneId: 
+    flag: mixed

@@ -1,0 +1,444 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2573907216863230483
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 963144643289437526}
+  - component: {fileID: 6564198166972361958}
+  - component: {fileID: 3035797226012384649}
+  - component: {fileID: 4334764910562883975}
+  - component: {fileID: 1650486272181930501}
+  m_Layer: 0
+  m_Name: Voice
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &963144643289437526
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2573907216863230483}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0000008158386, y: 1.5223787, z: -0.05613953}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7107269753176025626}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &6564198166972361958
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2573907216863230483}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1.5
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &3035797226012384649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2573907216863230483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02a521bb8f91460ad9dd7b7e91469db5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Speech::HorizonVR.Speech.SpeechPlayer
+--- !u!114 &4334764910562883975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2573907216863230483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87560e04aa74c7a41acb9c87051c3b02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: uLipSync.Runtime::uLipSync.uLipSync
+  profile: {fileID: 11400000, guid: d0622910165464ec98bf667e4f571218, type: 2}
+  onLipSyncUpdate:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1650486272181930501}
+        m_TargetAssemblyTypeName: uLipSync.uLipSyncBlendShape, uLipSync.Runtime
+        m_MethodName: OnLipSyncUpdate
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  outputSoundGain: 1
+  audioSourceProxy: {fileID: 0}
+--- !u!114 &1650486272181930501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2573907216863230483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2163de355e8fd8e4b83b631e07455323, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: uLipSync.Runtime::uLipSync.uLipSyncBlendShape
+  updateMethod: 0
+  skinnedMeshRenderer: {fileID: 5274592683215783861}
+  blendShapes:
+  - phoneme: A
+    index: 10
+    maxWeight: 1
+  - phoneme: I
+    index: 12
+    maxWeight: 1
+  - phoneme: U
+    index: 14
+    maxWeight: 1
+  - phoneme: E
+    index: 11
+    maxWeight: 1
+  - phoneme: O
+    index: 13
+    maxWeight: 1
+  - phoneme: N
+    index: 8
+    maxWeight: 1
+  - phoneme: S
+    index: 7
+    maxWeight: 1
+  maxBlendShapeValue: 100
+  minVolume: -2.5
+  maxVolume: -1.5
+  smoothness: 0.05
+  usePhonemeBlend: 0
+--- !u!1001 &7289253371504102897
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_Name
+      value: ChefAvatar
+      objectReference: {fileID: 0}
+    - target: {fileID: 5800392723275772462, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.12391233
+      objectReference: {fileID: 0}
+    - target: {fileID: 5800392723275772462, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6058153
+      objectReference: {fileID: 0}
+    - target: {fileID: 5800392723275772462, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.15080924
+      objectReference: {fileID: 0}
+    - target: {fileID: 5800392723275772462, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.77129126
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 1735bb6ae23370860aeca704542a80d0, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 963144643289437526}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6640071001878599368}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5369398533079714972}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1394747143120947542}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7514188127429752417}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8550219051169979744}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5349759892971284122}
+  m_SourcePrefab: {fileID: 100100000, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+--- !u!137 &5274592683215783861 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3178344292219456068, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+  m_PrefabInstance: {fileID: 7289253371504102897}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7107269753176025626 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+  m_PrefabInstance: {fileID: 7289253371504102897}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7631851512185958560 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+  m_PrefabInstance: {fileID: 7289253371504102897}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6640071001878599368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7631851512185958560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb31c84a7c5db6a3bf36d3f3878eb5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Assistant::HorizonVR.ChefAvatar
+  persona: {fileID: 11400000, guid: d677f61f9db8e91ed8a7f8fac6b15e2e, type: 2}
+  voice: {fileID: 3035797226012384649}
+  lookTarget: {fileID: 0}
+  pointSeconds: 2.5
+--- !u!114 &5369398533079714972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7631851512185958560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c7875d9e2c83f27791f6b2e2e8f9896, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Assistant::HorizonVR.AmplitudeJaw
+  source: {fileID: 6564198166972361958}
+  face: {fileID: 5274592683215783861}
+  jawBlendShape: AK_25_JawOpen
+  visemeBlendShapes:
+  - AA_VI_10_aa
+  - AA_VI_13_O
+  - AA_VI_12_I
+  gain: 900
+  maxWeight: 60
+--- !u!114 &1394747143120947542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7631851512185958560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3a33e4955af1f8df9f6a9a9051693bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Assistant::HorizonVR.EyeBlink
+  face: {fileID: 5274592683215783861}
+  left: AK_09_EyeBlinkLeft
+  right: AK_10_EyeBlinkRight
+  interval: {x: 2.5, y: 6}
+--- !u!114 &7514188127429752417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7631851512185958560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bbb953dfc895effdb084ca93eddc46e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Assistant::HorizonVR.AvatarNameTag
+  heightAboveHead: 0.32
+  characterSize: 0.012
+--- !u!195 &8550219051169979744
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7631851512185958560}
+  m_Enabled: 0
+  m_AgentTypeID: 0
+  m_Radius: 0.25
+  m_Speed: 0.9
+  m_Acceleration: 3
+  avoidancePriority: 50
+  m_AngularSpeed: 0
+  m_StoppingDistance: 0.05
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.7
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 1
+--- !u!114 &5349759892971284122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7631851512185958560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 402187cafc83c0c66ab4172711b74906, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HorizonVR.Assistant::HorizonVR.AvatarBodyActor
+  animateAssistantActions: 1
+  clipWalkSpeed: 1.1
+  reachSeconds: 0.5
+  crouchSeconds: 0.9
+  walkTimeout: 10
