@@ -19,7 +19,8 @@ MonoBehaviour:
   accentColor: {r: 1, g: 0.62, b: 0.2, a: 1}
   gestureOverrides: []
   lookWeight: 0.85
-  model: {fileID: 919132149155446097, guid: 03be0f10d7fa0e8fba3d0a493573ed56, type: 3}
+  model: {fileID: 919132149155446097, guid: 76487810f9fba874789cf46f99c02ac6, type: 3}
+  halo: 1
   animationSet: 0
   avatarType: ChefAvatar
   prefab: {fileID: 7631851512185958560, guid: d132c242eed252d16952961114a28029, type: 3}

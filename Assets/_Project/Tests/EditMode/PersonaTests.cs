@@ -26,7 +26,8 @@ namespace HorizonVR.Tests.EditMode
             Assert.AreEqual("chef", chef.key);
             Assert.AreEqual("pc_technician", helper.key);
             Assert.AreNotEqual(chef.voice, helper.voice);
-            Assert.AreNotEqual(chef.model, helper.model, "different Rocketbox character");
+            Assert.IsNotNull(chef.model);
+            Assert.IsNotNull(helper.model);
             Assert.AreNotEqual(chef.animationSet, helper.animationSet);
             Assert.AreNotEqual(chef.accentColor, helper.accentColor);
             Assert.AreNotEqual(chef.displayName, helper.displayName);

@@ -11,7 +11,7 @@ namespace HorizonVR.Editor
     public static class PersonaAssets
     {
         public const string Dir = "Assets/_Project/ScriptableObjects/Personas";
-        const string Rocketbox = RocketboxImportFix.Root;
+        const string RobotModel = "Assets/_Project/Art/Characters/Avatar/FabRobot/SciFiHumanoidRobot.fbx";
 
         [MenuItem("HorizonVR/Avatar/Create Default Personas")]
         public static void CreateDefaults()
@@ -24,7 +24,8 @@ namespace HorizonVR.Editor
                 p.role = "Cooking assistant: warm, encouraging, kitchen vocabulary.";
                 p.voice = "af_heart";
                 p.accentColor = new Color(1f, 0.62f, 0.2f);
-                p.model = Model("Chef_Female_01/Chef_Female_01_facial.fbx");
+                p.model = AssetDatabase.LoadAssetAtPath<GameObject>(RobotModel);
+                p.halo = true;
                 p.animationSet = AnimationSet.Female;
                 p.avatarType = nameof(ChefAvatar);
             });
@@ -35,7 +36,8 @@ namespace HorizonVR.Editor
                 p.role = "PC assembly helper: calm, precise, names each part and where it goes.";
                 p.voice = "am_michael";
                 p.accentColor = new Color(0.3f, 0.7f, 1f);
-                p.model = Model("Male_Adult_08/Male_Adult_08_facial.fbx");
+                p.model = AssetDatabase.LoadAssetAtPath<GameObject>(RobotModel);
+                p.halo = true;
                 p.animationSet = AnimationSet.Male;
                 p.avatarType = nameof(AssemblyHelperAvatar);
                 p.lookWeight = 0.75f; // looks at the work a little more than at you
@@ -61,7 +63,5 @@ namespace HorizonVR.Editor
             configure(persona);
             AssetDatabase.CreateAsset(persona, $"{Dir}/{name}.asset");
         }
-
-        static GameObject Model(string relative) => AssetDatabase.LoadAssetAtPath<GameObject>(Rocketbox + relative);
     }
 }
